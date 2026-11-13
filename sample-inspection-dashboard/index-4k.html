@@ -43,14 +43,15 @@
 .logo img{position:absolute;width:768px;height:541.2px;max-width:none;left:-260px;top:-181.5px}
 .title{font-size:62px}.title small{font-size:32px}.clock{font-size:32px;font-weight:700;white-space:nowrap}
 .slide{grid-template-rows:220px 1792px}
-.top{grid-template-columns:480px minmax(0,1fr) 480px}
-.clock{min-width:0;text-align:right}
+.top{grid-template-columns:600px minmax(0,1fr) 600px}
+.clock{min-width:0;text-align:right;font-size:40px}
 .tablebox,.summary-layout,.summary-layout>.staff{height:1792px;min-height:1792px}
 .summary{height:1792px;min-height:1792px;row-gap:48px;grid-template-rows:repeat(2,minmax(0,1fr))}
 .slide>.tablebox>.table>thead{flex:0 0 192px;height:192px}
 .slide>.tablebox>.table>thead tr{height:192px}
 .slide>.tablebox>.table>tbody{height:1600px;grid-template-rows:repeat(10,160px);grid-auto-rows:160px}
 .slide>.tablebox>.table th{height:192px;font-size:38px}
+.slide>.tablebox>.table th:nth-child(n+11):nth-child(-n+14){flex-direction:column;gap:8px;line-height:1.25}
 .slide>.tablebox>.table td,.slide>.tablebox>.table td:nth-child(6){height:160px;font-size:30px;line-height:1.25;overflow-wrap:anywhere}
 .date-part,.time-part{font-size:28px;line-height:1.25}
 .slide>.tablebox>.table td:nth-child(n+11):nth-child(-n+14){gap:6px}
@@ -66,7 +67,7 @@ const data=window.INSPECTION_DEMO_DATA;
 const cols=data.columns;
 const staff=data.staff.map(row=>[...row]);
 function header(){return '<header class="top"><div class="logo"><img src="SZ CHINA TEX WHITE LOGO-01.svg" alt="SHENZHEN CHINATEX"></div><div class="title">'+data.title+'<small>'+data.subtitle+'</small></div><div class="clock">'+data.clock+'</div></header>'}
-function table(rows,headers=cols,emptyDash=true){return '<div class="box tablebox"><table class="table"><colgroup>'+[6,9,8,8,7,12,4,6,7,7,6.5,6.5,6.5,6.5].map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+headers.map((_,i)=>{const x=r[i]??'—';const value=emptyDash&&x==='—'?'':x;const timeCell=(i>=10&&i<=13&&value&&value!=='—')?'<span class="date-part">'+data.date+'</span><span class="time-part">'+value+'</span>':value;return '<td class="'+(i===0?(x==='已完成'?'status-done':x==='质检中'?'status-doing':x==='待质检'?'status-doing':''):headers[i]==='质检结论'?(x==='通过'?'pass':x==='拒绝'?'reject':''):'')+'">'+timeCell+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>'}
+function table(rows,headers=cols,emptyDash=true){return '<div class="box tablebox"><table class="table"><colgroup>'+[6,9,8,8,7,12,4,6,7,7,6.5,6.5,6.5,6.5].map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr>'+headers.map((x,i)=>'<th>'+((i>=10&&i<=13)?'<span>'+x.slice(0,-2)+'</span><span>时间</span>':x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+headers.map((_,i)=>{const x=r[i]??'—';const value=emptyDash&&x==='—'?'':x;const timeCell=(i>=10&&i<=13&&value&&value!=='—')?'<span class="date-part">'+data.date+'</span><span class="time-part">'+value+'</span>':value;return '<td class="'+(i===0?(x==='已完成'?'status-done':x==='质检中'?'status-doing':x==='待质检'?'status-doing':''):headers[i]==='质检结论'?(x==='通过'?'pass':x==='拒绝'?'reject':''):'')+'">'+timeCell+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>'}
 function summary(){return '<div class="summary">'+data.metrics.map(m=>'<div class="kpi"><strong>'+m.value+'</strong><span>'+m.label+'</span></div>').join('')+'</div><div class="box tablebox staff"><table class="table"><thead><tr><th>技术员</th><th>待检</th><th>质检中</th><th>完成</th></tr></thead><tbody>'+staff.map(r=>'<tr>'+r.map((x,i)=>'<td class="'+(i===3?'status-done':'')+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 const records=data.records.map(row=>[...row]);
 const statusOrder={'已完成':0,'质检中':1,'待质检':2,'已取消':3};
