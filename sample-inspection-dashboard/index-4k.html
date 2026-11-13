@@ -35,15 +35,40 @@
 .slide>.summary-layout>.staff .table>tbody>tr{height:auto;min-height:0}
 .slide>.summary-layout>.staff .table>thead th{font-size:40px;height:140px;display:flex;align-items:center;justify-content:center}.slide>.summary-layout>.staff .table>thead th,.slide>.summary-layout>.staff .table>tbody td{width:auto!important;max-width:none!important;box-sizing:border-box}
 .slide>.summary-layout>.staff .table>tbody td{height:auto;display:flex;align-items:center;justify-content:center}
-</style></head><body><div id="deck"></div><script>
-const cols=['状态','样衣编号','客款号','款号','版本','颜色','尺码','质检结论','技术员','业务员','样衣流入时间','质检开始时间','质检结束时间','样衣流出时间'];
-const one=[['已完成','YY202609080009','MTXG4068','GC2600600','1ST PPS','PEACH POP/FLAMINGO PINK','S/G','通过','Ada Fang','Zoey Hu','13:38:27','14:06:10','14:23:08','—'],['已完成','YY202609080011','MTXG4068','GC2600600','1ST PPS','POWDERED SKY/LEMONADE','S/G','通过','Ada Fang','Zoey Hu','13:38:49','14:05:56','14:22:23','—'],['已完成','YY202609080004','MTXG2033','GC2600059','1ST SHS','BUBBLEGUM POP/PEACH POP/FLAMINGO PINK','S/G','通过','Ada Fang','Zoey Hu','13:36:41','14:05:34','14:22:05','—'],['已完成','YY202609080001','MTXG2033','GC2600059','1ST SHS','MOONLIGHT BLUE/POWDERED SKY/LEMONADE','S/G','通过','Ada Fang','Zoey Hu','13:35:41','14:05:20','14:21:52','—'],['已完成','YY202609080006','MTXG2034','GC2600599','1ST SHS','BUBBLEGUM POP/PEACH POP/FLAMINGO PINK','S/G','通过','Ada Fang','Zoey Hu','13:33:19','14:01:37','14:16:39','—'],['已完成','YY202609080007','MTXG2034','GC2600599','1ST SHS','MOONLIGHT BLUE/POWDERED SKY/LEMONADE','S/G','通过','Ada Fang','Zoey Hu','13:33:28','14:01:12','14:16:25','—'],['已完成','YY202609070046','SP27AT026','GC2501327','1ST PROTO','Grey','M','拒绝','Rayven Wu','Cammy Lin','11:59:43','14:00:12','14:29:08','16:39:28'],['已完成','YY202609070050','Q1 TBWB042','GC2600565','1ST PROTO','DARK GULL GREY/MOON ROCK','M','拒绝','Garnet Gao','Skylar Shi','09:49:23','10:21:02','10:40:14','11:27:24'],['质检中','YY202609070012','MTXJ2091','GC2600992','1ST PROTO','SLATE GREY/STEEL/ALPINE BLUE','S/B','—','Ada Fang','Winnie Lei','15:38:37','17:45:11','—','—'],['质检中','YY202609070049','AJJ-Q426-SJ','GC2601024','1ST SHS','OFF WHITE','S','—','Lia Wu','Jessica Fu','15:18:17','17:44:17','—','—'],['质检中','YY202609070050','AJJ-Q426-SJ','GC2601024','1ST SHS','OFF WHITE','M','—','Lia Wu','Jessica Fu','15:18:17','17:44:17','—','—']];
-const two=[['质检中','YY202609080030','M27PNT-543','GC2601015','1ST PROTO','BLACK','M','—','Sylia Chen','Jane Li','16:39:08','17:00:08'],['质检中','YY202609070017','M27PLS-446','GC2600583','1ST PPS','AVAILABLE','M','—','Sylia Chen','Jane Li','16:15:38','16:56:45'],['质检中','YY202609080028','TSB002','GC2600936','1ST SHS','KAKHI','M','—','Garnet Gao','Cammy Lin','15:45:38','16:56:34'],['待质检','YY202609040066','M26SWEASHOR-282','GC2600179','1ST SHS','Black','M','—','Rayven Wu','Cammy Lin','16:45:38','—'],['待质检','YY202609070015','M27PLS-447','GC2600584','2ND PROTO','AVAILABEL','M','—','Sylia Chen','Jane Li','16:45:38','—'],['待质检','YY202609040068','M26SWEASHOR-282','GC2600179','1ST PROTO','Navy','M','—','Rayven Wu','Jane Li','16:45:38','—'],['待质检','YY202609040070','M26SWEASHOR-282','GC2600179','1ST PROTO','Graphite','M','—','Rayven Wu','Jane Li','16:45:34','—'],['待质检','YY202609040072','M26SWEASHOR-282','GC2600179','1ST PROTO','Light Grey Marl','M','—','Rayven Wu','Jane Li','16:45:34','—'],['待质检','YY202609070028','M26ACTJKT-294','GC2600172','1ST SHS','Graphite','M','—','Sylia Chen','Cammy Lin','17:00:34','—'],['待质检','YY202609070019','M26ACTJKT-294','GC2600172','1ST SHS','Black','M','—','Sylia Chen','Cammy Lin','17:00:34','—'],['待质检','YY202609070029','M26ACTJKT-294','GC2600172','1ST SHS','Black','L','—','Sylia Chen','Cammy Lin','17:00:34','—']];
-const staff=[['Sylia Chen',4,2,2],['Rayven Wu',4,0,4],['Ada Fang',0,1,6],['Lia Wu',0,2,5],['Jolley Zhao',0,0,8],['Garnet Gao',0,1,7],['','','',''],['','','','']];
-function header(){return '<header class="top"><div class="logo">SHENZHEN<br>CHINATEX</div><div class="title">样衣质检实时进度<small>Real-Time Sample Inspection Status</small></div><div class="clock">17:20　09月08日　星期二</div></header>'}
-function table(rows,headers=cols,emptyDash=false){return '<div class="box tablebox"><table class="table"><colgroup>'+[6,9,8,8,7,12,4,6,7,7,6.5,6.5,6.5,6.5].map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+headers.map((_,i)=>{const x=r[i]??'—';const value=emptyDash&&x==='—'?'':x;const timeCell=(i>=10&&i<=13&&value&&value!=='—')?'<span class="date-part">2026-09-08</span><span class="time-part">'+value+'</span>':value;return '<td class="'+(i===0?(x==='已完成'?'status-done':x==='质检中'?'status-doing':x==='待质检'?'status-doing':''):headers[i]==='质检结论'?(x==='通过'?'pass':x==='拒绝'?'reject':''):'')+'">'+timeCell+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>'}
-function summary(){return '<div class="summary"><div class="kpi primary"><strong>94%</strong><span>质检通过率</span></div><div class="kpi"><strong>6</strong><span>质检中样衣件数</span></div><div class="kpi"><strong>32</strong><span>已完成质检样衣件数</span></div><div class="kpi"><strong>8</strong><span>待检样衣件数</span></div><div class="kpi"><strong>30</strong><span>质检通过件数</span></div><div class="kpi"><strong>2</strong><span>质检拒绝件数</span></div></div><div class="box tablebox staff"><table class="table"><thead><tr><th>技术员</th><th>待检</th><th>质检中</th><th>完成</th></tr></thead><tbody>'+staff.map(r=>'<tr>'+r.map((x,i)=>'<td class="'+(i===3?'status-done':'')+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
-const records=[...one,...two];
+
+/* 4K final presentation: retain ten detail rows and enlarge readable content. */
+.detail-bold .top,.detail-bold .table th,.detail-bold .table td{font-weight:700}
+.slide:has(.summary-layout) .kpi strong,.slide:has(.summary-layout) .kpi span,.slide:has(.summary-layout) .staff .table th,.slide:has(.summary-layout) .staff .table td{font-weight:700}
+.logo{width:280px;height:200px;overflow:hidden;position:relative}
+.logo img{position:absolute;width:768px;height:541.2px;max-width:none;left:-260px;top:-181.5px}
+.title{font-size:62px}.title small{font-size:32px}.clock{font-size:32px;font-weight:700;white-space:nowrap}
+.slide{grid-template-rows:220px 1792px}
+.top{grid-template-columns:480px minmax(0,1fr) 480px}
+.clock{min-width:0;text-align:right}
+.tablebox,.summary-layout,.summary-layout>.staff{height:1792px;min-height:1792px}
+.summary{height:1792px;min-height:1792px;row-gap:48px;grid-template-rows:repeat(2,minmax(0,1fr))}
+.slide>.tablebox>.table>thead{flex:0 0 192px;height:192px}
+.slide>.tablebox>.table>thead tr{height:192px}
+.slide>.tablebox>.table>tbody{height:1600px;grid-template-rows:repeat(10,160px);grid-auto-rows:160px}
+.slide>.tablebox>.table th{height:192px;font-size:38px}
+.slide>.tablebox>.table td,.slide>.tablebox>.table td:nth-child(6){height:160px;font-size:30px;line-height:1.25;overflow-wrap:anywhere}
+.date-part,.time-part{font-size:28px;line-height:1.25}
+.slide>.tablebox>.table td:nth-child(n+11):nth-child(-n+14){gap:6px}
+.kpi span{font-size:52px}
+.staff .table{font-size:40px}
+.slide>.summary-layout>.staff .table{grid-template-rows:280px minmax(0,1fr)}
+.slide>.summary-layout>.staff .table>thead,.slide>.summary-layout>.staff .table>thead>tr{height:280px}
+.slide>.summary-layout>.staff .table>thead th{height:280px;font-size:44px}
+.slide>.summary-layout>.staff .table>tbody{grid-template-rows:repeat(6,minmax(0,1fr))}
+.slide>.summary-layout>.staff .table>tbody td{font-size:40px}
+</style></head><body><div id="deck"></div><script src="demo-data.js?v=20261113"></script><script>
+const data=window.INSPECTION_DEMO_DATA;
+const cols=data.columns;
+const staff=data.staff.map(row=>[...row]);
+function header(){return '<header class="top"><div class="logo"><img src="SZ CHINA TEX WHITE LOGO-01.svg" alt="SHENZHEN CHINATEX"></div><div class="title">'+data.title+'<small>'+data.subtitle+'</small></div><div class="clock">'+data.clock+'</div></header>'}
+function table(rows,headers=cols,emptyDash=true){return '<div class="box tablebox"><table class="table"><colgroup>'+[6,9,8,8,7,12,4,6,7,7,6.5,6.5,6.5,6.5].map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+headers.map((_,i)=>{const x=r[i]??'—';const value=emptyDash&&x==='—'?'':x;const timeCell=(i>=10&&i<=13&&value&&value!=='—')?'<span class="date-part">'+data.date+'</span><span class="time-part">'+value+'</span>':value;return '<td class="'+(i===0?(x==='已完成'?'status-done':x==='质检中'?'status-doing':x==='待质检'?'status-doing':''):headers[i]==='质检结论'?(x==='通过'?'pass':x==='拒绝'?'reject':''):'')+'">'+timeCell+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>'}
+function summary(){return '<div class="summary">'+data.metrics.map(m=>'<div class="kpi"><strong>'+m.value+'</strong><span>'+m.label+'</span></div>').join('')+'</div><div class="box tablebox staff"><table class="table"><thead><tr><th>技术员</th><th>待检</th><th>质检中</th><th>完成</th></tr></thead><tbody>'+staff.map(r=>'<tr>'+r.map((x,i)=>'<td class="'+(i===3?'status-done':'')+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const records=data.records.map(row=>[...row]);
 const statusOrder={'已完成':0,'质检中':1,'待质检':2,'已取消':3};
 records.sort((a,b)=>{const rank=(statusOrder[a[0]]??99)-(statusOrder[b[0]]??99);if(rank)return rank;const index=a[0]==='已完成'?12:a[0]==='质检中'?11:10;return String(b[index]||'').localeCompare(String(a[index]||''));});
 staff.sort((a,b)=>a[0].localeCompare(b[0],'en'));
@@ -53,8 +78,8 @@ for(let start=0;start<records.length;start+=10){
   while(rows.length<10) rows.push(Array(cols.length).fill(''));
   pages.push({key:'detail-'+(pages.length+1),kind:'a',body:table(rows)});
 }
-const original=pages.slice();const firstCopy={...original[0],key:'detail-1-bold',bold:true};const secondCopy={...original[1],key:'detail-2-empty',body:table(records.slice(10,20),cols,true)};pages.splice(1,0,firstCopy);pages.splice(3,0,secondCopy);pages.push({key:'summary',kind:'a',body:'<div class="summary-layout">'+summary()+'</div>'});
-document.getElementById('deck').innerHTML=pages.map((p,i)=>'<section class="slide '+p.kind+(p.bold?' bold-copy':'')+(i===0?' active':'')+'">'+header()+p.body+'</section>').join('');
+pages.push({key:'summary',kind:'a',body:'<div class="summary-layout">'+summary()+'</div>'});
+document.getElementById('deck').innerHTML=pages.map((p,i)=>'<section class="slide '+p.kind+(p.key!=='summary'?' detail-bold':'')+(i===0?' active':'')+'">'+header()+p.body+'</section>').join('');
 document.querySelectorAll('.summary').forEach(grid=>{const cards=[...grid.children];[0,2,4,1,3,5].forEach(i=>grid.appendChild(cards[i]));});
 const slides=[...document.querySelectorAll('.slide')];let n=0;function go(i){n=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===n))}document.addEventListener('click',()=>go(n+1));document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter')go(n+1);if(e.key==='ArrowLeft')go(n-1)});let timer;function restart(){clearInterval(timer);timer=setInterval(()=>go(n+1),15000)}restart();document.addEventListener('click',restart);document.addEventListener('keydown',restart);function fit(){const scale=Math.min(innerWidth/3840,innerHeight/2160);const deck=document.getElementById('deck');deck.style.transform='scale('+scale+')';deck.style.left=((innerWidth-3840*scale)/2)+'px';deck.style.top=((innerHeight-2160*scale)/2)+'px'}addEventListener('resize',fit);fit();
 </script><style>
