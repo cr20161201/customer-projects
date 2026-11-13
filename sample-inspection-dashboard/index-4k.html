@@ -64,32 +64,7 @@
 .slide>.summary-layout>.staff .table>tbody{grid-template-rows:repeat(6,minmax(0,1fr))}
 .slide>.summary-layout>.staff .table>tbody td{font-size:52px}
 .slide>.summary-layout>.staff .table>tbody td:first-child{font-size:48px}
-</style></head><body><div id="deck"></div><script src="demo-data.js?v=20261113"></script><script>
-const data=window.INSPECTION_DEMO_DATA;
-const cols=data.columns;
-const staff=data.staff.map(row=>[...row]);
-function header(){return '<header class="top"><div class="logo"><img src="SZ CHINA TEX WHITE LOGO-01.svg" alt="SHENZHEN CHINATEX"></div><div class="title">'+data.title+'<small>'+data.subtitle+'</small></div><div class="clock">'+data.clock+'</div></header>'}
-function table(rows,headers=cols,emptyDash=true){return '<div class="box tablebox"><table class="table"><colgroup>'+[6,9,8,8,7,12,4,6,7,7,6.5,6.5,6.5,6.5].map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr>'+headers.map((x,i)=>'<th>'+((i>=10&&i<=13)?'<span>'+x.slice(0,-2)+'</span><span>时间</span>':x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+headers.map((_,i)=>{const x=r[i]??'—';const value=emptyDash&&x==='—'?'':x;const timeCell=(i>=10&&i<=13&&value&&value!=='—')?'<span class="date-part">'+data.date+'</span><span class="time-part">'+value+'</span>':value;return '<td class="'+(i===0?(x==='已完成'?'status-done':x==='质检中'?'status-doing':x==='待质检'?'status-doing':''):headers[i]==='质检结论'?(x==='通过'?'pass':x==='拒绝'?'reject':''):'')+'">'+timeCell+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>'}
-function summary(){return '<div class="summary">'+data.metrics.map(m=>'<div class="kpi"><strong>'+m.value+'</strong><span>'+m.label+'</span></div>').join('')+'</div><div class="box tablebox staff"><table class="table"><thead><tr><th>技术员</th><th>待检</th><th>质检中</th><th>完成</th></tr></thead><tbody>'+staff.map(r=>'<tr>'+r.map((x,i)=>'<td class="'+(i===3?'status-done':'')+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
-const records=data.records.map(row=>[...row]);
-const statusOrder={'已完成':0,'质检中':1,'待质检':2,'已取消':3};
-records.sort((a,b)=>{const rank=(statusOrder[a[0]]??99)-(statusOrder[b[0]]??99);if(rank)return rank;const index=a[0]==='已完成'?12:a[0]==='质检中'?11:10;return String(b[index]||'').localeCompare(String(a[index]||''));});
-staff.sort((a,b)=>a[0].localeCompare(b[0],'en'));
-const pages=[];
-for(let start=0;start<records.length;start+=10){
-  const rows=records.slice(start,start+10);
-  while(rows.length<10) rows.push(Array(cols.length).fill(''));
-  pages.push({key:'detail-'+(pages.length+1),kind:'a',body:table(rows)});
-}
-pages.push({key:'summary',kind:'a',body:'<div class="summary-layout">'+summary()+'</div>'});
-document.getElementById('deck').innerHTML=pages.map((p,i)=>'<section class="slide '+p.kind+(p.key!=='summary'?' detail-bold':'')+(i===0?' active':'')+'">'+header()+p.body+'</section>').join('');
-document.querySelectorAll('.summary').forEach(grid=>{const cards=[...grid.children];[0,2,4,1,3,5].forEach(i=>grid.appendChild(cards[i]));});
-const slides=[...document.querySelectorAll('.slide')];let n=0;function go(i){n=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===n))}document.addEventListener('click',()=>go(n+1));document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter')go(n+1);if(e.key==='ArrowLeft')go(n-1)});let timer;function restart(){clearInterval(timer);timer=setInterval(()=>go(n+1),15000)}restart();document.addEventListener('click',restart);document.addEventListener('keydown',restart);function fit(){const scale=Math.min(innerWidth/3840,innerHeight/2160);const deck=document.getElementById('deck');deck.style.transform='scale('+scale+')';deck.style.left=((innerWidth-3840*scale)/2)+'px';deck.style.top=((innerHeight-2160*scale)/2)+'px'}addEventListener('resize',fit);fit();
-</script><style>
+
+
 .status-done{color:#B58AFF}.status-doing{color:#FFC400}.status-pending{color:#36CFFF}.status-cancelled{color:#F5F9FF}.pass{color:#22E584}.reject{color:#FF657A}.kpi:nth-child(1) strong,.kpi:nth-child(3) strong{color:#22E584}.kpi:nth-child(2) strong{color:#B58AFF}.kpi:nth-child(4) strong{color:#FFC400}.kpi:nth-child(5) strong{color:#36CFFF}.kpi:nth-child(6) strong{color:#FF657A}
-</style><script>
-function refreshData(){window.dispatchEvent(new CustomEvent('inspection-refresh',{detail:{reason:'cycle-complete'}}));}
-document.querySelectorAll('td').forEach(cell=>{if(cell.textContent.trim()==='待质检')cell.classList.replace('status-doing','status-pending');if(cell.textContent.trim()==='已取消')cell.classList.add('status-cancelled');});
-clearInterval(timer);timer=setInterval(()=>{const last=n===slides.length-1;go(n+1);if(last)refreshData();},15000);
-function armCycle(){clearInterval(timer);timer=setInterval(()=>{const last=n===slides.length-1;go(n+1);if(last)refreshData();},15000)}document.addEventListener('click',armCycle);document.addEventListener('keydown',armCycle);
-</script></body></html>
+</style></head><body><div id="deck"></div><script src="demo-data.js?v=20261116"></script><script src="dashboard.js?v=20261116"></script></body></html>
