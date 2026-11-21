@@ -1,0 +1,2 @@
+# Visual direction
+Customer-approved anchor: Alo collection screenshot. Desktop-first, 1580px catalog container, four columns, 2:3 image frames, 51px gaps at large widths. Black/white typography and controls, muted blue brand accents. Full-width announcement and navigation. 1680px product detail limit, large photo gallery and complete single-style quantity controls. Spacing scale 4/8/12/16/24/32/48/64. Local assets only, no external font or CDN dependencies.
