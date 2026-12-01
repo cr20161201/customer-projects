@@ -42,15 +42,20 @@
     const weekday=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',weekday:'long'}).format(new Date(at));
     document.querySelectorAll('.clock').forEach(el=>el.textContent=`${time}　${date.slice(5,7)}月${date.slice(8)}日　${weekday}`);
   }
-  function render() {
-    const rows=snapshot(now()),pages=[];
+  // Capture once per cycle. Page changes and the live clock never recompute rows.
+  let cycleSnapshot;
+  function beginCycle() {
+    const capturedAt=now();
+    cycleSnapshot={capturedAt,rows:snapshot(capturedAt)};
+    const rows=cycleSnapshot.rows,pages=[];
     for(let i=0;i<Math.max(rows.length,1);i+=10)pages.push(detail(rows.slice(i,i+10)));
     pages.push(summary(rows));
     document.getElementById('deck').innerHTML=pages.map((body,i)=>`<section class="slide a ${i<pages.length-1?'detail-bold ':''}${i===0?'active':''}">${header()}${body}</section>`).join('');
     slides=[...document.querySelectorAll('.slide')];index=0;clock();fit();
   }
   function advance(direction=1) {
-    if(direction>0&&index===slides.length-1){render();window.dispatchEvent(new CustomEvent('inspection-refresh'));return;}
+    // Refresh only when advancing past the summary, not when entering page one.
+    if(direction>0&&index===slides.length-1){beginCycle();window.dispatchEvent(new CustomEvent('inspection-refresh',{detail:{capturedAt:cycleSnapshot.capturedAt}}));return;}
     index=(index+direction+slides.length)%slides.length;
     slides.forEach((el,i)=>el.classList.toggle('active',i===index));
   }
@@ -60,5 +65,5 @@
   document.addEventListener('keydown',e=>{if(['ArrowRight',' ','Enter','ArrowLeft'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1);restart();}});
   addEventListener('resize',fit);
   window.InspectionTimeline={snapshot,now};
-  render();restart();setInterval(clock,1000);
+  beginCycle();restart();setInterval(clock,1000);
 })();
