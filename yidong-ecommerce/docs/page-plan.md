@@ -1,12 +1,12 @@
 # easemotion 一期前台
 
-本地入口：../open.html 或 ../site/index.html。无需服务器。
+本地入口：../index.html。无需服务器。
 
 页面：品牌首页、商品列表、款式详情及尺码配量、购物袋、结算、订单提交结果、企业账户、订单详情、付款凭证、对账单导出、企业资料。
 
 确认规则：桌面适配，不制作移动端。单款独立阶梯价格，颜色起订量30。详情页完成配量再加入购物袋。同款重复加入累计数量，按当前阶梯重算。无跨款优惠。一期不含定制或AI试穿。
 
-素材：当前客户项目中12组款式图片，原文件不移动；压缩副本位于site/assets。未新增其他颜色或伪造对应图片。业务配置样例记录于catalog.js。
+素材：当前客户项目中12组款式图片，原文件不移动；压缩副本位于assets。未新增其他颜色或伪造对应图片。业务配置样例记录于catalog.js。
 
 能力：浏览、搜索、筛选、配量、金额校验、购物袋、创建本地订单、重复订购、企业资料本地保存、对账单CSV导出。订单不提交真实业务服务；付款无真实交易；凭证只保存文件名与流水号，本版不上传文件内容。页面刷新后使用当前浏览器本地存储恢复，file协议下跨浏览器行为可能不同。
 
@@ -15,7 +15,7 @@
 更新：长袖运动套装位于首页精选和全部款式首位；由原14与原1组素材合并展示鸢尾紫及酒红。色卡切换图库，多色配量不丢失，购物袋与订单对应图片。详情页下滑后显示顶部订购条。
 
 ## Billing update
-8 preset orders, 6 bills, 3 styles in bag. Unified order stages: awaiting payment -> awaiting confirmation -> preparing -> shipped -> completed. Credit qualification automatically advances payment stage, with history retained. Single orders create an individual bill immediately. Confirmed credit orders enter payables. Billing overview includes all outstanding items, manual creation of bills from eligible unbilled whole orders, and bill records. Order settlement view includes all eligible orders, including settled records. Bill states: awaiting payment, under review, settled, void. Receipt submission is full-bill only, local metadata storage; no online transaction, partial settlement, deadlines or overdue logic. Scheduled bills and review results are preset; no backend scheduler/reviewer exists. site/reset.html restores fixtures and switches settlement mode for new orders.
+8 preset orders, 6 bills, 3 styles in bag. Unified order stages: awaiting payment -> awaiting confirmation -> preparing -> shipped -> completed. Credit qualification automatically advances payment stage, with history retained. Single orders create an individual bill immediately. Confirmed credit orders enter payables. Billing overview includes all outstanding items, manual creation of bills from eligible unbilled whole orders, and bill records. Order settlement view includes all eligible orders, including settled records. Bill states: awaiting payment, under review, settled, void. Receipt submission is full-bill only, local metadata storage; no online transaction, partial settlement, deadlines or overdue logic. Scheduled bills and review results are preset; no backend scheduler/reviewer exists. tools/reset.html restores fixtures and switches settlement mode for new orders.
 
 ## Settlement revision
 Single settlement orders pay directly against the order; no automatic bill is created. Full receipt upload marks payment under review while the order remains awaiting payment. Eligible unpaid orders can switch to periodic settlement, automatically advance to awaiting confirmation, and enter payables only after confirmation. Periodic bills alone appear in unbilled/bill views; the order settlement view includes both methods. Shipping is settled separately from merchandise. Payment verification remains an external operation represented by preset settled records. No customer-side verification control is provided.
@@ -107,3 +107,6 @@ Single settlement orders pay directly against the order; no automatic bill is cr
 - 保存设计保留素材快照；停用素材、取消商品关联后，原设计仍可查看，重新下单须校验当前可用范围；已下单设计保留快照。
 - 保持本地 HTML/localStorage 范围，不包含真实多人并发库存锁或服务端事务。现有订单流程不新增取消入口，释放逻辑跟随已取消状态保存。
 - 验证：94 个本地引用通过；1280 宽面料列表、库存页人工检查；跨款面料 45 件超过剩余 40 件被拦截；款式规格 11 超过 10 被拦截；不限量允许；50 件库存下单 30 后剩余 20，取消后恢复 50，重复保存不重复释放；商品当前页勾选五款后才出现批量推荐按钮。测试业务数据已恢复。
+
+## 三层渠道版本 · 2026-11-22（当前入口）
+旧版备份提交139be21。现入口为供应商 supplier.html、中间商 intermediary.html、采购商 index.html。新数据独立存储，完整需求核对、验证和媒体限制见 [v2-plan-and-acceptance.md](v2-plan-and-acceptance.md)。不包含工作台、库存或开放供应商平台。

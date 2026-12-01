@@ -1,6 +1,6 @@
 from pathlib import Path
 import base64
-root=Path(__file__).resolve().parents[1]/'site/assets'
+root=Path(__file__).resolve().parents[1]/'assets'
 def data(n):return 'data:image/jpeg;base64,'+base64.b64encode((root/n).read_bytes()).decode()
 for lang in ['zh','en']:
  title=['自在，是一种','向前的力量。'] if lang=='zh' else ['MOVE WITH EASE.','MOVE FORWARD.']
