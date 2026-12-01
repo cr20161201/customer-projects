@@ -1,0 +1,67 @@
+# 业务模块 → 项目 → 具体参考位置
+
+[返回索引](README.md) · v0.1 / 2026-11-17
+
+路径均相对此文档；页面用于查看交互，代码用于定位实现，方案用于了解业务边界。每行仅说明可参考部分，不默认继承整个项目。
+
+## B01 商品展示与 B2B 批发交易
+
+| 模块 | 首选项目与位置 | 补充参考 / 差异 |
+| --- | --- | --- |
+| 商品列表、颜色尺码配量、同款阶梯价、购物车 | 逸动：[前台](../../yidong-ecommerce/site/index.html#catalog)、[app.js](../../yidong-ecommerce/site/app.js)，`detail`、`table`、`addToCart` | 帽子：[商城](../../hat-demo/shop.html)、[shop.js](../../hat-demo/shop.js)，`renderProducts`、`renderProductDetail`；起订与计价口径按客户确认 |
+| 多款订单、订单摘要与再次订购 | 逸动：[order-cards.js](../../yidong-ecommerce/site/order-cards.js)、[business.js](../../yidong-ecommerce/site/business.js)、[前台订单](../../yidong-ecommerce/site/index.html#account) | Ramatex：[app.js](../../ramatex-demo/app.js)，`renderBasketPage`、`renderOrdersPage` |
+| 按单收款、账期、未出账、账单、凭证核对 | 逸动：[settlement.js](../../yidong-ecommerce/site/settlement.js)、[admin-international.js](../../yidong-ecommerce/site/admin-international.js)、[后台结算](../../yidong-ecommerce/site/admin.html#bills) | 帽子：[admin.js](../../hat-demo/admin.js)，`renderVoucherReview`；逸动无在线支付、部分结清、逾期逻辑，这些不是通用规则 |
+| 商品编辑、品类、首页与导航配置 | 逸动：[admin-catalog.js](../../yidong-ecommerce/site/admin-catalog.js)，`productEditorPage`、`categoriesPage`、`homeManagerPage`；[后台](../../yidong-ecommerce/site/admin.html#products) | 首页并排预览参考同文件 `enhanceHomeWorkspace`；双语展示参考 [international.js](../../yidong-ecommerce/site/international.js) |
+| 独立面料、色卡、图案库与商品关联 | 逸动：[admin-libraries.js](../../yidong-ecommerce/site/admin-libraries.js)，`librariesPage`、`editLibrary`；[admin-customize.js](../../yidong-ecommerce/site/admin-customize.js) | [面料页](../../yidong-ecommerce/site/admin.html#materials)、[图案页](../../yidong-ecommerce/site/admin.html#patterns)；资料维护与关联范围分开 |
+| 款式库存与共享素材数量 | 逸动：[inventory.js](../../yidong-ecommerce/site/inventory.js)，`stockDemands`、`stockIssues`、`applyStockDemand` | 默认不限量；面料按可制作件数是逸动口径。代码为本地演示，不具备真实并发事务 |
+
+## B02 方案配置与定制
+
+| 模块 | 首选项目与位置 | 补充参考 / 差异 |
+| --- | --- | --- |
+| 指定素材、固定位置、多方案、保存与配量 | 逸动：[customize.js](../../yidong-ecommerce/site/customize.js)，`customPage`、`saveScheme`、`customAddToCart`、`designsPage`；[定制款详情](../../yidong-ecommerce/site/index.html#product/14) | 中间为款式图示，模型地址仅保存；不能当成已接入真实 3D |
+| 帽型、材质、Logo、工艺分步配置 | 帽子：[shop.js](../../hat-demo/shop.js)，`renderCustomizer`、`renderHatStep`、`renderDetailStep`、`renderPlanPreviewList`；[商城](../../hat-demo/shop.html) | [业务方案](../../hat-demo/产品方案.md)；用于参考品类差异及步骤组织 |
+| 公开站与客户品牌空间、款式和面料浏览 | Ramatex：[公开站](../../ramatex-demo/index.html)、[品牌空间](../../ramatex-demo/brand-space.html)、[app.js](../../ramatex-demo/app.js)，`renderClientHome`、`renderMaterialDetail`、`renderProduct` | [方案](../../ramatex-demo/产品方案.md)；品牌空间访问方式需按项目确认 |
+| 球员姓名、号码、指定区域、SDK 与生产文件 | 球服：[功能模块方案](../../jersey-demo/球服定制系统功能模块.md)、[开发计划](../../jersey-demo/development-plan.md) | **方案参考**：3D SDK、Cloud API、支付和生产文件对接是规划范围，不能视为本轮验证的已接入能力 |
+| 版型／织片选择、颜色／图案／局部改款 | 毛衫：[优化方案](../../sweater-demo/AI推荐找款试衣优化方案.md)、[大屏](../../sweater-demo/sweater-screen.html)、[配置](../../sweater-demo/sweater-config.js) | 区分枚举配置、AI 改款与真实编辑能力，先看方案边界 |
+
+## B03 AI 内容生产与供给审核
+
+| 模块 | 项目与具体参考位置 | 复用范围 / 边界 |
+| --- | --- | --- |
+| 款式 CMS、生成任务、任务篮、审核、素材导出 | UQCN：[入口](../../UQCN-demo/index.html)、[app.js](../../UQCN-demo/app.js)，`renderOperator`、`renderStyleLibrary`、`renderStyleContentHome`、`renderAiCreateDrawer`；[方案](../../UQCN-demo/产品方案.md) | 参考“商品 → 任务 → 结果 → 审核 → 导出”组织；生成、审核与导出各环节需逐项确认实际实现 |
+| 设计师提交、运营审核上架 | AI Fashion：[入口](../../ai-fashion-demo/index.html)、[app.js](../../ai-fashion-demo/app.js)，`renderAdmin`、`renderStyleList`、`renderStylePreview`；[方案](../../ai-fashion-demo/产品方案.md) | 区分供给审核与 AI 结果审核；设计师、运营、用户职责分别定义 |
+
+## B04 推荐、报告与试衣
+
+| 模块 | 项目与具体参考位置 | 复用范围 / 边界 |
+| --- | --- | --- |
+| Looks／Items、搭配推荐、试穿、衣橱 | AI Fashion：[app.js](../../ai-fashion-demo/app.js)，`renderRecommendations`、`renderTrySetup`、`renderTryResult`、`renderWardrobe`；[入口](../../ai-fashion-demo/index.html) | 移动端消费体验参考；不是批发下单规则 |
+| 报告摘要、展开全文、全部推荐 | Fit Vision：[报告](../../fit-vision-report-summary-demo/index.html)、[推荐页](../../fit-vision-report-summary-demo/recommendations.html)、[说明](../../fit-vision-report-summary-demo/README.md) | 摘要优先、搭配／单品筛选、完整图片展示；试穿按钮不代表真实服务 |
+| 大屏推荐、图片试穿、结果集、扫码带走 | 苏美达：[大屏](../../sumeida-demo/index.html)、[手机结果](../../sumeida-demo/mobile-result.html)、[配置映射](../../sumeida-demo/sumeida-config.js)、[说明](../../sumeida-demo/README.md) | 预制素材；扫码手机结果不与当前大屏会话同步 |
+| 真实摄像头与实时换装 | Xmax：[运行说明](../../xmax-realtime-tryon-demo/README.md)、[项目](../../xmax-realtime-tryon-demo/) | **真实接口参考**：本地服务、临时凭证、摄像头、HTTPS、会话断开；调用会产生费用，不自动运行 |
+| 多供应商效果与耗时对比 | VTON：[测试说明](../../vton-benchmark/README.md)、[需求边界](../../vton-benchmark/docs/REQUIREMENTS.md) | **真实接口参考**：输入一致、耗时口径、关键帧、成本与超时；不等于业务产品模板 |
+
+## B05 生产协同与客户查询
+
+| 模块 | 项目与具体参考位置 | 复用范围 / 边界 |
+| --- | --- | --- |
+| 订单、生产通知单、节点、岗位登记 | 创新：[运行入口说明](../../chuangxin-production/README.md)、[App.jsx](../../chuangxin-production/src/App.jsx)、[workflow.js](../../chuangxin-production/src/workflow.js)，`normalizeWorkflow` | React/Vite 项目需启动；节点顺序、负责角色、完成条件按客户确认 |
+| 客户分享进度、质检结果 | 创新：[SharedOrderPage.jsx](../../chuangxin-production/src/SharedOrderPage.jsx)、[PRD](../../chuangxin-production/docs/PRD.md)、[业务流程确认](../../chuangxin-production/docs/BUSINESS-FLOW.md) | 免登录分享、有效期、客户可见内容等要单独确认；规划中的小程序不视为现成实现 |
+| 仅导出生产资料、不跟踪生产 | 逸动：[production.js](../../yidong-ecommerce/site/production.js)、[admin-workflow.js](../../yidong-ecommerce/site/admin-workflow.js)、[后台订单](../../yidong-ecommerce/site/admin.html#orders) | 可作为轻量版本；登记实际发货与物流，不自动扩展生产管理 |
+
+## B06 质检任务、记录与看板
+
+| 模块 | 项目与具体参考位置 | 复用范围 / 边界 |
+| --- | --- | --- |
+| 待检／在检／完成／取消、人员与当天统计 | 样衣质检：[2080 看板](../../sample-inspection-dashboard/index-2080.html)、[4K 看板](../../sample-inspection-dashboard/index-4k.html)、[dashboard.js](../../sample-inspection-dashboard/dashboard.js)、[demo-data.js](../../sample-inspection-dashboard/demo-data.js) | 自然日时区、进行中记录与当天完成记录的统计范围要明确；当前看板分别提供入口 |
+| 后台列表、流入流出、记录匹配规则 | 样衣质检：[后台](../../sample-inspection-dashboard/backend.html)、[PRD](../../sample-inspection-dashboard/docs/PRD.md)，REQ-001～009 | 白名单、匹配、流出补记及自动适配包含正式需求，不能把 PRD 全部当成当前静态实现 |
+| 批次质检报告与生产节点联动 | 创新：[App.jsx](../../chuangxin-production/src/App.jsx)、[PRD](../../chuangxin-production/docs/PRD.md)、[业务流程确认](../../chuangxin-production/docs/BUSINESS-FLOW.md) | 报告结论、流程完成状态、客户公开范围分开 |
+
+## B07 代客选品采集与业务分析
+
+| 模块 | 项目与具体参考位置 | 复用范围 / 边界 |
+| --- | --- | --- |
+| 多方案、修改项、照片、报价、颜色数量 | 代客选品：[录入](../../assisted-selection-demo/mobile.html)、[方案显示说明](../../assisted-selection-demo/ORDER-DISPLAY.md)、[README](../../assisted-selection-demo/README.md) | 多层明细、连续录入、修改项附图、配色校验；默认示例可独立讲解 |
+| PC 抽屉与移动订单方案详情 | 代客选品：[ORDER-DISPLAY.md](../../assisted-selection-demo/ORDER-DISPLAY.md)、[入口](../../assisted-selection-demo/index.html) | 原地展开、单方案详情、图片预览、返回位置保留 |
+| 选款／修改／颜色分析、源数据导出 | 代客选品：[分析页](../../assisted-selection-demo/analytics.html)、[指标与导出说明](../../assisted-selection-demo/ANALYTICS.md) | 指标口径和原始数据对应；当前多个页面各读固定示例，不代表运行时已联动 |
