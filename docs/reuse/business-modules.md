@@ -2,24 +2,27 @@
 
 [返回索引](README.md) · v0.1 / 2026-11-17
 
+逸动旧版条目可从 Git 提交 `139be21` 下的 `yidong-ecommerce/site/` 查看原页面。现存同名脚本供定位参考。当前三端及验收口径见[逸动项目说明](../../yidong-ecommerce/README.md)。
+
 路径均相对此文档；页面用于查看交互，代码用于定位实现，方案用于了解业务边界。每行仅说明可参考部分，不默认继承整个项目。
 
 ## B01 商品展示与 B2B 批发交易
 
 | 模块 | 首选项目与位置 | 补充参考 / 差异 |
 | --- | --- | --- |
-| 商品列表、颜色尺码配量、同款阶梯价、购物车 | 逸动：[前台](../../yidong-ecommerce/site/index.html#catalog)、[app.js](../../yidong-ecommerce/site/app.js)，`detail`、`table`、`addToCart` | 帽子：[商城](../../hat-demo/shop.html)、[shop.js](../../hat-demo/shop.js)，`renderProducts`、`renderProductDetail`；起订与计价口径按客户确认 |
-| 多款订单、订单摘要与再次订购 | 逸动：[order-cards.js](../../yidong-ecommerce/site/order-cards.js)、[business.js](../../yidong-ecommerce/site/business.js)、[前台订单](../../yidong-ecommerce/site/index.html#account) | Ramatex：[app.js](../../ramatex-demo/app.js)，`renderBasketPage`、`renderOrdersPage` |
-| 按单收款、账期、未出账、账单、凭证核对 | 逸动：[settlement.js](../../yidong-ecommerce/site/settlement.js)、[admin-international.js](../../yidong-ecommerce/site/admin-international.js)、[后台结算](../../yidong-ecommerce/site/admin.html#bills) | 帽子：[admin.js](../../hat-demo/admin.js)，`renderVoucherReview`；逸动无在线支付、部分结清、逾期逻辑，这些不是通用规则 |
-| 商品编辑、品类、首页与导航配置 | 逸动：[admin-catalog.js](../../yidong-ecommerce/site/admin-catalog.js)，`productEditorPage`、`categoriesPage`、`homeManagerPage`；[后台](../../yidong-ecommerce/site/admin.html#products) | 首页并排预览参考同文件 `enhanceHomeWorkspace`；双语展示参考 [international.js](../../yidong-ecommerce/site/international.js) |
-| 独立面料、色卡、图案库与商品关联 | 逸动：[admin-libraries.js](../../yidong-ecommerce/site/admin-libraries.js)，`librariesPage`、`editLibrary`；[admin-customize.js](../../yidong-ecommerce/site/admin-customize.js) | [面料页](../../yidong-ecommerce/site/admin.html#materials)、[图案页](../../yidong-ecommerce/site/admin.html#patterns)；资料维护与关联范围分开 |
-| 款式库存与共享素材数量 | 逸动：[inventory.js](../../yidong-ecommerce/site/inventory.js)，`stockDemands`、`stockIssues`、`applyStockDemand` | 默认不限量；面料按可制作件数是逸动口径。代码为本地演示，不具备真实并发事务 |
+| 当前三端渠道交易、商品授权与模板配置 | [采购商](../../yidong-ecommerce/index.html)、[经销商](../../yidong-ecommerce/intermediary.html)、[供应商](../../yidong-ecommerce/supplier.html) | [渠道演示说明](../../yidong-ecommerce/README.md) |
+| 商品列表、颜色尺码配量、同款阶梯价、购物车 | 逸动旧版：`site/index.html#catalog`、[app.js](../../yidong-ecommerce/js/app.js)，`detail`、`table`、`addToCart` | 帽子：[商城](../../hat-demo/shop.html)、[shop.js](../../hat-demo/shop.js)，`renderProducts`、`renderProductDetail`；起订与计价口径按客户确认 |
+| 多款订单、订单摘要与再次订购 | 逸动旧版：[order-cards.js](../../yidong-ecommerce/js/order-cards.js)、[business.js](../../yidong-ecommerce/js/business.js)、`site/index.html#account` | Ramatex：[app.js](../../ramatex-demo/app.js)，`renderBasketPage`、`renderOrdersPage` |
+| 按单收款、账期、未出账、账单、凭证核对 | 逸动旧版：[settlement.js](../../yidong-ecommerce/js/settlement.js)、[admin-international.js](../../yidong-ecommerce/js/admin-international.js)、`site/admin.html#bills` | 帽子：[admin.js](../../hat-demo/admin.js)，`renderVoucherReview`；逸动无在线支付、部分结清、逾期逻辑，这些不是通用规则 |
+| 商品编辑、品类、首页与导航配置 | 逸动旧版：[admin-catalog.js](../../yidong-ecommerce/js/admin-catalog.js)，`productEditorPage`、`categoriesPage`、`homeManagerPage`；`site/admin.html#products` | 首页并排预览参考同文件 `enhanceHomeWorkspace`；双语展示参考 [international.js](../../yidong-ecommerce/js/international.js) |
+| 独立面料、色卡、图案库与商品关联 | 逸动旧版：[admin-libraries.js](../../yidong-ecommerce/js/admin-libraries.js)，`librariesPage`、`editLibrary`；[admin-customize.js](../../yidong-ecommerce/js/admin-customize.js) | `site/admin.html#materials`、`site/admin.html#patterns`；资料维护与关联范围分开 |
+| 款式库存与共享素材数量 | 逸动旧版：[inventory.js](../../yidong-ecommerce/js/inventory.js)，`stockDemands`、`stockIssues`、`applyStockDemand` | 默认不限量；面料按可制作件数是逸动口径。代码为本地演示，不具备真实并发事务 |
 
 ## B02 方案配置与定制
 
 | 模块 | 首选项目与位置 | 补充参考 / 差异 |
 | --- | --- | --- |
-| 指定素材、固定位置、多方案、保存与配量 | 逸动：[customize.js](../../yidong-ecommerce/site/customize.js)，`customPage`、`saveScheme`、`customAddToCart`、`designsPage`；[定制款详情](../../yidong-ecommerce/site/index.html#product/14) | 中间为款式图示，模型地址仅保存；不能当成已接入真实 3D |
+| 指定素材、固定位置、多方案、保存与配量 | 逸动旧版：[customize.js](../../yidong-ecommerce/js/customize.js)，`customPage`、`saveScheme`、`customAddToCart`、`designsPage`；`site/index.html#product/14` | 中间为款式图示，模型地址仅保存；不能当成已接入真实 3D |
 | 帽型、材质、Logo、工艺分步配置 | 帽子：[shop.js](../../hat-demo/shop.js)，`renderCustomizer`、`renderHatStep`、`renderDetailStep`、`renderPlanPreviewList`；[商城](../../hat-demo/shop.html) | [业务方案](../../hat-demo/产品方案.md)；用于参考品类差异及步骤组织 |
 | 公开站与客户品牌空间、款式和面料浏览 | Ramatex：[公开站](../../ramatex-demo/index.html)、[品牌空间](../../ramatex-demo/brand-space.html)、[app.js](../../ramatex-demo/app.js)，`renderClientHome`、`renderMaterialDetail`、`renderProduct` | [方案](../../ramatex-demo/产品方案.md)；品牌空间访问方式需按项目确认 |
 | 球员姓名、号码、指定区域、SDK 与生产文件 | 球服：[功能模块方案](../../jersey-demo/球服定制系统功能模块.md)、[开发计划](../../jersey-demo/development-plan.md) | **方案参考**：3D SDK、Cloud API、支付和生产文件对接是规划范围，不能视为本轮验证的已接入能力 |
@@ -48,7 +51,7 @@
 | --- | --- | --- |
 | 订单、生产通知单、节点、岗位登记 | 创新：[运行入口说明](../../chuangxin-production/README.md)、[App.jsx](../../chuangxin-production/src/App.jsx)、[workflow.js](../../chuangxin-production/src/workflow.js)，`normalizeWorkflow` | React/Vite 项目需启动；节点顺序、负责角色、完成条件按客户确认 |
 | 客户分享进度、质检结果 | 创新：[SharedOrderPage.jsx](../../chuangxin-production/src/SharedOrderPage.jsx)、[PRD](../../chuangxin-production/docs/PRD.md)、[业务流程确认](../../chuangxin-production/docs/BUSINESS-FLOW.md) | 免登录分享、有效期、客户可见内容等要单独确认；规划中的小程序不视为现成实现 |
-| 仅导出生产资料、不跟踪生产 | 逸动：[production.js](../../yidong-ecommerce/site/production.js)、[admin-workflow.js](../../yidong-ecommerce/site/admin-workflow.js)、[后台订单](../../yidong-ecommerce/site/admin.html#orders) | 可作为轻量版本；登记实际发货与物流，不自动扩展生产管理 |
+| 仅导出生产资料、不跟踪生产 | 逸动旧版：[production.js](../../yidong-ecommerce/js/production.js)、[admin-workflow.js](../../yidong-ecommerce/js/admin-workflow.js)、`site/admin.html#orders` | 可作为轻量版本；登记实际发货与物流，不自动扩展生产管理 |
 
 ## B06 质检任务、记录与看板
 
