@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "contractVersion": "doc.operation.v1",
+  "data": {
+    "blockId": "mx4my6eegueefi1mbht",
+    "fileName": "y04-authorization.png",
+    "inserted": true,
+    "mimeType": "image/png",
+    "nodeId": "ydxXB52LJq7LdLBOC2OmeZpRWqjMp697",
+    "resourceId": "efa78b64-2cb9-4d8a-8fe4-05399420d51e",
+    "resourceUrl": "/core/api/resources/img/5eecdaf48460cde591fe18ec5421ce80352b186fd0d1a14b75b8339e1c4c2483eb249dfadd3539078d68742cd653602a473a1bc8310192c0664c53a564f36771ea7e57a993be9cc7e5a88955ddeec9857c5bd5775d58c17ce0c8e21b32d23b3d",
+    "sizeBytes": 89371,
+    "verified": true
+  },
+  "ok": true,
+  "operation": "doc.media_insert",
+  "status": "success",
+  "steps": [
+    {
+      "name": "resolve_upload",
+      "status": "success"
+    },
+    {
+      "name": "upload_oss",
+      "status": "success"
+    },
+    {
+      "name": "insert_block",
+      "status": "success"
+    },
+    {
+      "name": "verify",
+      "status": "success"
+    }
+  ]
+}

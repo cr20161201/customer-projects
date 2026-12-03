@@ -1,7 +1,6 @@
 'use strict';
 
-let account = window.workbenchAccount;
-const storageSuffix = account ? `:${account.id}` : '';
+const storageSuffix = '';
 const STORAGE_KEY = 'aopin-order-workbench-v2' + storageSuffix;
 const STYLE_NUMBER_KEY = 'aopin-style-numbers-v1' + storageSuffix;
 const styleNumberDate = new Intl.DateTimeFormat('zh-CN', {
@@ -14,6 +13,7 @@ const fixedQuotationCategories = ['工价', '管理费'];
 const initialStaffByRole = {
   老板: ['林总'],
   老板娘: ['妮妮'],
+  业务员: [],
   主管: ['姐姐'],
   理单员: ['陈师傅'],
   设计师: ['小钟'],
@@ -32,13 +32,14 @@ const initialStaffByRole = {
 };
 const staffFunctionGroups = [
   { title: '管理层', positions: ['老板', '老板娘', '主管', '财务'] },
+  { title: '客户跟进', positions: ['业务员'] },
   { title: '产前样组', positions: ['理单员', '设计师', '版师', '样衣负责人'] },
   { title: '大货组', positions: ['采购负责人', '仓库收货', '仓库发料', '裁床', '外发经办', '生产线', '质检员', '后整包装', '交付经办'] }
 ];
 const managementRoles = staffFunctionGroups[0].positions;
 const initialQuotationRoles = [...managementRoles, '设计师'];
 const staffFunctionNames = {
-  理单员: '理单', 设计师: '设计', 版师: '制版', 样衣负责人: '样衣制作',
+  理单员: '客户指定经办人', 设计师: '设计', 版师: '制版', 样衣负责人: '样衣制作',
   采购负责人: '采购', 仓库收货: '收货', 仓库发料: '发料', 裁床: '裁剪',
   外发经办: '外发', 生产线: '生产', 质检员: '质检', 后整包装: '包装', 交付经办: '交付'
 };
@@ -47,9 +48,10 @@ const staffResponsibilities = {
   老板娘: '参与报价，核对出货与回款',
   主管: '参与报价，协调打样备料和大货进度',
   财务: '核对采购单、出货、应收与结款',
-  理单员: '登记客户报价确认，订辅料，建大货单',
-  设计师: '拆解款式图、制作工艺单，跟进客户修改',
-  版师: '制版放码，维护纸样和尺寸表',
+  业务员: '对接客户、递交报价、创建打样项目、寄样反馈和交付后再次下单',
+  理单员: '确认产前样资料并建立首次大货订单，具体岗位称谓待客户核对',
+  设计师: '拆解款式图、维护工艺文件，跟进客户修改',
+  版师: '维护版型文件、放码和尺寸资料',
   样衣负责人: '制作和修改样衣，拍照留档，登记样衣去向',
   采购负责人: '采购面料和里布，确认大货实样色卡',
   仓库收货: '按采购单核对到货，登记实收、缺料与齐套情况',
@@ -61,13 +63,37 @@ const staffResponsibilities = {
   后整包装: '按客户要求套袋、装箱并核对件数',
   交付经办: '登记出货和签收，跟进客户抽检结果'
 };
-const attributedOrderActions = new Set(['new', 'track-sample', 'record', 'task', 'edit-process', 'edit-quote', 'edit-order', 'repeat', 'toggle-sample-pause', 'bom-item', 'candidate', 'dismiss', 'link-sample-quote', 'upload-sample-files', 'add-bom-item', 'confirm-sample-round', 'convert-sample-round']);
-const PHASES = ['报价', '样衣', '大货', '质检', '回款'];
+const permissionActions = [
+  { id: 'add-record', label: '补充业务记录' }, { id: 'new', label: '新建打样项目' }, { id: 'edit-order', label: '编辑项目和订单' },
+  { id: 'repeat-order', label: '交付后再次下单' }, { id: 'link-sample-quote', label: '关联或更换报价' },
+  { id: 'quotation-view', label: '查看报价单' }, { id: 'quotation-calculator', label: '使用报价计算器' },
+  { id: 'edit-project-quote', label: '调整项目报价细节' }, { id: 'track-sample', label: '登记实物样衣' },
+  { id: 'edit-process', label: '维护工艺文件' }, { id: 'upload-pattern', label: '维护版型文件' },
+  { id: 'edit-materials', label: '维护物料清单' }, { id: 'confirm-sample-round', label: '确认样衣轮次完成' },
+  { id: 'convert-sample-round', label: '选定产前样并归档' }, { id: 'upload-sample-files', label: '上传样衣照片' },
+  { id: 'purchase-create', label: '建立采购记录' }, { id: 'purchase-edit', label: '编辑采购记录' },
+  { id: 'purchase-receive', label: '签收和上传验收单' }, { id: 'purchase-route', label: '退料或发料' },
+  { id: 'qc-upload', label: '上传订单质检结果' }, { id: 'delivery-record', label: '记录订单交付' },
+  { id: 'sample-print', label: '打印样衣工单' }, { id: 'staff-manage', label: '管理员工角色和权限' },
+  ...[
+    ['quote', '登记客户报价确认'], ['process', '确认工艺文件'], ['pattern', '确认版型文件'],
+    ['bom', '确认物料清单'], ['materials', '确认打样物料到位'], ['development', '确认开发样完成'],
+    ['sample', '确认产前样制作完成'], ['internal', '确认公司产前样检查'],
+    ['customer', '记录客户产前样确认'], ['final', '归档最终生产资料'], ['bulk', '确认大货准备'],
+    ['outsource', '记录外发交接与完工'], ['qcInternal', '记录公司质检结果'],
+    ['qcCustomer', '记录客户质检结果'], ['payment', '记录结款']
+  ].map(([id, label]) => ({ id: `task-${id}`, label }))
+];
+const initialRolePermissions = Object.fromEntries(Object.keys(initialStaffByRole).map(role => [role,
+  ['老板', '老板娘'].includes(role) ? permissionActions.map(action => action.id) : ['add-record']
+]));
+const attributedOrderActions = new Set(['new', 'track-sample', 'record', 'task', 'edit-process', 'edit-quote', 'edit-order', 'repeat', 'repeat-order', 'toggle-sample-pause', 'bom-item', 'candidate', 'dismiss', 'link-sample-quote', 'upload-sample-files', 'add-bom-item', 'confirm-sample-round', 'convert-sample-round', 'select-development-round']);
+const PHASES = ['报价', '样衣', '大货', '质检', '交付与结款'];
 const TASKS = [
-  { key: 'quote', label: '客户接受报价', role: '理单员', phase: 0 },
-  { key: 'process', label: '工艺单确认', role: '设计师', phase: 1 },
-  { key: 'pattern', label: '制版与放码', role: '版师', phase: 1 },
-  { key: 'bom', label: '打样 BOM 落定', role: '主管', phase: 1 },
+  { key: 'quote', label: '客户接受报价', role: '业务员', phase: 0 },
+  { key: 'process', label: '工艺文件确认', role: '设计师', phase: 1 },
+  { key: 'pattern', label: '版型文件确认', role: '版师', phase: 1 },
+  { key: 'bom', label: '物料清单确认', role: '主管', phase: 1 },
   { key: 'materials', label: '打样面辅料到位', role: '主管', phase: 1 },
   { key: 'development', label: '开发样制作完成', role: '样衣负责人', phase: 1 },
   { key: 'sample', label: '产前样制作完成', role: '样衣负责人', phase: 1 },
@@ -78,12 +104,32 @@ const TASKS = [
   { key: 'outsource', label: '外发交接与完工', role: '主管', phase: 2 },
   { key: 'qcInternal', label: '公司内部质检', role: '质检员', phase: 3 },
   { key: 'qcCustomer', label: '客户质检', role: '质检员', phase: 3 },
-  { key: 'payment', label: '客户结款', role: '财务', phase: 4 }
+  { key: 'payment', label: '客户结款', role: '财务', phase: 4 },
+  { key: 'delivery', label: '本单交付并结束', role: '业务员', phase: 4 }
 ];
+for (const task of TASKS) {
+  if (task.key === 'delivery' || ['老板', '老板娘'].includes(task.role)) continue;
+  initialRolePermissions[task.role] ||= [];
+  initialRolePermissions[task.role].push(`task-${task.key}`);
+}
+initialRolePermissions.主管 = [...new Set([...initialRolePermissions.主管, ...TASKS.map(task => `task-${task.key}`), 'edit-materials'])];
+Object.assign(initialRolePermissions, {
+  业务员: [...new Set([...initialRolePermissions.业务员, 'new', 'edit-order', 'repeat-order', 'link-sample-quote', 'delivery-record'])],
+  理单员: [...new Set([...initialRolePermissions.理单员, 'edit-order', 'convert-sample-round'])],
+  设计师: [...new Set([...initialRolePermissions.设计师, 'edit-process'])],
+  版师: [...new Set([...initialRolePermissions.版师, 'upload-pattern'])],
+  样衣负责人: [...new Set([...initialRolePermissions.样衣负责人, 'confirm-sample-round', 'upload-sample-files', 'track-sample', 'sample-print'])],
+  采购负责人: [...new Set([...initialRolePermissions.采购负责人, 'edit-materials', 'purchase-create', 'purchase-edit', 'purchase-route'])],
+  仓库收货: [...new Set([...initialRolePermissions.仓库收货, 'purchase-receive'])],
+  仓库发料: [...new Set([...initialRolePermissions.仓库发料, 'purchase-route'])],
+  质检员: [...new Set([...initialRolePermissions.质检员, 'purchase-receive', 'qc-upload'])]
+});
+initialRolePermissions.业务员 = [...new Set([...initialRolePermissions.业务员, 'sample-print'])];
+initialRolePermissions.理单员 = [...new Set([...initialRolePermissions.理单员, 'sample-print'])];
+for (const role of initialQuotationRoles) initialRolePermissions[role] = [...new Set([...(initialRolePermissions[role] || []), 'edit-project-quote', 'quotation-view', 'quotation-calculator'])];
+initialRolePermissions.业务员 = [...new Set([...initialRolePermissions.业务员, 'quotation-view'])];
 const app = document.querySelector('#app');
 const modal = document.querySelector('#modal');
-const sampleGridOptions = [5, 7, 10];
-let sampleGridColumns = 5;
 let libraryFilter = 'all';
 let assetFilter = '面料';
 let quotationDraft;
@@ -92,10 +138,11 @@ let selectedSampleStep = null;
 let draftFiles = [];
 let fileLoading = false;
 let noticeTimer;
-const sampleStepLabels = { quote: '报价', process: '工艺单', pattern: '制版', materials: '配料', development: '开发样', sample: '产前样' };
+const sampleStepLabels = { quote: '报价', process: '工艺文件', pattern: '版型文件', materials: '物料清单', development: '开发样', sample: '产前样' };
 const samplePreparationSteps = ['process', 'pattern', 'materials'];
 const sampleRecordTypes = { quote: '客户沟通', process: '工艺资料', pattern: '版型文件', materials: '面辅料资料', development: '样衣记录', sample: '样衣记录' };
 const samplePreparationTasks = ['process', 'pattern', 'bom', 'materials'];
+const sampleRoundTasks = [...samplePreparationTasks, 'development', 'sample', 'internal', 'customer', 'final'];
 const sampleTaskDependencies = {
   process: ['quote'], pattern: ['quote'], bom: ['quote'], materials: ['bom'],
   development: samplePreparationTasks, sample: ['development'],
@@ -103,7 +150,7 @@ const sampleTaskDependencies = {
 };
 const productionTaskDependencies = {
   bulk: ['final'], outsource: ['bulk'], qcInternal: ['outsource'],
-  qcCustomer: ['qcInternal'], payment: ['qcCustomer']
+  qcCustomer: ['qcInternal'], payment: ['qcCustomer'], delivery: ['qcCustomer']
 };
 
 const schoolSamples = [
@@ -149,7 +196,7 @@ function rememberDraft() {
   });
 }
 
-const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+const escapeHTML = value => String(value ?? '').replaceAll('【测试】', '').replaceAll('测试员工', '林总').replaceAll('演示跟单', '理单员').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 const e = escapeHTML;
 const uid = prefix => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 const now = () => new Date().toISOString();
@@ -174,10 +221,10 @@ function seed() {
       { id: 'record-demo-2', type: '工艺资料', text: '工艺单 V01 已确认。袖口按原样，里布改网眼布，胸标按客户确认图。', role: '设计师', at: now(), files: [] },
       { id: 'record-demo-3', type: '版型文件', text: '首版与 S–XXL 放码资料已提交，等待面辅料到位后制作产前样。', role: '版师', at: now(), files: [] }
     ],
-    bom: [], candidates: [], events: [{ text: '设计师已确认工艺单，版师已提交制版资料', role: '团队', at: now() }], created: now()
+    bom: [], candidates: [], events: [{ text: '设计师已确认工艺文件，版师已提交版型资料', role: '团队', at: now() }], created: now()
   };
   const second = { ...structuredClone(order), id: 'AP-1123-02', customer: 'Northfield Uniforms', name: '春季校服外套', quantity: 1200, due: localDate(20), quote: 0, tasks: {}, process: '', pattern: '', checks: [], records: [], bom: [], events: [{ text: '收到客户来样，等待报价确认', role: '理单员', at: now() }] };
-  return { version: 3, orders: [order, second].map(sample => ({ ...sample, kind: 'sample' })), assets: [], role: '理单员' };
+  return { version: 3, orders: [order, second].map(sample => ({ ...sample, kind: 'sample' })), assets: [], role: '老板' };
 }
 
 function migrateSaved(saved) {
@@ -208,7 +255,11 @@ function migrateSaved(saved) {
 }
 
 function addWorkbenchExamples() {
-  if (state.workbenchExamplesAdded) return;
+  const hasInitialQuotes = state.assets.some(asset => asset.category === '客户' && (asset.quotationHistory || []).length >= 3);
+  const hasInitialOrders = state.orders.some(order => order.id === 'TEST-SY-01') && state.orders.some(order => order.id === 'TEST-SC-01');
+  const hasInitialPurchases = (state.purchases || []).length >= 2;
+  const hasInitialBatch = state.assets.some(asset => (asset.batchQuotationHistory || []).length > 0);
+  if (state.workbenchExamplesAdded && hasInitialQuotes && hasInitialOrders && hasInitialPurchases && hasInitialBatch) return;
   const next = structuredClone(state);
   const employee = '测试员工';
   const role = '演示跟单';
@@ -285,6 +336,25 @@ function addWorkbenchExamples() {
       upsertAsset({ category: '款式', name, code: sampleId, spec: '测试产前样 · 确认版 V1', orderId: sampleId, source: '测试样衣归档' }, next.assets);
     }
   }
+  const demoCustomer = next.assets.find(asset => asset.category === '客户' && asset.quotationHistory?.length >= 2);
+  if (demoCustomer) {
+    const quotes = demoCustomer.quotationHistory.slice(0, 2);
+    demoCustomer.batchQuotationHistory = [{
+      id: 'BATCH-Q-01', quoteNumber: 'BQ-2026-001', quoteIds: quotes.map(quote => quote.id),
+      savedAt: at, role, employee
+    }];
+  }
+  const demoOrders = next.orders.filter(order => order.kind === 'production').slice(0, 2);
+  next.purchases = demoOrders.map((order, index) => ({
+    id: `PO-2026-00${index + 1}`, category: index === 0 ? '面料' : '辅料',
+    supplier: index === 0 ? '青禾面料' : '青禾辅料', projectId: order.id, projectName: order.name,
+    due: localDate(index + 2), createdAt: at, lines: [{
+      id: `PO-LINE-${index + 1}`, name: index === 0 ? '藏青双面布' : '藏青拉链',
+      code: index === 0 ? 'FAB-001' : 'TRM-001', spec: index === 0 ? '270 g/m² · 幅宽 155 cm' : '5 号 · 55 cm',
+      unit: index === 0 ? '米' : '条', quantity: index === 0 ? 180000 : 300000,
+      movements: index === 0 ? [{ type: 'received', quantity: 135000, signed: 120000, at, ...recordActor() }] : []
+    }]
+  }));
   next.staffFunctions = { ...staffFunctions, [role]: { group: '产前样组', title: role, duty: '【测试】登记报价、样衣和采购到料记录' } };
   next.staffByRole = { ...staffByRole, [role]: [employee] };
   next.workbenchExamplesAdded = true;
@@ -302,28 +372,39 @@ function load() {
   return seed();
 }
 let state = load();
-applySchoolPhotos();
-applySampleDemoGroups();
-repairLegacyDemoStages();
+if (!Array.isArray(state.savedQuotationDrafts)) {
+  state.savedQuotationDrafts = state.savedQuotationDraft ? [state.savedQuotationDraft] : [];
+  delete state.savedQuotationDraft;
+  save(state);
+}
 quotationDraft = state.quotationDraft ? migrateQuotationDraft(state.quotationDraft) : createQuotationDraft();
-let staffFunctions = state.staffFunctions ?? Object.fromEntries(staffFunctionGroups.flatMap(({ title, positions }) =>
+const defaultStaffFunctions = Object.fromEntries(staffFunctionGroups.flatMap(({ title, positions }) =>
   positions.map(position => [position, { group: title, title: staffFunctionNames[position] || position, duty: staffResponsibilities[position] }])));
+let staffFunctions = { ...defaultStaffFunctions, ...(state.staffFunctions || {}) };
+let rolePermissions = Object.fromEntries(Object.keys(staffFunctions).map(role => [role,
+  [...new Set(state.rolePermissions?.[role] ?? initialRolePermissions[role] ?? [])]]));
 let staffByRole = Object.fromEntries(Object.keys(staffFunctions).map(position => {
   const savedNames = state.staffByRole?.[position];
   const migrateSupervisor = position === '主管' && !state.staffFunctions && !state.quotationRoles && !savedNames?.length;
   const names = migrateSupervisor ? initialStaffByRole[position] : savedNames ?? initialStaffByRole[position] ?? [];
   return [position, [...new Set(names.map(staffDisplayName))]];
 }));
-state.employee = account?.name ?? staffDisplayName(state.employee);
+state.employee = staffDisplayName(state.employee);
+// Apply the prototype entry identity once, including browsers with older demo data.
+if (!state.ownerEntryApplied) {
+  state.activeRole = '老板';
+  state.employee = staffByRole['老板']?.[0] || '';
+  state.ownerEntryApplied = true;
+  save();
+}
+state.activeRole ||= Object.keys(staffByRole).find(position => staffByRole[position].includes(state.employee)) || state.role || '业务员';
+if (!state.employee) state.employee = staffByRole[state.activeRole]?.[0] || '';
 removeUnassignedStaffFunctions();
-const staffPicker = document.querySelector('#role');
+const activeRolePicker = document.querySelector('#active-role');
 
 function removeUnassignedStaffFunctions() {
   if (state.staffUnassignedCleanupApplied) return;
-  const assigned = Object.keys(staffFunctions).filter(position => staffByRole[position].some(Boolean));
-  staffFunctions = Object.fromEntries(assigned.map(position => [position, staffFunctions[position]]));
-  staffByRole = Object.fromEntries(assigned.map(position => [position, staffByRole[position]]));
-  state = { ...state, staffFunctions, staffByRole, staffUnassignedCleanupApplied: true };
+  state = { ...state, staffFunctions, staffByRole, rolePermissions, staffUnassignedCleanupApplied: true };
   save();
 }
 
@@ -338,55 +419,66 @@ function staffDisplayName(name) {
 }
 
 function renderStaffPicker() {
-  if (account) {
-    staffPicker.closest('.role-label').hidden = true;
-    const accountLabel = document.querySelector('#staff-account');
-    accountLabel.hidden = false;
-    accountLabel.innerHTML = `<strong>${e(account.name)}</strong><span>${account.administrator ? '管理员' : '员工'}</span><button type="button" class="small link">退出</button>`;
-    accountLabel.querySelector('button').onclick = async () => {
-      try {
-        const response = await fetch('/api/auth/sign-out', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-        if (!response.ok) throw new Error();
-        location.replace('/signin.html');
-      } catch { showAlert('退出失败，请重试。', 'error'); }
-    };
-    document.querySelector('.demo-label').textContent = '账号登录 · 业务数据本机保存';
-    return;
-  }
-  const names = [...new Set(Object.values(staffByRole).flat())];
-  staffPicker.innerHTML = `<option value="">选择员工</option>${names.map(name => `<option value="${e(name)}">${e(name)}</option>`).join('')}`;
-  staffPicker.value = names.includes(state.employee) ? state.employee : '';
-  workbenchComboboxes.get(staffPicker)?.sync();
+  const accountName = document.querySelector('#account-name');
+  const accountRole = document.querySelector('#account-role');
+  document.querySelector('#simulated-controls').hidden = false;
+  const roles = Object.keys(staffFunctions);
+  if (!roles.includes(state.activeRole)) state.activeRole = roles[0] || '';
+  activeRolePicker.innerHTML = roles.map(position =>
+    `<option value="${e(position)}">${e(position)}</option>`
+  ).join('');
+  activeRolePicker.value = state.activeRole;
+  workbenchComboboxes.get(activeRolePicker)?.sync();
+  accountName.textContent = '当前角色';
+  accountRole.textContent = state.activeRole || '未选择角色';
 }
 
 function employeeRoles(employee = state.employee) {
-  if (account && employee === account.name) return account.businessRoles;
-  return Object.keys(staffByRole).filter(position => staffByRole[position].includes(employee));
+  return state.activeRole ? [state.activeRole] : [];
 }
 
 function recordActor(preferredRoles = []) {
   const roles = employeeRoles();
-  return { role: roles.find(position => preferredRoles.includes(position)) || roles[0] || '', employee: account?.name || (roles.length ? state.employee : '') };
+  return { role: state.activeRole || '', employee: state.employee || state.activeRole || '' };
 }
 
 function actorLabel(record) {
-  return staffDisplayName(record.employee) || '填写人未记录';
+  const role = record.role ? staffFunctionName(record.role) : '';
+  const employee = staffDisplayName(record.employee);
+  if (employee && role) return `${employee} · ${role}`;
+  if (employee) return employee;
+  return role || '填写人未记录';
 }
 
 function requireEmployee() {
-  if (recordActor().employee) return true;
-  showAlert('请先在左下角设置中选择当前员工。');
+  if (recordActor().role) return true;
+  showAlert('请先在侧栏选择当前角色。');
   setSidebarOpen(true);
-  (workbenchComboboxes.get(staffPicker)?.input || staffPicker).focus();
+  (workbenchComboboxes.get(activeRolePicker)?.input || activeRolePicker).focus();
   return false;
 }
 
 function quotationRoles() {
-  return account?.quoteRoles ?? state.quotationRoles ?? initialQuotationRoles;
+  return Object.keys(rolePermissions).filter(role => rolePermissions[role].includes('quotation-calculator'));
 }
 
 function canUseQuotationCalculator() {
-  return employeeRoles().some(position => quotationRoles().includes(position));
+  return isSuperAdministrator() || hasRolePermission('quotation-calculator');
+}
+
+function canViewQuotationRecords() {
+  return isSuperAdministrator() || hasRolePermission('quotation-view') || canUseQuotationCalculator();
+}
+
+function isSuperAdministrator() {
+  return ['老板', '老板娘'].includes(state.activeRole);
+}
+
+function requireQuotationViewPermission() {
+  if (!requireEmployee()) return false;
+  if (canViewQuotationRecords()) return true;
+  showAlert('当前角色没有报价查询权限。');
+  return false;
 }
 
 function requireQuotationPermission() {
@@ -397,19 +489,46 @@ function requireQuotationPermission() {
 }
 
 function canManageStaff() {
-  return account ? account.administrator : staffAdministrators().includes(state.employee);
+  return isSuperAdministrator() || hasRolePermission('staff-manage');
+}
+
+function hasRolePermission(action) {
+  if (isSuperAdministrator()) return true;
+  return (rolePermissions[state.activeRole] || []).includes(action);
+}
+
+function canPerformOrderAction(action, button) {
+  if (action === 'record') return hasRolePermission('add-record');
+  if (action === 'task') {
+    const task = TASKS.find(item => item.key === button.dataset.key);
+    return Boolean(task && hasRolePermission(task.key === 'delivery' ? 'delivery-record' : `task-${task.key}`));
+  }
+  if (action === 'upload-sample-files') {
+    const permission = { pattern: 'upload-pattern', bom: 'edit-materials', development: 'upload-sample-files' }[button.dataset.key];
+    return Boolean(permission && hasRolePermission(permission));
+  }
+  const permission = {
+    new: 'new', 'edit-order': 'edit-order', 'repeat-order': 'repeat-order', repeat: 'convert-sample-round',
+    'edit-quote': 'edit-project-quote', 'track-sample': 'track-sample',
+    'toggle-sample-pause': 'edit-order', 'bom-item': 'edit-materials', 'add-bom-item': 'edit-materials',
+    candidate: 'edit-materials', dismiss: 'edit-materials', 'link-sample-quote': 'link-sample-quote',
+    'edit-process': 'edit-process', 'confirm-sample-round': 'confirm-sample-round',
+    'convert-sample-round': 'convert-sample-round', 'select-development-round': 'edit-order',
+    print: 'sample-print', 'delete-sample': 'edit-order'
+  }[action];
+  return Boolean(permission && hasRolePermission(permission));
 }
 
 function staffAdministrators() {
-  return state.staffAdministrators ?? staffByRole.老板 ?? initialStaffByRole.老板;
+  return [];
 }
 
 function renderQuotationAccess(title) {
   workspaceActions.replaceChildren();
   app.innerHTML = `<section class="panel" aria-labelledby="quote-access-title">
     <h1 id="quote-access-title" class="sr-only">${e(title)}</h1>
-    <div class="panel-body">${alertMarkup(state.employee ? '当前员工没有报价权限' : '请先选择当前员工', {
-      description: state.employee ? '请联系管理员在员工角色中开通权限。' : '在左侧设置中选择当前员工后继续。'
+    <div class="panel-body">${alertMarkup('当前角色没有报价权限', {
+      description: '请联系管理员在员工管理中开通权限。'
     })}</div>
   </section>`;
 }
@@ -523,14 +642,14 @@ function installSampleScenarios() {
     ['unquoted', '待报价', {}],
     ['offered', '报价已录入 · 待客户接受', {}, { offered: true }],
     ['quoted', '已报价 · 待准备', { quote: true }],
-    ['process', '已填写工艺单', { quote: true, process: true }],
-    ['pattern', '已完成制版', { quote: true, pattern: true }],
-    ['materials', '已完成配料', { quote: true, bom: true, materials: true }],
-    ['process-pattern', '工艺单和制版已完成 · 待配料', { quote: true, process: true, pattern: true }],
-    ['process-materials', '工艺单和配料已完成 · 待制版', { quote: true, process: true, bom: true, materials: true }],
-    ['pattern-materials', '制版和配料已完成 · 待工艺单', { quote: true, pattern: true, bom: true, materials: true }],
-    ['bom', 'BOM 已确认 · 待面辅料到位', { quote: true, process: true, pattern: true, bom: true }],
-    ['prepared', '工艺单、制版、配料均完成', { quote: true, process: true, pattern: true, bom: true, materials: true }],
+    ['process', '已填写工艺文件', { quote: true, process: true }],
+    ['pattern', '已完成版型文件', { quote: true, pattern: true }],
+    ['materials', '已完成物料清单', { quote: true, bom: true, materials: true }],
+    ['process-pattern', '工艺文件和版型文件已完成 · 待物料清单', { quote: true, process: true, pattern: true }],
+    ['process-materials', '工艺文件和物料清单已完成 · 待版型文件', { quote: true, process: true, bom: true, materials: true }],
+    ['pattern-materials', '版型文件和物料清单已完成 · 待工艺文件', { quote: true, pattern: true, bom: true, materials: true }],
+    ['bom', '物料清单已确认 · 待面辅料到位', { quote: true, process: true, pattern: true, bom: true }],
+    ['prepared', '工艺文件、版型文件、物料清单均完成', { quote: true, process: true, pattern: true, bom: true, materials: true }],
     ['development', '开发样已完成 · 待转为产前样', { development: true }],
     ['made', '产前样已制作 · 待内部检查', { development: true, sample: true }],
     ['internal', '内部已确认 · 待寄样', { development: true, sample: true, internal: true }, { tracking: '待寄样' }],
@@ -587,6 +706,7 @@ function statusOf(order) {
     if (order.paused) return '搁置';
     return taskCompleted(order, 'sample') ? '打样完成' : '打样中';
   }
+  if (order.kind === 'production' && order.deliveredAt) return '已交付';
   if (order.kind === 'production' && order.tasks.payment) return '已结款';
   return PHASES[phaseOf(order)];
 }
@@ -626,7 +746,7 @@ async function storeProcessFiles(entries) {
     for (const { key, file } of entries) store.put(file, key);
     transaction.oncomplete = resolve;
     transaction.onerror = () => reject(transaction.error);
-    transaction.onabort = () => reject(transaction.error || new Error('工艺单保存失败'));
+    transaction.onabort = () => reject(transaction.error || new Error('工艺文件保存失败'));
   });
 }
 async function readProcessFile(key) {
@@ -701,14 +821,68 @@ function createQuotationDraft() {
   return {
     id: uid('draft'),
     customer: '',
+    contact: '',
+    contactPhone: '',
     style: '',
     colors: [newQuoteColor()],
     marginFactor: '',
     includesTax: false,
     includesShipping: false,
     fixedCosts: Object.fromEntries(fixedQuotationCategories.map(category => [category, ''])),
-    lines: quotationCategories.map(category => ({ id: uid('cost'), category, name: '', unitPrice: '', usage: '' }))
+    lines: quotationCategories.map(category => ({ id: uid('cost'), category, name: '', unitPrice: '', usage: '' })),
+    styles: [],
+    activeStyleId: 'main-style'
   };
+}
+
+function quotationStyleSnapshot(draft) {
+  const { id, customer, contact, contactPhone, quoteOwner, styles, archivedCustomerId, editQuoteId, quoteNumber, savedAt, employee, role, ...style } = draft;
+  return { ...structuredClone(style), id: draft.activeStyleId || 'main-style' };
+}
+
+function mergeActiveQuotationStyle(draft, snapshot = quotationStyleSnapshot(draft)) {
+  const next = { ...draft, ...structuredClone(snapshot), id: draft.id, styles: draft.styles || [], activeStyleId: snapshot.id };
+  for (const key of ['customer', 'quoteOwner', 'archivedCustomerId', 'editQuoteId', 'quoteNumber']) {
+    if (draft[key] !== undefined) next[key] = draft[key];
+  }
+  return next;
+}
+
+function quotationStyleSummary(style) {
+  const totals = quotationTotals(style);
+  return { quantity: totals.quantity, grandTotal: totals.grandTotal, ready: clientQuotation(style, totals).ready };
+}
+
+function quotationStyleCards(draft) {
+  const current = quotationStyleSnapshot(draft);
+  const styles = Array.isArray(draft.styles) ? structuredClone(draft.styles) : [];
+  const index = styles.findIndex(style => style.id === current.id);
+  if (index >= 0) styles[index] = current;
+  else styles.push(current);
+  return styles.filter((style, itemIndex, all) => all.findIndex(item => item.id === style.id) === itemIndex);
+}
+
+function renderQuotationStyleCard(style, index, activeId, canRemove) {
+  const summary = quotationStyleSummary(style);
+  const current = style.id === activeId;
+  return `<article class="quote-style-card${current ? ' is-active' : ''}" data-quote-style-card="${e(style.id)}">
+    <button type="button" class="quote-style-card-main" data-action="select-quote-style" data-style-id="${e(style.id)}" aria-pressed="${current}">
+      <span class="quote-style-card-photo">${style.photo ? `<img src="${e(style.photo)}" alt="">` : '<span>＋ 照片</span>'}</span>
+      <span class="quote-style-card-copy"><strong data-style-summary-name>${e(style.style || `款式 ${String(index + 1).padStart(2, '0')}`)}</strong><small>${e(style.styleNumber || '款式编号待生成')}</small><span>${money(summary.quantity)} 件 · ${summary.ready ? '¥' + quoteMoney.format(summary.grandTotal) : '金额待完善'}</span></span>
+      <span class="quote-style-card-state">${current ? '当前编辑' : '点击编辑'}</span>
+    </button>
+    ${canRemove ? `<button type="button" class="quote-style-card-remove" data-action="remove-quote-style" data-style-id="${e(style.id)}" aria-label="移除${e(style.style || `款式 ${index + 1}`)}" title="移除款式">×</button>` : ''}
+    <label class="quote-style-card-upload" aria-label="${style.photo ? '更换款式图片' : '上传款式图片'}"><input type="file" accept="image/jpeg,image/png,image/webp" data-style-photo="${e(style.id)}" hidden><span>${style.photo ? '更换图片' : '上传图片'}</span></label>
+  </article>`;
+}
+
+function refreshQuotationStyleCard(styleId) {
+  const cards = quotationStyleCards(quotationDraft);
+  const index = cards.findIndex(style => style.id === styleId);
+  if (index < 0) return;
+  const card = app.querySelector(`[data-quote-style-card="${CSS.escape(styleId)}"]`);
+  if (!card) return;
+  card.outerHTML = renderQuotationStyleCard(cards[index], index, quotationDraft.activeStyleId, cards.length > 1);
 }
 
 function newQuoteColor(sizes = []) {
@@ -809,27 +983,27 @@ function currentQuoteStyleNumber(draft) {
 }
 
 function addExampleQuotationDraft() {
-  if (state.exampleQuotationDraftChecked) return;
-  const next = { ...state, exampleQuotationDraftChecked: true };
-  const { lines, fixedCosts, ...fields } = quotationDraft;
-  const hasInput = [
-    fields.customer, fields.style, fields.photo, fields.sizeRange,
-    fields.quantityPerColor, fields.colorCount, fields.marginFactor, ...Object.values(fixedCosts),
-    ...lines.flatMap(line => [line.name, line.unitPrice, line.usage])
-  ].some(value => value !== '' && value != null);
-  if (!hasInput) {
-    const quote = state.assets.flatMap(asset => asset.quotationHistory || []).find(quote => quote.id === 'TEST-Q-01');
-    if (quote) {
-      const { customer, style, photo, marginFactor, colors, sizeRange, quantityPerColor, colorCount } = quote;
-      next.quotationDraft = { ...createQuotationDraft(), customer, style, photo, marginFactor,
-        colors: structuredClone(colors), sizeRange, quantityPerColor, colorCount,
-        lines: structuredClone(quote.lines), fixedCosts: { ...quote.fixedCosts } };
-    }
-  }
-  if (save(next)) {
-    state = next;
-    quotationDraft = next.quotationDraft || quotationDraft;
-  }
+  const drafts = state.savedQuotationDrafts || [];
+  if (drafts.some(draft => draft.id === 'DRAFT-AOPIN-01')) return;
+  const next = structuredClone(state);
+  const draft = {
+    ...createQuotationDraft(), id: 'DRAFT-AOPIN-01', customer: '青禾学校',
+    style: '夏季运动短袖', styleNumber: 'QH-2026-008', styleNumberCustomer: assetNameKey('青禾学校'),
+    colors: [
+      { name: '白色', sizes: [{ size: 'S', quantity: 80 }, { size: 'M', quantity: 120 }, { size: 'L', quantity: 100 }] },
+      { name: '藏青', sizes: [{ size: 'S', quantity: 60 }, { size: 'M', quantity: 100 }, { size: 'L', quantity: 80 }] }
+    ],
+    marginFactor: 0.8, includesTax: false, includesShipping: false,
+    lines: [
+      { id: 'DRAFT-COST-FABRIC', category: '面料', name: '速干针织布', unitPrice: 32, usage: 0.55 },
+      { id: 'DRAFT-COST-TRIM', category: '辅料', name: '领口罗纹及织唛', unitPrice: 4.5, usage: 1 },
+      { id: 'DRAFT-COST-PROCESS', category: '工艺', name: '印花与车缝', unitPrice: 6, usage: 1 }
+    ],
+    fixedCosts: { 工价: 18, 管理费: 6 }, savedAt: now(), employee: '林总', role: '老板'
+  };
+  next.savedQuotationDrafts = [draft, ...drafts];
+  next.exampleQuotationDraftChecked = true;
+  if (save(next)) state = next;
 }
 
 function quotationLineAmount(line) {
@@ -848,8 +1022,21 @@ function validQuoteCosts(draft) {
 }
 
 function migrateQuotationDraft(draft) {
+  draft = draft || {};
   delete draft.packaging;
   draft.id ||= uid('draft');
+  draft.customer = String(draft.customer || '');
+  draft.contact = String(draft.contact || '');
+  draft.contactPhone = String(draft.contactPhone || '');
+  draft.style = String(draft.style || '');
+  draft.lines = Array.isArray(draft.lines) ? draft.lines : [];
+  draft.colors = Array.isArray(draft.colors) ? draft.colors : [newQuoteColor()];
+  draft.colors = draft.colors.map(color => ({
+    name: String(color?.name || ''),
+    sizes: Array.isArray(color?.sizes) ? color.sizes.map(row => ({ size: String(row?.size || ''), quantity: row?.quantity ?? '' })) : []
+  }));
+  draft.marginFactor ??= '';
+  draft.quantityMode ||= 'matrix';
   draft.fixedCosts ||= Object.fromEntries(fixedQuotationCategories.map(category => {
     const amount = draft.lines.filter(line => line.category === category)
       .reduce((sum, line) => sum + quotationLineAmount(line), 0);
@@ -857,12 +1044,19 @@ function migrateQuotationDraft(draft) {
   }));
   draft.lines = draft.lines.filter(line => !fixedQuotationCategories.includes(line.category));
   for (const line of draft.lines) {
+    line.category ||= '面料';
+    line.name = String(line.name || '');
+    line.unitPrice ??= '';
+    line.usage ??= '';
     if (line.category === '压胶或印花工艺') line.category = '工艺';
   }
+  draft.styles = Array.isArray(draft.styles) ? draft.styles.map(item => migrateQuotationDraft(item)) : [];
+  draft.activeStyleId ||= 'main-style';
   return draft;
 }
 
 function quotationTotals(draft) {
+  draft = migrateQuotationDraft(draft);
   const totals = Object.fromEntries(quotationCategories.map(category => [category, 0]));
   for (const line of draft.lines) {
     totals[line.category] += quotationLineAmount(line);
@@ -881,11 +1075,11 @@ function quotationTotals(draft) {
 
 function validQuoteSize(row) {
   const quantity = Number(row.quantity);
-  return Boolean(row.size.trim() && Number.isSafeInteger(quantity) && quantity > 0 && quantity <= 100000000);
+  return Boolean(String(row?.size || '').trim() && Number.isSafeInteger(quantity) && quantity > 0 && quantity <= 100000000);
 }
 
 function quoteColorQuantity(color) {
-  return color.name.trim() ? color.sizes.reduce((sum, row) => sum + (validQuoteSize(row) ? Number(row.quantity) : 0), 0) : 0;
+  return String(color?.name || '').trim() ? (color.sizes || []).reduce((sum, row) => sum + (validQuoteSize(row) ? Number(row.quantity) : 0), 0) : 0;
 }
 
 function validQuoteTotal(value) {
@@ -1070,6 +1264,8 @@ function renderQuotationCalculator() {
     renderQuotationAccess('报价计算器');
     return;
   }
+  quotationDraft = migrateQuotationDraft(quotationDraft || createQuotationDraft());
+  state.quotationDraft = quotationDraft;
   const entryScroll = app.querySelector('.quote-entry')?.scrollTop ?? 0;
   const previewScroll = app.querySelector('.quote-client-panel > .panel-body')?.scrollTop ?? 0;
   const totals = quotationTotals(quotationDraft);
@@ -1083,31 +1279,36 @@ function renderQuotationCalculator() {
       })}</div>` : ''}
       <button type="button" class="small" data-action="save-quote-draft">保存草稿</button>
       <button type="button" class="small" data-action="clear-quote">清空填写</button>
-      <button type="button" class="small primary" data-action="save-quote" ${quotationDraft.archivedCustomerId ? 'disabled' : ''}>保存报价</button>
+      <button type="button" class="small primary" data-action="save-quote" ${quotationDraft.archivedCustomerId ? 'disabled' : ''}>提交报价</button>
     </div>`;
   app.innerHTML = `<section class="quote-page">
     <h1 class="sr-only">报价计算器</h1>
     <div class="quote-entry">
       <section class="panel quote-style-panel">
-        <div class="panel-heading quote-style-heading"><h2>客户与款式</h2>
-          ${state.savedQuotationDraft ? '<button type="button" class="link small" data-action="restore-quote-draft">恢复草稿</button>' : ''}
+        <div class="panel-heading quote-style-heading"><h2>客户信息</h2>
+          ${state.savedQuotationDrafts?.some(draft => draft.id === quotationDraft.id) ? '<button type="button" class="link small" data-action="restore-quote-draft">恢复草稿</button>' : ''}
         </div>
         <div class="panel-body quote-style-body">
-          <div class="quote-photo-panel">
-            <label class="quote-photo" for="quote-photo-input">
-              ${quotationDraft.photo ? `<img src="${e(quotationDraft.photo)}" alt="款式照片">` : '<span>＋ 上传照片</span>'}
-            </label>
-            <input class="sr-only" id="quote-photo-input" type="file" accept="image/jpeg,image/png,image/webp" aria-label="${quotationDraft.photo ? '更换款式照片' : '上传款式照片'}">
-            ${quotationDraft.photo ? '<button type="button" class="quote-photo-remove" data-action="remove-quote-photo" aria-label="移除照片" title="移除照片"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#trash"/></svg></button>' : ''}
-          </div>
           <div class="quote-meta-grid">
-            <label class="field">客户<input data-quote-field="customer" ${quotationDraft.editQuoteId ? '' : 'list="quote-customers"'} autocomplete="off"  maxlength="100" value="${e(quotationDraft.customer)}" placeholder="选择或输入客户名称" ${quotationDraft.editQuoteId ? 'readonly' : ''}></label>
+            <label class="field">客户<input data-quote-field="customer" ${quotationDraft.editQuoteId ? '' : 'list="quote-customers"'} autocomplete="off" maxlength="100" value="${e(quotationDraft.customer)}" placeholder="搜索或输入客户" ${quotationDraft.editQuoteId ? 'readonly' : ''}></label>
             <datalist id="quote-customers">${customers.map(name => `<option value="${e(name)}"></option>`).join('')}</datalist>
-            <label class="field">报价负责人<input id="quote-owner" value="${e(quoteOwner())}" placeholder="请选择当前员工" readonly></label>
-            <label class="field">款式名称<input data-quote-field="style" value="${e(quotationDraft.style)}" placeholder="输入款式名称"></label>
-            <label class="field">款式编号<input id="quote-style-number" value="${e(currentQuoteStyleNumber(quotationDraft))}" placeholder="自动生成" readonly></label>
-
+            <label class="field">联系人<input data-quote-field="contact" maxlength="50" value="${e(quotationDraft.contact || '')}" placeholder="选填"></label>
+            <label class="field">联系方式<input data-quote-field="contactPhone" maxlength="50" value="${e(quotationDraft.contactPhone || '')}" placeholder="选填"></label>
+            <label class="field">报价负责人<input id="quote-owner" value="${e(quoteOwner())}" placeholder="随当前角色填写" readonly></label>
           </div>
+        </div>
+      </section>
+      <section class="panel quote-styles-panel" aria-labelledby="quote-styles-title">
+        <div class="panel-heading quote-styles-heading"><h2 id="quote-styles-title">报价款式</h2><div class="quote-style-add-actions"><button type="button" class="small" data-action="add-quote-style">空白款式</button><button type="button" class="small" data-action="import-quote-styles">导入款式图片</button><input id="quote-style-files" type="file" accept="image/*" multiple hidden></div></div>
+        <div class="panel-body quote-styles-list">
+          ${quotationStyleCards(quotationDraft).map((style, index, cards) => renderQuotationStyleCard(style, index, quotationDraft.activeStyleId, cards.length > 1)).join('')}
+        </div>
+      </section>
+      <section class="panel quote-current-style-panel" aria-labelledby="quote-current-style-title">
+        <div class="panel-heading"><h2 id="quote-current-style-title">当前款式</h2></div>
+        <div class="panel-body quote-current-style-fields">
+          <label class="field">款式名称<input data-quote-field="style" value="${e(quotationDraft.style || '')}" placeholder="输入款式名称"></label>
+          <label class="field">款式编号<input id="quote-style-number" value="${e(currentQuoteStyleNumber(quotationDraft))}" placeholder="自动生成" readonly></label>
         </div>
       </section>
       <section class="panel quote-quantity-card" aria-labelledby="quote-quantities-title">
@@ -1172,7 +1373,8 @@ function renderQuotationCalculator() {
       </section>
     </div>
   </section>`;
-  app.querySelector('#quote-photo-input').onchange = async event => {
+  enhanceComboboxes();
+  app.querySelector('#quote-photo-input')?.addEventListener('change', async event => {
     const [file] = event.target.files;
     if (!file) return;
     const draft = quotationDraft;
@@ -1199,13 +1401,17 @@ function renderQuotationCalculator() {
     } finally {
       URL.revokeObjectURL(imageUrl);
     }
-  };
+  });
   app.querySelectorAll('[data-quote-field]').forEach(input => input.addEventListener('input', () => {
     quotationDraft[input.dataset.quoteField] = input.value;
     app.querySelector('#quote-style-number').value = currentQuoteStyleNumber(quotationDraft);
     saveQuotationDraft();
     refreshQuotationResults();
   }));
+  app.querySelector('[data-quote-field="style"]')?.addEventListener('blur', () => {
+    saveQuotationDraft();
+    refreshQuotationStyleCard(quotationDraft.activeStyleId);
+  });
   app.querySelectorAll('[data-quote-checkbox]').forEach(input => input.addEventListener('change', () => {
     quotationDraft[input.dataset.quoteCheckbox] = input.checked;
     saveQuotationDraft();
@@ -1309,8 +1515,12 @@ function saveQuotationDraft() {
 function storeQuotationDraft() {
   if (!requireQuotationPermission()) return;
   const savedQuotationDraft = { ...structuredClone(quotationDraft), ...recordActor(quotationRoles()) };
-  if (!save({ ...state, quotationDraft, savedQuotationDraft })) return;
-  state.savedQuotationDraft = savedQuotationDraft;
+  const drafts = [...(state.savedQuotationDrafts || [])];
+  const index = drafts.findIndex(draft => draft.id === savedQuotationDraft.id);
+  if (index >= 0) drafts[index] = savedQuotationDraft;
+  else drafts.unshift(savedQuotationDraft);
+  if (!save({ ...state, quotationDraft, savedQuotationDrafts: drafts })) return;
+  state.savedQuotationDrafts = drafts;
   renderQuotationCalculator();
   workspaceActions.querySelector('[data-action="save-quote-draft"]').focus();
   showAlert('报价草稿已保存', 'success');
@@ -1320,7 +1530,13 @@ function replaceQuotationDraft(draft) {
   if (!save({ ...state, quotationDraft: draft })) return;
   state.quotationDraft = draft;
   quotationDraft = draft;
-  if (location.hash !== '#quotations') { location.hash = 'quotations'; return; }
+  if (location.hash !== '#quotations') {
+    location.hash = 'quotations';
+    // Hashchange is asynchronous; render immediately so the new-entry view
+    // does not briefly retain the management page DOM.
+    render();
+    return;
+  }
   renderQuotationCalculator();
   app.querySelector('[data-quote-field="customer"]').focus();
 }
@@ -1339,8 +1555,8 @@ function quoteTerms({ includesTax, includesShipping }) {
 }
 
 function clientQuotation(draft, totals) {
-  const customer = draft.customer.trim();
-  const style = draft.style.trim();
+  const customer = String(draft?.customer || '').trim();
+  const style = String(draft?.style || '').trim();
   const { quantity, unitPrice, grandTotal } = quotationDisplay(totals);
   return {
     ready: Boolean(customer && style && totals.quantity > 0
@@ -1361,7 +1577,7 @@ function clientQuotation(draft, totals) {
 }
 
 function clientQuoteQuantities(draft) {
-  const colors = draft.colors?.filter(color => color.name.trim()) || [];
+  const colors = draft.colors?.filter(color => String(color?.name || '').trim()) || [];
   const sizes = existingQuoteSizes(draft);
   if (draft.quantityMode === 'total' || !colors.length || !sizes.length) return null;
   const quantities = colors.map(color => new Map(color.sizes.filter(validQuoteSize)
@@ -1686,6 +1902,8 @@ async function saveQuotation() {
     id: quoteId,
     quoteNumber,
     customer: customer.name,
+    contact: draft.contact || '',
+    contactPhone: draft.contactPhone || '',
     style: quotationDraft.style.trim(),
     styleNumber,
     styleReservationId: draft.styleReservationId || draft.id,
@@ -1701,6 +1919,7 @@ async function saveQuotation() {
     marginFactor: Number(quotationDraft.marginFactor) || null,
     lines: structuredClone(quotationDraft.lines),
     fixedCosts: { ...quotationDraft.fixedCosts },
+    styles: structuredClone(quotationDraft.styles || []),
     ...currentTotals,
     ...recordActor(quotationRoles()),
     savedAt: previousQuote?.savedAt || now(),
@@ -1712,7 +1931,7 @@ async function saveQuotation() {
   };
   const archivedDraft = { ...quotationDraft, quoteOwner: quote.quoteOwner, editQuoteId: quoteId, quoteNumber, archivedCustomerId: customer.id };
   const nextState = { ...state, assets, quotationDraft: archivedDraft };
-  if (nextState.savedQuotationDraft?.id === quotationDraft.id) delete nextState.savedQuotationDraft;
+  nextState.savedQuotationDrafts = (nextState.savedQuotationDrafts || []).filter(draft => draft.id !== quotationDraft.id);
   if (!save(nextState)) {
     showAlert('浏览器存储空间不足，报价尚未保存。', 'error');
     return;
@@ -1741,7 +1960,8 @@ function prerequisites(order, key) {
 
 function canArrangeProduction(sample) {
   return sample.kind === 'sample' && !sample.paused && taskCompleted(sample, 'final')
-    && Boolean(sample.snapshot) && !sample.snapshotNeedsReview;
+    && Boolean(sample.snapshot) && !sample.snapshotNeedsReview
+    && !state.orders.some(order => order.kind === 'production' && order.sampleId === sample.id);
 }
 
 function missingLabels(order, key) {
@@ -1853,25 +2073,39 @@ workspaceSidebar.addEventListener('keydown', event => {
 setSidebarOpen(!narrowWorkspace.matches);
 
 function render() {
+  if (window.__vueQuotationMounted && ['quotations', 'quotation-management'].some(route => location.hash.slice(1).startsWith(route))) return;
+  const staffNavigation = pageNavLinks.find(link => link.hash === '#settings/roles');
+  if (staffNavigation) staffNavigation.hidden = !canManageStaff();
   const route = location.hash.slice(1) || 'samples';
+  if (route === 'business' || route === 'materials' || route === 'settings') {
+    const module = route === 'business' ? '业务模块' : route === 'materials' ? '资料' : '系统设置';
+    renderModuleHome(module);
+    return;
+  }
+  if (['settings/roles', 'settings'].includes(route) && !canManageStaff()) {
+    location.replace('#samples');
+    return;
+  }
   const isOrder = route.startsWith('order/');
   const order = isOrder ? currentOrder() : null;
   if (isOrder && !order) { location.hash = 'samples'; return; }
   if (route === 'orders/details') { location.replace('#orders'); return; }
-  if (route === 'assets/employees') { location.replace('#settings/roles'); return; }
   const fromLibrary = route === 'sample-library' || (order?.kind === 'sample' && route.endsWith('/confirmation'));
-  const routeSection = fromLibrary ? 'samples' : order ? (order.kind === 'sample' ? 'samples' : 'orders')
-    : route.startsWith('quotation-management/') ? 'quotations' : route.split('/')[0];
+  const routeSection = fromLibrary ? 'business' : order ? 'business'
+    : ['quotations', 'quotation-management'].includes(route.split('/')[0]) || route.startsWith('quotation-management/') ? 'business' : ['samples', 'orders'].includes(route.split('/')[0]) ? 'business'
+    : route.split('/')[0];
   const page = fromLibrary ? 'sample-library' : order ? (order.kind === 'sample' ? 'sample-details' : 'orders') : ({
     'samples/details': 'sample-details', 'samples/ready': 'samples',
     'quotation-management/singles': 'quotation-management', 'quotation-management/batches': 'quotation-management'
   }[route] || route);
-  const pageLink = pageNavLinks.find(link => link.dataset.page === page || link.hash === `#${route}`
-    || (link.dataset.page === 'customers' && route.startsWith('assets/customers/')));
-  const isStyleArchive = route === 'assets/styles';
-  const section = routeSection === 'assets' && ['fabric-purchases', 'trim-purchases'].includes(pageLink?.dataset.page)
-    ? 'purchases' : routeSection;
-  if (routeSection === 'assets' && !pageLink && !isStyleArchive) { location.replace('#assets'); return; }
+  const pageLink = pageNavLinks.find(link => link.dataset.page === page || link.hash === `#${route}`);
+  const assetCategory = ({
+    assets: '面料', 'assets/trims': '辅料', 'assets/customers': '客户',
+    'assets/suppliers': '供应商', 'assets/styles': '款式', 'assets/employees': '员工档案'
+  })[route] || (route.startsWith('assets/customers/') ? '客户' : '');
+  const isPurchase = ['面料', '辅料'].includes(assetCategory);
+  const section = isPurchase ? 'business' : routeSection;
+  if (routeSection === 'assets' && !assetCategory) { location.replace('#assets'); return; }
   if (section === 'settings' && !pageLink) { location.replace('#settings/roles'); return; }
 
   for (const link of mainNavLinks) {
@@ -1886,33 +2120,53 @@ function render() {
   }
   const sectionLink = mainNavLinks.find(link => link.dataset.nav === section);
   updateQuotationNavigation();
-  const pageTitle = section === 'settings' ? '设置' : sectionLink?.textContent.trim() || '打样工作台';
-  const parentHref = section === 'settings' ? '#settings/roles' : sectionLink?.hash || '#samples';
-  const samplePageTitles = { samples: '打样进度总览', 'sample-details': '打样详情' };
-  const subTitle = isStyleArchive ? '款式' : pageLink?.textContent.trim() || samplePageTitles[page] || (order?.kind === 'production' ? order.name || order.id : '');
+  const pageTitle = section === 'settings' ? '设置' : sectionLink?.textContent.trim() || '打样项目';
+  const parentHref = sectionLink?.hash;
+  const assetTitle = ({ 面料: '面料采购', 辅料: '辅料采购', 客户: '客户资料', 供应商: '供应商资料', 款式: '款式' })[assetCategory];
+  const samplePageTitles = { 'sample-details': '打样详情' };
+  const subTitle = route === 'quotations' ? '报价计算器'
+    : assetTitle || pageLink?.textContent.trim() || samplePageTitles[page] || (order?.kind === 'production' ? order.name || order.id : '');
   const [, , customerId, customerTab] = route.split('/');
   const customer = route.startsWith('assets/customers/')
     ? state.assets.find(asset => asset.id === customerId && asset.category === '客户')
     : null;
   const levels = subTitle ? [[pageTitle, parentHref], [subTitle]] : [[pageTitle]];
   if (customer || (order && fromLibrary)) {
-    levels.at(-1).push(pageLink.hash);
+    levels.at(-1).push(customer ? '#assets/customers' : pageLink.hash);
     levels.push([customer ? customer.name : '确认记录']);
   }
-  document.querySelector('#workspace-location').innerHTML = levels.map(([title, href]) => href
-    ? `<a href="${e(href)}">${e(title)}</a>` : `<strong aria-current="page">${e(title)}</strong>`)
+  document.querySelector('#workspace-location').innerHTML = levels.map(([title, href], index) => href
+    ? `<a href="${e(href)}">${e(title)}</a>` : index === levels.length - 1 ? `<strong aria-current="page">${e(title)}</strong>` : `<span>${e(title)}</span>`)
     .join('<span class="workspace-path-divider" aria-hidden="true">/</span>');
   if (route === 'quotations') {
+    if (!canUseQuotationCalculator() && canViewQuotationRecords()) {
+      location.replace('#quotation-management/singles');
+      return;
+    }
     renderQuotationCalculator();
     return;
   }
   workspaceActions.replaceChildren();
-  if (route.startsWith('quotation-management/')) renderQuotationManagement(route.split('/')[1]);
-  else if (order) renderDetail(order);
+  if (route.startsWith('quotation-management/')) {
+    if (route.endsWith('/batches')) { location.replace('#quotation-management/singles'); return; }
+    if (canUseQuotationCalculator()) {
+      workspaceActions.innerHTML = `<div class="quote-actions">
+        <button type="button" class="small primary" data-action="new-quotation">新建报价</button>
+      </div>`;
+      // Keep this control reliable even when the management view is replaced
+      // during the same click cycle as the route change.
+      workspaceActions.querySelector('[data-action="new-quotation"]').onclick = event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (requireQuotationPermission()) replaceQuotationDraft(createQuotationDraft());
+      };
+    }
+    renderQuotationManagement(route.split('/')[1]);
+  } else if (order) renderDetail(order);
   else if (route.startsWith('assets/customers/')) {
     renderCustomerHistory(customer, customerTab);
   } else if (routeSection === 'assets' || page === 'settings/roles') {
-    assetFilter = pageLink?.dataset.asset || (isStyleArchive ? '款式' : '员工角色');
+    assetFilter = route === 'assets/employees' ? '员工档案' : route === 'settings/roles' ? '员工角色' : assetCategory || '员工角色';
     renderAssets(subTitle);
   } else if (page === 'settings/development') renderDevelopmentDocs();
   else if (page === 'settings/logs') renderOperationLog();
@@ -1921,47 +2175,27 @@ function render() {
   else renderHome();
 }
 
+function renderModuleHome(module) {
+  const links = module === '业务模块'
+    ? [['#quotation-management/singles', '报价单', '查看和管理单品报价与汇总报价'], ['#samples', '打样项目', '推进工艺、版型和产前样确认'], ['#sample-library', '样衣管理', '跟踪寄样、客户确认和样衣位置'], ['#orders', '大货订单', '查看订单进度、质检和交付'], ['#assets', '采购记录', '登记采购、到货、验收和发料']]
+    : module === '资料' ? [['#assets/customers', '客户资料', '查看客户报价、打样和订单记录'], ['#assets/suppliers', '供应商资料', '查看供应商和采购往来']]
+      : [['#settings/roles', '角色管理', '配置岗位操作权限'], ['#assets/employees', '员工档案', '查看员工与岗位归属'], ['#settings/logs', '操作记录', '查询业务操作记录']];
+  workspaceActions.replaceChildren();
+  app.innerHTML = `<section class="module-home"><h1>${e(module)}</h1><p class="module-home-intro">选择一个入口开始工作</p><div class="module-home-grid">${links.map(([href, title, description]) => `<a class="module-home-card" href="${href}"><strong>${e(title)}</strong><span>${e(description)}</span><span class="module-home-arrow" aria-hidden="true">›</span></a>`).join('')}</div></section>`;
+}
+
 function updateQuotationNavigation() {
   const quoteNavigation = mainNavLinks.find(link => link.dataset.nav === 'quotations');
-  quoteNavigation.closest('.workspace-nav-group').hidden = Boolean(state.employee && !canUseQuotationCalculator());
+  if (quoteNavigation) quoteNavigation.closest('.workspace-nav-group').hidden = !canViewQuotationRecords();
 }
 
 function renderHome() {
   rememberDraft();
-  const gridOptions = `<div class="sample-grid-options" role="group" aria-label="每行样衣数量">
-    ${sampleGridOptions.map((columns, index) => {
-      const label = `每行 ${columns} 个`;
-      const divisions = index + 1;
-      const gap = 1.75;
-      const tileSize = (16 - gap * (divisions - 1)) / divisions;
-      const tiles = Array.from({ length: divisions ** 2 }, (_, tile) => {
-        const x = 2 + (tile % divisions) * (tileSize + gap);
-        const y = 2 + Math.floor(tile / divisions) * (tileSize + gap);
-        return `<rect x="${x}" y="${y}" width="${tileSize}" height="${tileSize}" rx=".6"/>`;
-      }).join(' ');
-      return `<button type="button" data-sample-columns="${columns}" aria-label="${label}" title="${label}" aria-pressed="${columns === sampleGridColumns}">
-        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          ${tiles}
-        </svg>
-      </button>`;
-    }).join('')}
-  </div>`;
-  app.innerHTML = `<h1 class="sr-only">打样进度总览</h1>
-    <div class="toolbar">${gridOptions}<div class="toolbar-actions"><input class="search" id="order-search" aria-label="搜索产前样" placeholder="搜索客户、名称或编号"><button class="primary" data-action="new">＋ 新建产前样</button></div></div><div id="order-results"></div>`;
+  app.innerHTML = `<h1 class="sr-only">打样项目</h1>
+    <div class="toolbar"><input class="search" id="order-search" aria-label="搜索产前样" placeholder="搜索客户、款式、报价或编号"><div class="toolbar-actions"><button class="primary" data-action="new" ${canPerformOrderAction('new', { dataset: {} }) ? '' : 'disabled'}>＋ 新建打样项目</button></div></div><div id="order-results"></div>`;
   renderSampleList('');
   const search = document.querySelector('#order-search');
   search.oninput = () => renderSampleList(search.value);
-  const choices = [...app.querySelectorAll('[data-sample-columns]')];
-  choices.forEach(button => button.onclick = () => {
-    const columns = Number(button.dataset.sampleColumns);
-    if (columns === sampleGridColumns) return;
-    sampleGridColumns = columns;
-    choices.forEach(choice => {
-      const selected = choice === button;
-      choice.setAttribute('aria-pressed', String(selected));
-    });
-    renderSampleList(search.value);
-  });
 }
 
 function renderPagedList(target, items, pageSize, renderPage, onPageRendered) {
@@ -2018,13 +2252,13 @@ function renderDirectory(title, columns, entries, empty, searchable = false, too
 
 function renderDetailIndex(isSample) {
   rememberDraft();
-  const label = isSample ? '打样详情' : '大货工作台';
+  const label = isSample ? '打样详情' : '大货订单';
   const entries = state.orders.filter(order => order.kind === (isSample ? 'sample' : 'production')).map(order => ({
-    search: `${order.name} ${order.customer} ${order.id}`.toLowerCase(),
-    cells: [`<a href="#order/${e(order.id)}">${e(order.name)}</a>`, e(order.customer), e(order.id), e(dateLabel(order.due))]
+    search: [order.name, order.customer, order.id, order.sampleId, order.sourceOrderId, statusOf(order)].filter(Boolean).join(' ').toLowerCase(),
+    cells: [`<a href="#order/${e(order.id)}">${e(order.name)}</a>`, e(order.customer), e(order.id), e(statusOf(order)), e(dateLabel(order.due))]
   }));
   const toolbarAction = isSample ? '' : '<button type="button" data-action="choose-sample">从产前样安排生产</button>';
-  renderDirectory(label, [isSample ? '款式' : '订单', '客户', '编号', '交期'], entries, '暂无符合条件的项目。', true, toolbarAction);
+  renderDirectory(label, [isSample ? '款式' : '订单', '客户', '编号', '状态', '交期'], entries, '暂无符合条件的项目。', true, toolbarAction);
 }
 
 function renderOperationLog() {
@@ -2053,8 +2287,9 @@ function renderOperationLog() {
   }
   logs.sort((left, right) => new Date(right.at) - new Date(left.at));
   renderDirectory('操作日志', ['时间', '员工', '项目 / 报价', '操作'], logs.map(log => ({
+    search: [log.role, log.employee, log.text, log.object, log.orderId, log.at, log.at && dateLabel(log.at)].filter(Boolean).join(' ').toLowerCase(),
     cells: [e(log.at ? timeLabel(log.at) : '—'), e(actorLabel(log)), log.object, e(log.text)]
-  })), '暂无项目或报价操作记录。');
+  })), '暂无项目或报价操作记录。', true);
 }
 
 function renderSampleList(query) {
@@ -2062,7 +2297,8 @@ function renderSampleList(query) {
   const readyOnly = location.hash === '#samples/ready';
   const samples = state.orders.filter(order => order.kind === 'sample'
     && (!readyOnly || canArrangeProduction(order))
-    && `${order.name} ${order.customer} ${order.id}`.toLowerCase().includes(term));
+    && [order.name, order.customer, order.id, sampleLinkedQuote(order)?.quote.quoteNumber, sampleLinkedQuote(order)?.quote.style]
+      .filter(Boolean).join(' ').toLowerCase().includes(term));
   renderSampleCards(document.querySelector('#order-results'), samples);
 }
 
@@ -2077,8 +2313,7 @@ function trackingStatus(sample) {
 function renderSampleCards(target, samples, inLibrary = false) {
   samples.sort((left, right) => (left.galleryPosition ?? -1) - (right.galleryPosition ?? -1));
   const emptyText = inLibrary ? '暂无符合条件的实物样衣。产前样制作完成后会出现在这里。' : '暂无符合条件的产前样';
-  const layout = inLibrary ? '' : ` data-columns="${sampleGridColumns}" style="--sample-columns: ${sampleGridColumns}"`;
-  renderPagedList(target, samples, inLibrary ? 12 : sampleGridColumns * 2, page => page.length ? `<div class="sample-grid"${layout}>${page.map(sample => {
+  renderPagedList(target, samples, 12, page => page.length ? `<div class="sample-grid">${page.map(sample => {
     const cover = sample.cover;
     const href = `#order/${e(sample.id)}${inLibrary ? '/confirmation' : ''}`;
     return `<article class="sample-card">
@@ -2114,10 +2349,10 @@ function renderSampleLibrary(query = '') {
   const samples = state.orders.filter(isMadeSample);
   const filters = ['全部样衣', '待寄样', '待客户确认', '客户已确认', '无需客户确认'];
   app.innerHTML = `<h1 class="sr-only">样衣管理</h1>
-    <div class="toolbar"><div class="tabs" aria-label="样衣状态">${filters.map((status, index) => {
+    <div class="toolbar"><div class="toolbar-filters"><div class="tabs" aria-label="样衣状态">${filters.map((status, index) => {
       const filter = index === 0 ? 'all' : status;
       return `<button data-library-filter="${filter}" class="${libraryFilter === filter ? 'selected' : ''}" aria-pressed="${libraryFilter === filter}">${status}</button>`;
-    }).join('')}</div><input class="search" id="library-search" aria-label="搜索实物样衣" placeholder="搜索客户、名称、编号或位置" value="${e(query)}"></div><div id="library-results"></div>`;
+    }).join('')}</div><input class="search" id="library-search" aria-label="搜索实物样衣" placeholder="搜索客户、名称、编号或位置" value="${e(query)}"></div></div><div id="library-results"></div>`;
   const search = document.querySelector('#library-search');
   const results = document.querySelector('#library-results');
   const updateResults = () => {
@@ -2156,20 +2391,24 @@ function attachmentHTML(file) {
   return `<span class="attachment">${file.data ? `<img src="${e(file.data)}" alt="${e(file.name)}">` : '▤'}${name}${file.metadataOnly ? ' · 文件名记录' : ''}</span>`;
 }
 function processFilesHTML(files = []) {
-  if (!files.length) return '<p class="source-note">设计师可上传客户现成的 PDF 工艺单。一个工艺单可以包含多个单品。</p>';
-  return `<div class="process-files" aria-label="已上传工艺单">${files.map(file => file.data || file.storageKey
-    ? `<a class="process-file" ${file.storageKey ? `data-process-file-key="${e(file.storageKey)}"` : `href="${e(file.data)}" download="${e(file.name)}"`} target="_blank"><span class="file-icon">PDF</span><span><strong>${e(file.name)}</strong><small>${e(file.sizeLabel || (file.size ? `${Math.ceil(file.size / 1024 / 1024)} MB · PDF 工艺单` : 'PDF 工艺单'))}</small></span><span class="process-file-action">查看</span></a>`
+  if (!files.length) return '<p class="source-note">设计师可上传客户提供的工艺文件。一个文件可以包含多个单品。</p>';
+  return `<div class="process-files" aria-label="已上传工艺文件">${files.map(file => file.data || file.storageKey
+    ? `<a class="process-file" ${file.storageKey ? `data-process-file-key="${e(file.storageKey)}"` : `href="${e(file.data)}" download="${e(file.name)}"`} target="_blank"><span class="file-icon">PDF</span><span><strong>${e(file.name)}</strong><small>${e(file.sizeLabel || (file.size ? `${Math.ceil(file.size / 1024 / 1024)} MB · 工艺文件` : '工艺文件'))}</small></span><span class="process-file-action">查看</span></a>`
     : `<div class="process-file"><span class="file-icon">PDF</span><span><strong>${e(file.name)}</strong><small>文件名已记录，原文件未保存</small></span></div>`).join('')}</div>`;
 }
 function taskCard(order, key, content, extra = '', heading) {
   const task = TASKS.find(item => item.key === key);
   const done = taskCompleted(order, key);
   const missing = missingLabels(order, key);
-  return `<section class="deliverable"><div class="deliverable-header"><span class="file-icon">${key === 'pattern' ? '版' : key === 'bom' ? '料' : '单'}</span><div><div class="deliverable-title">${e(heading || task.label)}</div><div class="deliverable-sub">${e(staffFunctionName(task.role))}</div></div><span class="badge ${done ? 'done' : 'pending'}">${done ? '已确认' : '待处理'}</span></div><div class="deliverable-content">${content}</div><div class="deliverable-footer">${extra}${!done ? `<button class="small" data-action="task" data-key="${key}" title="${missing ? `待完成 ${e(missing)}` : '补充结果并确认'}">${missing ? '查看待补齐项' : '补充并确认'}</button>` : '<span class="tiny muted">已记录</span>'}</div></section>`;
+  const canAct = canPerformOrderAction('task', { dataset: { key } });
+  const action = done ? '<span class="tiny muted">已记录</span>'
+    : canAct ? `<button class="small" data-action="task" data-key="${key}" title="${missing ? `待完成 ${e(missing)}` : '补充并确认'}">${missing ? '查看待补齐项' : '补充并确认'}</button>`
+      : `<span class="tiny muted">由${e(staffFunctionName(task.role))}记录</span>`;
+  return `<section class="deliverable"><div class="deliverable-header"><span class="file-icon">${key === 'pattern' ? '版' : key === 'bom' ? '料' : '单'}</span><div><div class="deliverable-title">${e(heading || task.label)}</div><div class="deliverable-sub">${e(staffFunctionName(task.role))}</div></div><span class="badge ${done ? 'done' : 'pending'}">${done ? '已确认' : '待处理'}</span></div><div class="deliverable-content">${content}</div><div class="deliverable-footer">${extra}${action}</div></section>`;
 }
 function bomHTML(order, printable = false) {
   if (!order.bom.length) return '<p>将供应商报价、材料照片或规格信息补充到样衣，提取并确认本次使用的面辅料。</p>';
-  const table = `<table class="bom-table${printable ? '' : ' readonly-table'}" aria-label="面辅料清单"><thead><tr><th scope="col">材料 / 规格</th><th scope="col">单件用量</th><th scope="col">供应商</th></tr></thead><tbody>${order.bom.map(item => `<tr><td>${order.kind === 'sample' && !printable ? `<button class="link" data-action="bom-item" data-id="${e(item.id)}">${e(item.name)}</button>` : e(item.name)}<small>${e(item.spec || '规格待补充')} · ${e(item.code || '货号待补充')}</small></td><td>${item.amount ? e(item.amount) + ' ' + e(item.unit) : '待补充'}</td><td>${e(item.supplier || '待确认')}</td></tr>`).join('')}</tbody></table>`;
+  const table = `<table class="bom-table${printable ? '' : ' readonly-table'}" aria-label="物料清单"><thead><tr><th scope="col">物料 / 规格</th><th scope="col">单件用量</th><th scope="col">供应商</th></tr></thead><tbody>${order.bom.map(item => `<tr><td>${order.kind === 'sample' && !printable ? `<button class="link" data-action="bom-item" data-id="${e(item.id)}">${e(item.name)}</button>` : e(item.name)}<small>${e(item.spec || '规格待补充')} · ${e(item.code || '编号待补充')}</small></td><td>${item.amount ? e(item.amount) + ' ' + e(item.unit) : '待补充'}</td><td>${e(item.supplier || '待确认')}</td></tr>`).join('')}</tbody></table>`;
   return printable ? table : `<div class="readonly-table-wrap">${table}</div>`;
 }
 function phaseContent(order, phase) {
@@ -2179,7 +2418,8 @@ function phaseContent(order, phase) {
     case 4: {
       const due = order.quote * order.quantity;
       const amount = value => `¥${quoteMoney.format(value)}`;
-      return taskCard(order, 'payment', readOnlyFields([
+      return taskCard(order, 'delivery', '<p>本次订单交付后结束。交付结果由业务员记录。</p>')
+        + taskCard(order, 'payment', readOnlyFields([
         ['应收', amount(due)], ['已收', amount(order.received)]
       ], '收款明细', ['待收', amount(Math.max(0, due - order.received))]));
     }
@@ -2216,8 +2456,12 @@ function currentSampleTab(order) {
 }
 
 function canConvertDevelopmentRound(order, index) {
+  const round = order.developmentRounds?.[index];
+  const roundReady = round?.data?.tasks
+    ? samplePreparationTasks.every(key => round.data.tasks[key])
+    : prerequisites(order, 'development').length === 0;
   return order.kind === 'sample' && !order.paused && !taskCompleted(order, 'sample')
-    && Boolean(order.developmentRounds?.[index]?.completedAt) && prerequisites(order, 'development').length === 0;
+    && Boolean(round?.completedAt) && roundReady;
 }
 
 function renderSampleFlow(order, activeTab) {
@@ -2276,14 +2520,14 @@ function sampleQuoteContent(order) {
   const linked = sampleLinkedQuote(order);
   const quote = linked?.quote;
   const options = sampleQuoteOptions(order);
-  const details = quote && canUseQuotationCalculator()
+  const details = quote && canViewQuotationRecords()
     ? `<button type="button" class="task-row" data-action="history-quote" data-customer="${e(linked.customer.id)}" data-id="${e(quote.id)}">
         <span><strong>${e(quote.style)}</strong><small>${e(quote.quoteNumber || quote.id)} · ${money(quote.quantity)} 件</small></span><span>查看单品报价明细 ›</span>
       </button>`
     : `<p>${quote ? '已关联报价单' : '暂无关联报价单'}</p>`;
-  const actions = canUseQuotationCalculator()
+  const actions = canViewQuotationRecords()
     ? `${options.length ? '<button type="button" class="small" data-action="link-sample-quote">关联报价单</button>' : '<a class="link" href="#quotations">前往报价计算器</a>'}
-       ${!order.tasks.quote ? '<button type="button" class="small" data-action="edit-quote">录入报价</button>' : ''}`
+       ${!canUseQuotationCalculator() ? '' : !order.tasks.quote ? '<button type="button" class="small" data-action="edit-quote">录入报价</button>' : ''}`
     : '';
   return taskCard(order, 'quote', details + readOnlyFields([
     ['项目报价单价', order.quote ? `¥${quoteMoney.format(order.quote)} / 件` : '待填写'],
@@ -2292,13 +2536,13 @@ function sampleQuoteContent(order) {
 }
 
 function linkSampleQuote(order) {
-  if (!requireQuotationPermission()) return;
+  if (!requireQuotationViewPermission()) return;
   const choices = sampleQuoteOptions(order);
   const current = sampleLinkedQuote(order)?.quote.id;
   openModal('关联报价单', `<label class="field">选择报价单<select name="quote" required>
     <option value="">请选择</option>${choices.map(({ quote }, index) => `<option value="${index}"${quote.id === current ? ' selected' : ''}>${e(quote.style)} · ${e(quote.quoteNumber || quote.id)}</option>`).join('')}
   </select></label>`, '保存关联', form => {
-    if (!requireQuotationPermission()) return;
+    if (!requireQuotationViewPermission()) return;
     const choice = choices[Number(form.get('quote'))];
     if (!choice) return;
     const { customer, quote } = choice;
@@ -2320,7 +2564,7 @@ function sampleAttachmentLinks(files = []) {
 
 const sampleUploadTypes = {
   pattern: { label: '上传 DXF 文件', accept: '.dxf', extensions: /\.dxf$/i, property: 'patternFiles' },
-  bom: { label: '上传 BOM 明细', accept: '.xlsx,.xls,.csv,.pdf', extensions: /\.(xlsx?|csv|pdf)$/i, property: 'bomFiles' },
+  bom: { label: '上传物料清单', accept: '.xlsx,.xls,.csv,.pdf', extensions: /\.(xlsx?|csv|pdf)$/i, property: 'bomFiles' },
   development: { label: '上传本轮样衣图片', accept: 'image/jpeg,image/png,image/webp', extensions: /\.(jpe?g|png|webp)$/i, property: 'developmentRounds' }
 };
 
@@ -2350,13 +2594,28 @@ function uploadSampleFiles(order, key, roundIndex) {
         return;
       }
       const entries = uploads.map(({ key, file }) => ({ storageKey: key, name: file.name, size: file.size }));
-      const next = { ...order, tasks: { ...order.tasks }, events: [...order.events] };
-      const existing = order[property] || [];
+      const next = { ...order, tasks: { ...order.tasks }, events: [...order.events],
+        ...(isRound ? { developmentRounds: structuredClone(order.developmentRounds || []) } : {}) };
+      const existing = next[property] || [];
       if (isRound) {
         const note = form.get('note').trim();
-        next[property] = existingRound
-          ? existing.map((round, index) => index === roundIndex ? { ...round, note, files: [...round.files, ...entries] } : round)
-          : [...existing, { files: entries, note, at: now(), ...recordActor() }];
+        ensureSampleRoundData(next);
+        if (existingRound) {
+          next.developmentRounds[roundIndex] = {
+            ...next.developmentRounds[roundIndex], note, files: [...next.developmentRounds[roundIndex].files, ...entries]
+          };
+        } else {
+          const sourceIndex = Number.isInteger(next.activeRoundIndex) ? next.activeRoundIndex : existing.length - 1;
+          const data = sourceIndex >= 0
+            ? structuredClone(next.developmentRounds[sourceIndex].data)
+            : sampleRoundData(next);
+          data.tasks = Object.fromEntries(sampleRoundTasks.map(task => [task, false]));
+          data.customerFeedback = [];
+          const copiedFiles = sourceIndex >= 0 ? structuredClone(next.developmentRounds[sourceIndex].files || []) : [];
+          const round = { id: uid('round'), files: [...copiedFiles, ...entries], note, records: [], data, at: now(), ...recordActor() };
+          next.developmentRounds.push(round);
+          applySampleRoundData(next, next.developmentRounds.length - 1);
+        }
       } else {
         next[property] = [...existing, ...entries];
         invalidate(next, key);
@@ -2368,7 +2627,7 @@ function uploadSampleFiles(order, key, roundIndex) {
       }
     } catch (_) {
       await deleteProcessFiles(keys).catch(() => {});
-      showAlert('文件未能保存，请重试。', 'error');
+    showAlert('文件未能保存，请重试。', 'error');
       return;
     }
     modal.close();
@@ -2378,17 +2637,72 @@ function uploadSampleFiles(order, key, roundIndex) {
 
 function samplePreparationContent(order) {
   const uploadButton = (key, label) => `<button type="button" class="small" data-action="upload-sample-files" data-key="${key}">${label}</button>`;
+  const roundLabel = Number.isInteger(order.activeRoundIndex) ? `第 ${order.activeRoundIndex + 1} 轮` : '首轮';
   const materialsDone = taskCompleted(order, 'materials');
   const bomDone = taskCompleted(order, 'bom');
-  return `<div class="sample-preparation-cards">
+  return `<p class="sample-round-current">当前维护 ${roundLabel} 资料</p><div class="sample-preparation-cards">
     ${taskCard(order, 'process', processFilesHTML(order.processFiles) + (order.process ? `<p class="process-note">${e(order.process)}</p>` : ''),
-      '<button type="button" class="small" data-action="edit-process">上传工艺单</button>', '工艺单')}
+      '<button type="button" class="small" data-action="edit-process">上传工艺文件</button>', '工艺文件')}
     ${taskCard(order, 'pattern', `<p>${e(order.pattern || '暂无版型版本')}</p>` + sampleAttachmentLinks(order.patternFiles),
-      uploadButton('pattern', '上传 DXF'), '制版')}
+      uploadButton('pattern', '上传版型文件'), '版型文件')}
     ${taskCard(order, bomDone ? 'materials' : 'bom', sampleAttachmentLinks(order.bomFiles) + bomHTML(order)
       + (bomDone && !materialsDone ? '<p>请确认面辅料已到位。</p>' : ''),
-      uploadButton('bom', '上传 BOM 明细') + '<button type="button" class="small" data-action="add-bom-item">添加材料</button>', '配料')}
+      uploadButton('bom', '上传物料清单') + '<button type="button" class="small" data-action="add-bom-item">添加物料</button>', '物料清单')}
   </div>`;
+}
+
+function sampleRoundData(order) {
+  return {
+    process: order.process || '',
+    processFiles: structuredClone(order.processFiles || []),
+    pattern: order.pattern || '',
+    patternFiles: structuredClone(order.patternFiles || []),
+    bom: structuredClone(order.bom || []),
+    bomFiles: structuredClone(order.bomFiles || []),
+    checks: [...(order.checks || [])],
+    customerFeedback: structuredClone(order.customerFeedback || []),
+    tasks: Object.fromEntries(sampleRoundTasks.map(key => [key, Boolean(order.tasks[key])]))
+  };
+}
+
+function ensureSampleRoundData(order) {
+  if (!Array.isArray(order.developmentRounds)) order.developmentRounds = [];
+  const fallback = sampleRoundData(order);
+  for (const [index, round] of order.developmentRounds.entries()) {
+    if (!round.data) round.data = structuredClone(fallback);
+    round.data.tasks = { ...Object.fromEntries(sampleRoundTasks.map(key => [key, false])), ...round.data.tasks };
+    if (round.completedAt) round.data.tasks.development = true;
+    if (index === order.preProductionRound) {
+      for (const key of ['sample', 'internal', 'customer', 'final']) round.data.tasks[key] = Boolean(order.tasks[key]);
+    }
+    round.data.customerFeedback ||= [];
+    if (!Array.isArray(round.records)) round.records = [];
+  }
+}
+
+function applySampleRoundData(order, index) {
+  ensureSampleRoundData(order);
+  const round = order.developmentRounds[index];
+  if (!round) return false;
+  const tasks = { ...order.tasks };
+  order.activeRoundIndex = index;
+  Object.assign(order, structuredClone(round.data));
+  order.tasks = { ...tasks, ...round.data.tasks };
+  return true;
+}
+
+function syncActiveSampleRound(order) {
+  const index = order.activeRoundIndex;
+  if (!Number.isInteger(index) || !order.developmentRounds?.[index]) return;
+  order.developmentRounds[index].data = sampleRoundData(order);
+}
+
+function selectDevelopmentRound(order, index) {
+  const next = structuredClone(order);
+  if (!applySampleRoundData(next, index)) return;
+  if (!saveSampleRoundChange(order, next, `切换当前资料到第 ${index + 1} 轮样衣`)) return;
+  selectedSampleStep = 'preparation';
+  renderDetail(order);
 }
 
 function sampleRoundMarkup(round, index, actions = '') {
@@ -2397,6 +2711,9 @@ function sampleRoundMarkup(round, index, actions = '') {
       <span>${round.completedAt ? '已确认完成' : '待确认'} · ${e(timeLabel(round.at))} · ${e(actorLabel(round))}</span>
     </header>
     ${round.note ? `<p>${e(round.note)}</p>` : ''}
+    ${round.data ? `<div class="sample-round-data"><span>${e(round.data.pattern || '版型文件待补')}</span><span>${round.data.bom?.length || 0} 项物料</span><span>${round.data.processFiles?.length || round.data.process ? '已记录工艺文件' : '工艺文件待补'}</span></div>` : ''}
+    ${round.records?.length ? `<ul class="sample-round-records">${round.records.map(record => `<li><strong>${e(actorLabel(record))}</strong> · ${e(timeLabel(record.at))}<p>${e(record.text || record.type)}</p></li>`).join('')}</ul>` : ''}
+    ${round.data?.customerFeedback?.length ? `<ul class="sample-round-records">${round.data.customerFeedback.map(record => `<li><strong>客户反馈 · ${e(actorLabel(record))}</strong> · ${e(timeLabel(record.at))}<p>${e(record.text)}</p></li>`).join('')}</ul>` : ''}
     ${round.files.length ? `<div class="sample-round-photos">${round.files.map(file => `<figure>
       <img ${file.storageKey ? `data-process-file-key="${e(file.storageKey)}"` : `src="${e(file.src)}"`} alt="${e(file.name)}" loading="lazy">
       <figcaption><a ${file.storageKey ? `data-process-file-key="${e(file.storageKey)}" aria-disabled="true"` : `href="${e(file.src)}"`} download="${e(file.name)}">${e(file.name)}</a></figcaption>
@@ -2421,8 +2738,9 @@ function addConversionDemoRound() {
 function developmentRoundContent(order) {
   const rounds = order.developmentRounds || [];
   return `<div class="sample-round-toolbar"><h3>开发样轮次</h3>
-    <button type="button" class="primary small" data-action="upload-sample-files" data-key="development">新增一轮</button>
+    <button type="button" class="primary small" data-action="upload-sample-files" data-key="development">${rounds.length ? '复制当前轮并新增' : '新增首轮'}</button>
   </div>${rounds.length ? rounds.map((round, index) => sampleRoundMarkup(round, index, `
+    ${index === order.activeRoundIndex ? '<span class="tiny muted">当前编辑轮次</span>' : `<button type="button" class="small" data-action="select-development-round" data-round="${index}">编辑本轮资料</button>`}
     <button type="button" class="small" data-action="upload-sample-files" data-key="development" data-round="${index}">补传照片或记录</button>
     ${round.completedAt
       ? `<button type="button" class="small" data-action="convert-sample-round" data-round="${index}">将第 ${index + 1} 轮转为产前样</button>`
@@ -2442,6 +2760,7 @@ function preProductionRoundContent(order) {
 }
 
 function saveSampleRoundChange(order, next, message) {
+  syncActiveSampleRound(next);
   next.events = [...order.events];
   log(next, message);
   if (!save({ ...state, orders: state.orders.map(item => item === order ? next : item) })) return false;
@@ -2453,7 +2772,7 @@ function confirmDevelopmentRound(order, index) {
   const rounds = order.developmentRounds || [];
   if (order.kind !== 'sample' || order.paused || taskCompleted(order, 'sample')
     || !rounds[index] || rounds[index].completedAt || !requireTaskPrerequisites(order, 'development')) return;
-  const next = { ...order, developmentRounds: rounds.map((round, position) => position === index
+  const next = { ...order, tasks: { ...order.tasks, development: true }, developmentRounds: rounds.map((round, position) => position === index
     ? { ...round, completedAt: now(), completedBy: recordActor() } : round) };
   if (saveSampleRoundChange(order, next, `确认第 ${index + 1} 轮开发样完成`)) renderDetail(order);
 }
@@ -2469,7 +2788,9 @@ function convertDevelopmentRound(order, index) {
   openModal(title, `${roundPicker}<p>选中轮次的照片和记录会带入产前样，供内部与客户确认。</p>`, '确认转换', form => {
     const index = chosen ?? Number(form.get('round'));
     if (!canConvertDevelopmentRound(order, index)) return;
-    const next = { ...order, tasks: { ...order.tasks }, preProductionRound: index, madeAt: now() };
+    const next = { ...order, tasks: { ...order.tasks }, developmentRounds: structuredClone(order.developmentRounds),
+      preProductionRound: index, madeAt: now() };
+    applySampleRoundData(next, index);
     invalidateSampleDependents(next, 'sample');
     Object.assign(next.tasks, { development: true, sample: true });
     if (!saveSampleRoundChange(order, next, `第 ${index + 1} 轮开发样转为产前样`)) return;
@@ -2487,7 +2808,7 @@ function sampleContent(order, tab) {
     case 'sample': return preProductionRoundContent(order)
       + taskCard(order, 'internal', '<p>记录公司内部检查结果。</p>')
       + taskCard(order, 'customer', '<p>记录客户确认结果及修改要求。</p>')
-      + taskCard(order, 'final', '<p>留存确认样衣、最终工艺单、版型及 BOM。</p>');
+      + taskCard(order, 'final', '<p>留存确认样衣、工艺文件、版型文件及物料清单。</p>');
     default: return '';
   }
 }
@@ -2523,14 +2844,14 @@ function renderDetail(order) {
   const showPreparation = sampleStep === 'development';
   const recordLabel = isSample ? sampleTabs[sampleStep] : subject;
   const records = order.records.slice().reverse();
-  app.innerHTML = `<div class="detail-top"><div><div class="detail-title"><h1>${e(order.name)}</h1><span class="stage-tag ${isSample ? sampleStatusClasses[statusOf(order)] : ''}">${statusOf(order)}</span></div><div class="detail-meta"><span>${e(order.id)}</span><span>${e(order.customer || '客户待填写')}</span>${isSample ? '' : `<span>${money(order.quantity)} 件</span>`}<span>${isSample ? '打样交期' : '生产交期'} ${dateLabel(order.due)}</span><button class="link tiny" data-action="edit-order">编辑</button></div></div><div class="detail-actions">${isSample ? `<button class="primary" data-action="repeat" ${canArrangeProduction(order) ? '' : 'disabled title="恢复项目并完成样衣确认及资料归档后安排生产"'}>安排生产</button><button data-action="toggle-sample-pause">${order.paused ? '恢复打样' : '搁置'}</button>` : ''}<button data-action="print">打印样衣工单</button></div></div>
-    ${!isSample && order.sampleId ? `<div class="relation-strip">${sourceSample ? `<a href="#order/${e(sourceSample.id)}">关联样衣 · ${e(sourceSample.name)} ›</a>` : `<span>来源产前样 ${e(order.sampleId)}（已删除）</span>`}<span>采用确认版本 V${e(order.sampleVersion || 1)}</span></div>` : ''}
+  app.innerHTML = `<div class="detail-top"><div><div class="detail-title"><h1>${e(order.name)}</h1><span class="stage-tag ${isSample ? sampleStatusClasses[statusOf(order)] : ''}">${statusOf(order)}</span></div><div class="detail-meta"><span>${e(order.id)}</span><span>${e(order.customer || '客户待填写')}</span>${isSample ? '' : `<span>${money(order.quantity)} 件</span>`}<span>${isSample ? '打样交期' : '生产交期'} ${dateLabel(order.due)}</span><button class="link tiny" data-action="edit-order">编辑</button></div></div><div class="detail-actions">${isSample ? `<button class="primary" data-action="repeat" ${canArrangeProduction(order) ? '' : 'disabled title="恢复项目并完成样衣确认及资料归档后安排生产"'}>安排生产</button><button data-action="toggle-sample-pause">${order.paused ? '恢复打样' : '搁置'}</button>` : order.deliveredAt && (isSuperAdministrator() || state.activeRole === '业务员') ? '<button class="primary" data-action="repeat-order">再次下单</button>' : ''}<button data-action="print">打印样衣工单</button></div></div>
+    ${!isSample && order.sampleId ? `<div class="relation-strip">${sourceSample ? `<a href="#order/${e(sourceSample.id)}">关联产前样 · ${e(sourceSample.name)} ›</a>` : `<span>来源产前样 ${e(order.sampleId)}（已删除）</span>`}<span>采用确认版本 V${e(order.sampleVersion || 1)}</span>${order.sourceOrderId ? `<a href="#order/${e(order.sourceOrderId)}">来源订单 · ${e(order.sourceOrderId)} ›</a>` : ''}</div>` : ''}
     ${isSample && linkedOrders.length ? `<div class="relation-strip"><span>生产订单 ${linkedOrders.length}</span>${linkedOrders.map(item => `<a href="#order/${e(item.id)}">${e(item.id)} · ${money(item.quantity)} 件 · ${statusOf(item)} ›</a>`).join('')}</div>` : ''}
     ${linkedPurchases.length ? `<div class="relation-strip"><span>采购单 ${linkedPurchases.length}</span><div class="purchase-actions">${linkedPurchases.map(purchase =>
       `<button type="button" class="link" data-action="view-purchase" data-id="${e(purchase.id)}">${e(purchase.id)} · ${purchaseStatus(purchase)}</button>`).join('')}</div></div>` : ''}
     ${isSample ? renderSampleFlow(order, sampleStep) : `<div class="phase-nav" style="--phase-count:${phases.length}">${phases.map((index, position) => { const tasks = TASKS.filter(task => task.phase === index); const complete = tasks.filter(task => order.tasks[task.key]).length; return `<button data-stage="${index}" class="${phase === index ? 'selected' : ''}"><span class="phase-mark">${complete === tasks.length ? '✓' : position + 1}</span><span class="phase-label">${PHASES[index]}<small>${complete} / ${tasks.length} 已完成</small></span></button>`; }).join('')}</div>`}
     <div class="detail-grid"><div class="column"><section class="panel"${isSample ? ` id="sample-tab-panel" role="tabpanel" aria-labelledby="sample-tab-${sampleStep}"` : ''}><div class="panel-heading${isSample ? ' sr-only' : ''}"><h2>${isSample ? sampleTabs[sampleStep] : PHASES[phase] + '资料'}</h2>${isSample ? '' : '<span class="tiny muted">团队共同维护</span>'}</div><div class="panel-body${isSample ? ' sample-stage-content' : ''}">${isSample ? sampleContent(order, sampleStep) : phaseContent(order, phase)}</div></section>
-    <section class="panel" id="record-panel"><div class="panel-heading"><h2>补充${recordLabel}资料</h2><span class="tiny muted">文字、微信内容、文件</span></div><div class="composer"><textarea id="record-text" aria-label="补充${recordLabel}资料" placeholder="粘贴微信内容，或写下这次更新…"></textarea><div id="file-summary" class="file-summary"></div><div class="composer-bottom"><div class="composer-tools"><select id="record-type" aria-label="资料类型"><option>客户沟通</option><option>工艺资料</option><option>版型文件</option><option>面辅料资料</option><option>采购到料</option><option>样衣记录</option><option>质检记录</option><option>收款记录</option></select><label class="upload-button">＋ 文件<input id="record-files" type="file" multiple hidden></label></div><button class="primary small" data-action="record">保存并整理</button></div>${order.candidates.filter(item => (!isSample || sampleStep === 'preparation') && taskCompleted(order, 'quote') && !item.confirmed && !item.dismissed).map(candidate => `<div class="candidate"><h3>待核对的材料信息</h3><p>${e(candidate.name || '材料名称待补充')} · ${e(candidate.category)}\n${e(candidate.spec || '规格待确认')}<br>基于这条记录模拟提取，核对后加入 BOM 与公司资产。</p><div class="candidate-actions"><button class="small" data-action="candidate" data-id="${e(candidate.id)}">核对并采用</button><button class="small quiet" data-action="dismiss" data-id="${e(candidate.id)}">忽略</button></div></div>`).join('')}</div></section>
+    <section class="panel" id="record-panel"><div class="panel-heading"><h2>补充${recordLabel}资料</h2><span class="tiny muted">文字、微信内容、文件</span></div><div class="composer"><textarea id="record-text" aria-label="补充${recordLabel}资料" placeholder="粘贴微信内容，或写下这次更新…"></textarea><div id="file-summary" class="file-summary"></div><div class="composer-bottom"><div class="composer-tools"><select id="record-type" aria-label="资料类型"><option>客户沟通</option><option>工艺资料</option><option>版型文件</option><option>物料清单</option><option>采购到料</option><option>样衣记录</option><option>质检记录</option><option>收款记录</option></select><label class="upload-button">＋ 文件<input id="record-files" type="file" multiple hidden></label></div><button class="primary small" data-action="record">保存并整理</button></div>${order.candidates.filter(item => (!isSample || sampleStep === 'preparation') && taskCompleted(order, 'quote') && !item.confirmed && !item.dismissed).map(candidate => `<div class="candidate"><h3>待核对的物料信息</h3><p>${e(candidate.name || '物料名称待补充')} · ${e(candidate.category)}\n${e(candidate.spec || '规格待确认')}<br>基于这条记录模拟提取，请核对后加入物料清单与材料库。</p><div class="candidate-actions"><button class="small" data-action="candidate" data-id="${e(candidate.id)}">核对并采用</button><button class="small quiet" data-action="dismiss" data-id="${e(candidate.id)}">忽略</button></div></div>`).join('')}</div></section>
     <section class="panel"><div class="panel-heading"><h2>${isSample ? '项目资料' : subject + '资料'}</h2><span class="count">${records.length}</span></div><div class="panel-body">${records.length ? records.map(record => `<div class="activity"><p><strong>${e(record.type)}</strong> · ${e(actorLabel(record))}</p><p>${e(record.text)}</p>${record.files.map(attachmentHTML).join('')}<time>${timeLabel(record.at)}</time></div>`).join('') : '<div class="empty">收到的照片、文件和沟通记录会保存在这里。</div>'}</div></section></div>
     <aside class="column right-panel">${isSample && showPreparation ? `<section class="panel"><div class="panel-heading"><h2>开发样准备</h2><span class="badge ${sampleReady ? 'done' : 'pending'}">${sampleReady ? '已就位' : '待补齐'}</span></div><div class="panel-body"><div class="readiness">${samplePreparationSteps.map(step => {
       const done = isSampleStepDone(order, step);
@@ -2572,105 +2893,68 @@ function renderAssets(title) {
   const isStaff = assetFilter === '员工角色';
   const searchLabel = isStaff ? '搜索职能或人名' : '搜索名称、货号或供应商';
   const isPurchase = ['面料', '辅料'].includes(assetFilter);
-  app.innerHTML = `<h1 class="sr-only">${e(title)}</h1><div class="toolbar asset-toolbar${isStaff ? ' staff-toolbar' : ''}"><input class="search" id="asset-search" aria-label="${searchLabel}" placeholder="${searchLabel}">${isStaff ? '<span id="staff-toolbar-action"></span>' : ''}${isPurchase ? '<button type="button" class="primary" data-action="new-purchase">新建采购单</button>' : ''}</div>
+  const canCreatePurchase = hasRolePermission('purchase-create');
+  const tabs = isPurchase
+    ? [['#assets', '面料', '面料采购'], ['#assets/trims', '辅料', '辅料采购']]
+    : [['#assets/customers', '客户', '客户资料'], ['#assets/suppliers', '供应商', '供应商资料']];
+  const assetTabs = isPurchase || ['客户', '供应商'].includes(assetFilter)
+    ? `<nav class="customer-tabs" aria-label="${isPurchase ? '采购类型' : '资料类型'}">${tabs.map(([href, category, label]) =>
+      `<a href="${href}"${assetFilter === category ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`
+    : '';
+  app.innerHTML = `<h1 class="sr-only">${e(title)}</h1>${assetTabs}<div class="toolbar asset-toolbar${isStaff ? ' staff-toolbar' : ''}"><input class="search" id="asset-search" aria-label="${searchLabel}" placeholder="${searchLabel}"><div class="toolbar-actions">${isStaff ? '<span id="staff-toolbar-action"></span>' : ''}${isPurchase && canCreatePurchase ? '<button type="button" class="primary" data-action="new-purchase">新建采购单</button>' : ''}</div></div>
     ${isPurchase ? '<div id="purchase-orders"></div>' : ''}
     ${isPurchase ? '<div id="purchase-results" class="purchase-results"></div>' : ''}<div id="asset-results"></div>`;
-  const renderResults = isStaff ? renderStaffDirectory : renderAssetList;
+  const renderResults = isStaff ? renderStaffDirectory : assetFilter === '员工档案' ? renderEmployeeAccounts : renderAssetList;
   renderResults('');
   document.querySelector('#asset-search').oninput = event => renderResults(event.target.value);
 }
 
-function renderStaffDirectory(query = '') {
+function renderEmployeeAccounts(query = '') {
   const term = query.trim().toLowerCase();
-  const directory = account ? Object.fromEntries(staffFunctionGroups.flatMap(({ title: group, positions }) => positions.map(position =>
-    [position, { group, title: staffFunctionNames[position] || position }]))) : staffFunctions;
-  if (account) {
-    for (const position of account.members.flatMap(member => member.businessRoles)) {
-      if (!Object.hasOwn(directory, position)) Object.defineProperty(directory, position, { value: { group: '自定义', title: position }, enumerable: true });
-    }
-  }
-  const membersFor = position => account ? account.members.filter(member => member.businessRoles.includes(position))
-    : staffByRole[position].map(name => ({ name, administrator: staffAdministrators().includes(name) }));
-  const roles = Object.entries(directory).map(([position, entry]) => [position, entry, membersFor(position)])
-    .filter(([position, entry, members]) => [entry.group, position, entry.title, entry.duty || '', ...members.map(member => member.name)]
-      .some(value => value.toLowerCase().includes(term)));
-  const canEdit = canManageStaff();
-  const granted = new Set(quotationRoles());
-  const canEditDirectory = canEdit && !account;
-  app.querySelector('#staff-toolbar-action').innerHTML = canEditDirectory
-    ? '<button type="button" class="small" data-action="manage-admins">设置管理员</button> <button type="button" class="small primary" data-action="add-staff">新增角色</button>' : '';
+  const members = Object.entries(staffByRole).flatMap(([role, names]) => names.map(name => ({ name, businessRoles: [role] })));
+  const rows = members.filter(member => `${member.name} ${member.businessRoles.join(' ')}`.toLowerCase().includes(term));
   const results = app.querySelector('#asset-results');
-  results.innerHTML = roles.length
-    ? `<div class="panel readonly-table-wrap staff-permissions-wrap"><table class="readonly-table staff-permissions" aria-label="角色权限">
-      <thead><tr><th scope="col">角色</th><th scope="col">分组</th><th scope="col">员工</th><th scope="col">报价计算器</th>${canEditDirectory ? '<th scope="col">操作</th>' : ''}</tr></thead>
-      <tbody>${roles.map(([position, { title, group }, members]) => `<tr>
-        <th scope="row">${e(title)}</th>
-        <td><span class="staff-group-label" data-staff-group="${e(group)}">${e(group)}</span></td><td>${members.map(({ name, administrator }) => `${e(name)}${administrator ? ' <span class="staff-group-label">管理员</span>' : ''}`).join('、') || '待分配'}</td>
-        <td><input type="checkbox" data-quotation-role="${e(position)}" aria-label="${e(title)}：使用报价计算器" ${granted.has(position) ? 'checked' : ''} ${canEdit ? '' : 'disabled'}></td>
-        ${canEditDirectory ? `<td><button type="button" class="link small" data-action="edit-staff" data-position="${e(position)}" aria-label="编辑${e(title)}角色">编辑</button></td>` : ''}
-      </tr>`).join('')}</tbody>
-    </table></div>` : '<div class="empty">没有匹配的角色或员工。</div>';
-  results.onchange = async ({ target }) => {
-    const position = target.dataset.quotationRole;
-    if (!position || !Object.hasOwn(directory, position) || !canManageStaff()) return;
-    if (account) {
-      target.disabled = true;
-      try {
-        const response = await fetch('/api/workbench/access', {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ position, granted: target.checked })
-        });
-        if (response.status === 401) { location.replace('/signin.html'); return; }
-        if (!response.ok) throw new Error();
-        account.quoteRoles = (await response.json()).quoteRoles;
-        render();
-        showAlert('报价权限已保存', 'success');
-      } catch {
-        target.checked = quotationRoles().includes(position);
-        showAlert('报价权限保存失败，请重试。', 'error');
-      } finally { target.disabled = false; }
-      return;
-    }
-    const roles = new Set(quotationRoles());
-    if (target.checked) roles.add(position);
-    else roles.delete(position);
-    const nextState = { ...state, quotationRoles: [...roles] };
-    if (!save(nextState)) { target.checked = quotationRoles().includes(position); return; }
-    state = nextState;
-    updateQuotationNavigation();
-    showAlert('报价权限已保存', 'success');
-  };
+  results.innerHTML = rows.length ? `<div class="panel readonly-table-wrap"><table class="readonly-table" aria-label="员工档案">
+    <thead><tr><th scope="col">员工</th><th scope="col">工作角色</th></tr></thead>
+    <tbody>${rows.map(member => `<tr><th scope="row">${e(member.name)}</th><td>${member.businessRoles.map(e).join('、') || '未分配'}</td></tr>`).join('')}</tbody>
+  </table></div>` : '<div class="empty">暂无员工。</div>';
 }
 
-function editStaffAdministrators() {
-  if (account || !canManageStaff()) return;
-  const names = [...new Set(Object.values(staffByRole).flat())];
-  openModal('设置管理员', `<div class="staff-edit-fields">${names.map(name => `<label>
-    <input type="checkbox" name="administrator" value="${e(name)}" ${staffAdministrators().includes(name) ? 'checked' : ''}> ${e(name)}
-  </label>`).join('')}</div>`, '保存', form => {
-    if (!canManageStaff()) return;
-    const administrators = form.getAll('administrator').filter(name => names.includes(name));
-    if (!administrators.length) { showAlert('请至少保留一位管理员。'); return; }
-    const nextState = { ...state, staffAdministrators: administrators };
-    if (!save(nextState)) return;
-    state = nextState;
-    modal.close();
-    render();
-    showAlert('管理员设置已保存', 'success');
-  }, '管理员负责分配报价权限。报价权限仍按业务角色配置。');
+function renderStaffDirectory(query = '') {
+  const term = query.trim().toLowerCase();
+  const directory = staffFunctions;
+  const roles = Object.entries(directory)
+    .filter(([position, entry]) => [entry.group, position, entry.title]
+      .some(value => value.toLowerCase().includes(term)));
+  const canEdit = canManageStaff();
+  const canEditDirectory = canEdit;
+  app.querySelector('#staff-toolbar-action').innerHTML = canEditDirectory
+    ? '<button type="button" class="small primary" data-action="add-staff">新增角色</button>' : '';
+  const results = app.querySelector('#asset-results');
+  results.innerHTML = roles.length
+    ? `<div class="panel readonly-table-wrap staff-permissions-wrap"><table class="readonly-table staff-permissions" aria-label="员工角色">
+      <thead><tr><th scope="col">角色名称</th><th scope="col">分组</th><th scope="col">操作权限</th>${canEditDirectory ? '<th scope="col">操作</th>' : ''}</tr></thead>
+      <tbody>${roles.map(([position, { title, group }]) => `<tr>
+        <th scope="row">${e(title)}</th>
+        <td><span class="staff-group-label" data-staff-group="${e(group)}">${e(group)}</span></td>
+        <td>${['老板', '老板娘'].includes(position) ? '全部权限' : (rolePermissions[position] || []).map(permission => permissionActions.find(action => action.id === permission)?.label).filter(Boolean).join('、') || '仅查看'}</td>
+        ${canEditDirectory ? `<td><button type="button" class="link small" data-action="edit-staff" data-position="${e(position)}" aria-label="编辑${e(title)}角色">编辑角色</button><button type="button" class="link small" data-action="edit-role-permissions" data-position="${e(position)}" aria-label="配置${e(title)}操作权限">权限</button></td>` : ''}
+      </tr>`).join('')}</tbody>
+    </table></div>` : '<div class="empty">没有匹配的角色或员工。</div>';
 }
 
 function saveStaffDirectory(nextFunctions, nextDirectory, message, clearSearch = false) {
   const employee = Object.values(nextDirectory).some(people => people.includes(state.employee)) ? state.employee : '';
-  const administrators = staffAdministrators().filter(name => Object.values(nextDirectory).some(people => people.includes(name)));
-  if (!administrators.length) { showAlert('请先指定另一位管理员，再移除此员工。'); return; }
-  const nextState = { ...state, staffFunctions: nextFunctions, staffByRole: nextDirectory, employee,
-    staffAdministrators: administrators,
+  const activeRole = nextFunctions[state.activeRole] ? state.activeRole : Object.keys(nextFunctions)[0] || '';
+  const nextPermissions = Object.fromEntries(Object.keys(nextFunctions).map(role => [role,
+    [...new Set(rolePermissions[role] ?? initialRolePermissions[role] ?? [])]]));
+  const nextState = { ...state, staffFunctions: nextFunctions, staffByRole: nextDirectory, rolePermissions: nextPermissions, employee, activeRole,
     quotationRoles: quotationRoles().filter(position => Object.hasOwn(nextFunctions, position)) };
   if (!save(nextState)) return;
   state = nextState;
   staffFunctions = nextFunctions;
   staffByRole = nextDirectory;
+  rolePermissions = nextPermissions;
   renderStaffPicker();
   updateQuotationNavigation();
   modal.close();
@@ -2681,14 +2965,13 @@ function saveStaffDirectory(nextFunctions, nextDirectory, message, clearSearch =
 }
 
 function editStaff(position) {
-  if (!canManageStaff() || account) return;
+  if (!canManageStaff()) return;
   const entry = position ? staffFunctions[position] : null;
   if (position && !entry) return;
   openModal(entry ? '编辑角色' : '新增角色', `<div class="staff-edit-fields">
     <label class="field">职位<input name="title" maxlength="40" required value="${e(entry?.title || '')}"></label>
     <label class="field">分组<select name="group" required>${staffFunctionGroups.map(({ title }) => `<option ${title === (entry?.group || '产前样组') ? 'selected' : ''}>${e(title)}</option>`).join('')}</select></label>
-    <label class="field">职责<textarea name="duty" maxlength="500" rows="3" placeholder="填写这个职位负责的工作">${e(entry?.duty || '')}</textarea></label>
-    <label class="field">员工<textarea name="names" maxlength="400" rows="2" placeholder="每行一位员工，可留空">${e((staffByRole[position] || []).join('\n'))}</textarea></label>
+    <input type="hidden" name="duty" value="${e(entry?.duty || '')}">
   </div>`, '保存', form => {
     const title = form.get('title').trim();
     if (!canManageStaff()) return;
@@ -2698,11 +2981,10 @@ function editStaff(position) {
     }
     const id = position || uid('staff');
     const duty = form.get('duty').trim();
-    const names = [...new Set(form.get('names').split(/[\n、，,]/).map(name => staffDisplayName(name.trim())).filter(Boolean))];
     const group = form.get('group');
     if (!staffFunctionGroups.some(item => item.title === group)) return;
     saveStaffDirectory({ ...staffFunctions, [id]: { group, title, duty } },
-      { ...staffByRole, [id]: names }, '员工角色已保存', !entry);
+      { ...staffByRole, [id]: staffByRole[id] || [] }, '角色已保存', !entry);
   });
   if (!entry) return;
   const remove = document.createElement('button');
@@ -2722,30 +3004,50 @@ function editStaff(position) {
   };
   modal.querySelector('.modal-actions').prepend(remove);
 }
+
+function editRolePermissions(position) {
+  if (!canManageStaff() || !staffFunctions[position]) return;
+  const current = new Set(rolePermissions[position] ?? initialRolePermissions[position] ?? []);
+  openModal(`配置「${staffFunctionName(position)}」操作权限`, `<p class="source-note">角色定义岗位，权限单独配置。老板和老板娘始终保有全量超级管理员权限。</p>
+    <fieldset class="role-permission-list"><legend>允许此角色执行</legend>${permissionActions.map(action => `<label><input type="checkbox" name="permission" value="${e(action.id)}" ${current.has(action.id) ? 'checked' : ''}> ${e(action.label)}</label>`).join('')}</fieldset>`, '保存权限', form => {
+    if (!canManageStaff() || !staffFunctions[position]) return;
+    const nextPermissions = { ...rolePermissions, [position]: form.getAll('permission').filter(value => permissionActions.some(action => action.id === value)) };
+    const nextState = { ...state, rolePermissions: nextPermissions };
+    if (!save(nextState)) return;
+    state = nextState;
+    rolePermissions = nextPermissions;
+    modal.close();
+    renderStaffDirectory(document.querySelector('#asset-search')?.value || '');
+    showAlert('角色操作权限已保存', 'success');
+  });
+}
 function purchaseQuantity(value) {
   return (value / 1000).toLocaleString('zh-CN', { maximumFractionDigits: 3 });
 }
 
 function purchaseBalances(line) {
-  const totals = { received: 0, rejected: 0, issued: 0, returned: 0 };
+  const totals = { arrived: 0, signed: 0, issued: 0, supplierReturned: 0, returnedToStock: 0 };
   for (const movement of line.movements) {
-    totals[movement.type] += movement.quantity;
-    if (movement.type === 'received') totals.rejected += movement.rejected;
+    if (movement.type === 'received') {
+      totals.arrived += movement.quantity;
+      totals.signed += movement.signed ?? Math.max(0, movement.quantity - (movement.rejected || 0));
+    } else if (movement.type === 'issued') totals.issued += movement.quantity;
+    else if (movement.type === 'supplierReturn') totals.supplierReturned += movement.quantity;
+    else if (movement.type === 'returned') totals.returnedToStock += movement.quantity;
   }
-  const accepted = totals.received - totals.rejected;
+  const available = Math.max(0, totals.signed - totals.issued - totals.supplierReturned + totals.returnedToStock);
   return {
-    ...totals, accepted,
-    pending: line.quantity - accepted,
-    available: accepted - totals.issued + totals.returned,
-    inUse: totals.issued - totals.returned
+    ...totals, accepted: totals.signed,
+    pending: Math.max(0, line.quantity - totals.arrived),
+    available, inUse: available
   };
 }
 
 function purchaseStatus(purchase) {
   if (purchase.cancelledAt) return '已作废';
   const balances = purchase.lines.map(purchaseBalances);
-  if (balances.every(balance => balance.pending === 0)) return '已收齐';
-  return balances.some(balance => balance.received > 0) ? '部分收货' : '待收货';
+  if (balances.every(balance => balance.signed >= balance.arrived)) return '已签收';
+  return balances.some(balance => balance.arrived > 0) ? '部分签收' : '待签收';
 }
 
 function renderPurchaseOrders(query) {
@@ -2783,6 +3085,10 @@ function savePurchase(purchase) {
 
 function editPurchase(purchase) {
   if (!requireEmployee()) return;
+  if (!hasRolePermission(purchase ? 'purchase-edit' : 'purchase-create')) {
+    showAlert('当前角色没有采购记录编辑权限。');
+    return;
+  }
   const category = purchase?.category || assetFilter;
   const projects = state.orders;
   const projectOptions = projects.map(project => `<option value="${e(project.id)}"${purchase?.projectId === project.id ? ' selected' : ''}>${e(project.name)} · ${e(project.id)}</option>`).join('');
@@ -2835,7 +3141,7 @@ function editPurchase(purchase) {
     const bom = projects.find(project => project.id === form.elements.project.value)?.bom || [];
     for (const select of container.querySelectorAll('[data-bom-choice]')) {
       const items = bom.filter(item => item.category === category);
-      select.innerHTML = '<option value="">从项目 BOM 带入材料</option>' + items.map((item, index) =>
+      select.innerHTML = '<option value="">从项目物料清单带入物料</option>' + items.map((item, index) =>
         `<option value="${index}">${e([item.name, item.code, item.spec].filter(Boolean).join(' · '))}</option>`).join('');
       select.disabled = items.length === 0;
       workbenchComboboxes.get(select)?.sync();
@@ -2854,9 +3160,9 @@ function editPurchase(purchase) {
     container.insertAdjacentHTML('beforeend', `<fieldset class="purchase-line">
       <legend>采购明细</legend>
       <div class="form-grid">
-        <select class="field full" data-bom-choice aria-label="从项目 BOM 带入材料"></select>
-        <label class="field">材料名称<input name="material" required maxlength="100" value="${e(line.name || '')}"></label>
-        <label class="field">货号<input name="code" maxlength="60" value="${e(line.code || '')}"></label>
+        <select class="field full" data-bom-choice aria-label="从项目物料清单带入物料"></select>
+        <label class="field">物料名称<input name="material" required maxlength="100" value="${e(line.name || '')}"></label>
+        <label class="field">物料编号<input name="code" maxlength="60" value="${e(line.code || '')}"></label>
         <label class="field full">颜色／规格<input name="spec" maxlength="120" value="${e(line.spec || '')}"></label>
         <label class="field">采购数量<input name="quantity" type="number" min="0.001" max="100000000" step="0.001" required value="${line.quantity ? line.quantity / 1000 : ''}"></label>
         <label class="field">单位<input name="unit" required maxlength="12" value="${e(line.unit || (category === '面料' ? '米' : '个'))}"></label>
@@ -2874,10 +3180,16 @@ function editPurchase(purchase) {
   };
 }
 
-const purchaseMovementLabels = { received: '收货验货', issued: '领料', returned: '退料' };
+const purchaseMovementLabels = {
+  received: '奥拼签收与质检', issued: '合格面料发往工厂',
+  supplierReturn: '多余面料退回供应商', returned: '退料入库'
+};
 
 function viewPurchase(purchase) {
   const editable = !purchase.cancelledAt && purchase.lines.every(line => !line.movements.length);
+  const canEditPurchase = hasRolePermission('purchase-edit');
+  const canReceive = hasRolePermission('purchase-receive');
+  const canRoute = hasRolePermission('purchase-route');
   const project = state.orders.find(entry => entry.id === purchase.projectId);
   const projectLabel = project ? `<a data-close href="#order/${e(encodeURIComponent(project.id))}">${e(project.name)}</a>` : e(purchase.projectName || '—');
   const amount = purchase.lines.every(line => line.price !== null)
@@ -2886,20 +3198,20 @@ function viewPurchase(purchase) {
     <p>关联项目 ${projectLabel}　预计到货 ${e(dateLabel(purchase.due))}　采购金额 ${amount}</p>
     <div class="purchase-actions">
       ${purchase.cancelledAt ? '' : '<button type="button" id="purchase-png">下载采购单 PNG</button>'}
-      ${editable ? '<button type="button" id="purchase-edit">编辑</button><button type="button" id="purchase-cancel">作废</button>' : ''}
+      ${editable && canEditPurchase ? '<button type="button" id="purchase-edit">编辑</button><button type="button" id="purchase-cancel">作废</button>' : ''}
     </div>
     ${purchase.lines.map(line => {
       const balance = purchaseBalances(line);
       const quantity = value => `${purchaseQuantity(value)} ${e(line.unit)}`;
       return `<section class="purchase-line">
         <h3>${e(line.name)}</h3><p>${e([line.code, line.spec].filter(Boolean).join(' · '))}</p>
-        <p>订购 ${quantity(line.quantity)}　合格实收 ${quantity(balance.accepted)}　拒收 ${quantity(balance.rejected)}　供应商待交 ${quantity(balance.pending)}　可用库存 ${quantity(balance.available)}</p>
+        <p>采购 ${quantity(line.quantity)}　实际到货 ${quantity(balance.arrived)}　实际签收 ${quantity(balance.signed)}　发往工厂 ${quantity(balance.issued)}　退回供应商 ${quantity(balance.supplierReturned)}</p>
         ${purchase.cancelledAt ? '' : `<div class="purchase-actions">
-          <button type="button" data-movement="received" data-line="${e(line.id)}"${balance.pending ? '' : ' disabled'}>登记收货</button>
-          <button type="button" data-movement="issued" data-line="${e(line.id)}"${balance.available ? '' : ' disabled'}>登记领料</button>
-          <button type="button" data-movement="returned" data-line="${e(line.id)}"${balance.inUse ? '' : ' disabled'}>登记退料</button>
+          <button type="button" data-movement="received" data-line="${e(line.id)}"${canReceive ? '' : ' disabled'}>签收质检</button>
+          <button type="button" data-movement="supplierReturn" data-line="${e(line.id)}"${balance.available && canRoute ? '' : ' disabled'}>退回供应商</button>
+          <button type="button" data-movement="issued" data-line="${e(line.id)}"${balance.available && canRoute ? '' : ' disabled'}>发往工厂</button>
         </div>`}
-        ${line.movements.length ? `<ul>${line.movements.map(movement => `<li>${e(timeLabel(movement.at))} · ${e(actorLabel(movement))} · ${purchaseMovementLabels[movement.type]} ${quantity(movement.quantity)}${movement.rejected ? `（拒收 ${quantity(movement.rejected)}）` : ''}${movement.note ? ' · ' + e(movement.note) : ''}</li>`).join('')}</ul>` : ''}
+        ${line.movements.length ? `<ul>${line.movements.map(movement => `<li>${e(timeLabel(movement.at))} · ${e(actorLabel(movement))} · ${purchaseMovementLabels[movement.type]} ${quantity(movement.quantity)}${movement.signed !== undefined ? `，签收 ${quantity(movement.signed)}` : ''}${movement.inspection ? ' · ' + e(movement.inspection) : ''}${movement.note ? ' · ' + e(movement.note) : ''}${movement.acceptanceEvidence?.data ? ` · <a href="${e(movement.acceptanceEvidence.data)}" download="${e(movement.acceptanceEvidence.name)}">验收单</a>` : ''}</li>`).join('')}</ul>` : ''}
       </section>`;
     }).join('')}`, '', null);
 
@@ -2907,7 +3219,7 @@ function viewPurchase(purchase) {
   form.querySelector('#purchase-png')?.addEventListener('click', () => downloadPurchase(purchase));
   form.querySelector('#purchase-edit')?.addEventListener('click', () => { modal.close(); editPurchase(purchase); });
   form.querySelector('#purchase-cancel')?.addEventListener('click', () => {
-    if (!requireEmployee()) return;
+    if (!requireEmployee() || !canEditPurchase) return;
     modal.close();
     openModal('作废采购单', `<p>确认作废 ${e(purchase.id)}？</p>`, '确认作废', () => {
       if (savePurchase({ ...purchase, cancelledAt: now(), cancelledBy: recordActor(['采购负责人']) })) modal.close();
@@ -2915,8 +3227,11 @@ function viewPurchase(purchase) {
   });
   form.querySelectorAll('[data-movement]').forEach(button => button.onclick = () => {
     if (!requireEmployee()) return;
+    const movement = button.dataset.movement;
+    const allowed = movement === 'received' ? hasRolePermission('purchase-receive') : hasRolePermission('purchase-route');
+    if (!allowed) { showAlert('当前角色没有此项采购操作权限。'); return; }
     modal.close();
-    recordPurchaseMovement(purchase, button.dataset.line, button.dataset.movement);
+    recordPurchaseMovement(purchase, button.dataset.line, movement);
   });
 }
 
@@ -2924,23 +3239,45 @@ function recordPurchaseMovement(purchase, lineId, type) {
   const line = purchase.lines.find(item => item.id === lineId);
   const balance = purchaseBalances(line);
   const isReceipt = type === 'received';
-  const limit = isReceipt ? balance.pending : type === 'issued' ? balance.available : balance.inUse;
-  openModal(purchaseMovementLabels[type], `<p>${e(line.name)} · ${isReceipt ? '供应商待交' : type === 'issued' ? '可用库存' : '可退数量'} ${purchaseQuantity(limit)} ${e(line.unit)}</p>
+  const limit = isReceipt ? 100000000 : balance.available;
+  openModal(purchaseMovementLabels[type], `<p>${e(line.name)} · ${isReceipt ? '采购量 ' + purchaseQuantity(line.quantity) : '可办理数量 ' + purchaseQuantity(limit)} ${e(line.unit)}</p>
     <div class="form-grid">
-      <label class="field">${isReceipt ? '本批到货' : '数量'}（${e(line.unit)}）<input name="quantity" type="number" min="0.001" max="${isReceipt ? 100000000 : limit / 1000}" step="0.001" required></label>
-      ${isReceipt ? '<label class="field">其中拒收<input name="rejected" type="number" min="0" step="0.001" value="0" required></label>' : ''}
+      <label class="field">${isReceipt ? '实际到货量' : type === 'issued' ? '发往工厂数量' : '退回供应商数量'}（${e(line.unit)}）<input name="quantity" type="number" min="0.001" max="${limit / 1000}" step="0.001" required></label>
+      ${isReceipt ? `<label class="field">实际签收量（${e(line.unit)}）<input name="signed" type="number" min="0" max="100000000" step="0.001" required></label>
+      <label class="field">奥拼质检结果<select name="inspection" required><option value="">选择结果</option><option>合格</option><option>不合格</option><option>部分合格</option></select></label>
+      <label class="field full">验收单/质检凭据<input name="evidence" type="file" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf"></label>
+      <p class="field-hint full">分别记录采购、实际到货和实际签收数量，例如采购 100 kg、到货 120 kg、签收 110 kg。</p>` : ''}
       <label class="field full">备注<textarea name="note" maxlength="500"></textarea></label>
-    </div>`, '保存记录', form => {
+    </div>`, '保存记录', async form => {
     const quantity = Math.round(Number(form.get('quantity')) * 1000);
-    const rejected = Math.round(Number(form.get('rejected')) * 1000);
-    if (rejected > quantity || quantity - rejected > limit) {
-      showAlert(rejected > quantity ? '拒收数量不能超过本批到货数量。' : '合格实收不能超过待交数量。');
+    const signed = isReceipt ? Math.round(Number(form.get('signed')) * 1000) : undefined;
+    if (!quantity || quantity > limit || (isReceipt && signed > quantity)) {
+      showAlert(isReceipt && signed > quantity ? '签收量不能大于实际到货量。' : '请检查数量。');
       return;
     }
+    const evidenceFile = isReceipt ? form.get('evidence') : null;
+    let acceptanceEvidence;
+    if (evidenceFile?.name) {
+      if (evidenceFile.size > 1200000) { showAlert('验收凭据需小于 1.2 MB。'); return; }
+      acceptanceEvidence = {
+        name: evidenceFile.name,
+        type: evidenceFile.type,
+        data: await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(evidenceFile);
+        })
+      };
+    }
     const movement = {
-      type, quantity, rejected, note: form.get('note').trim(), at: now(),
-      ...recordActor(isReceipt ? ['仓库收货', '质检员'] : ['仓库发料'])
+      type, quantity, ...(isReceipt ? { signed, inspection: form.get('inspection'), acceptanceEvidence } : {}),
+      note: form.get('note').trim(), at: now(), ...recordActor()
     };
+    if (['issued', 'supplierReturn'].includes(type) && quantity > balance.available * 1000) {
+      showAlert('操作数量不能超过当前可用签收量。');
+      return;
+    }
     const next = { ...purchase, lines: purchase.lines.map(item => item.id === lineId
       ? { ...item, movements: [...item.movements, movement] } : item) };
     if (savePurchase(next)) {
@@ -3020,20 +3357,21 @@ function renderCustomerHistory(customer, tab) {
   }
   const { id } = customer;
   const orders = state.orders.filter(order => assetNameKey(order.customer) === assetNameKey(customer.name));
+  const canEditQuotes = canUseQuotationCalculator();
   const quotes = [...(customer.quotationHistory || [])].sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt));
   const production = orders.filter(order => order.kind === 'production').sort((a, b) => new Date(b.created) - new Date(a.created));
   const samples = orders.filter(order => order.kind === 'sample');
   const tabs = {
-    ...(canUseQuotationCalculator() ? { quotes: '单品报价明细', batches: '汇总报价单' } : {}),
+    ...(canViewQuotationRecords() ? { quotes: '单品报价明细', batches: '汇总报价单' } : {}),
     samples: '产前样',
     garments: '样衣',
     orders: '大货订单'
   };
-  const activeTab = Object.hasOwn(tabs, tab) ? tab : canUseQuotationCalculator() ? 'quotes' : 'samples';
+  const activeTab = Object.hasOwn(tabs, tab) ? tab : canViewQuotationRecords() ? 'quotes' : 'samples';
   const orderRow = (order, detail, suffix = '') => `<a class="task-row customer-history-row" href="#order/${e(order.id)}${suffix}"><span><strong>${e(order.name)}</strong><small>${e(detail)}</small></span><span class="arrow" aria-hidden="true">›</span></a>`;
   let rows;
   if (activeTab === 'quotes') {
-    rows = quotes.map(quote => `<div class="quote-history-select">${clientQuotation(quote, quote).ready ? `<input type="checkbox" value="${e(quote.id)}" aria-label="选择 ${e(quote.style)}${quote.quoteNumber ? ' ' + e(quote.quoteNumber) : ''}">` : '<span></span>'}
+    rows = quotes.map(quote => `<div class="quote-history-select">${canEditQuotes && clientQuotation(quote, quote).ready ? `<input type="checkbox" value="${e(quote.id)}" aria-label="选择 ${e(quote.style)}${quote.quoteNumber ? ' ' + e(quote.quoteNumber) : ''}">` : '<span></span>'}
       <button type="button" class="task-row customer-history-row" data-action="history-quote" data-customer="${e(id)}" data-id="${e(quote.id)}"><span><strong>${e(quote.style)}</strong><small>${[quote.quoteNumber, quote.styleNumber, timeLabel(quote.savedAt), money(quote.quantity) + ' 件', quote.employee && actorLabel(quote)].filter(Boolean).map(e).join(' · ')}</small></span><b>¥${quoteMoney.format(quote.grandTotal)} <span class="arrow" aria-hidden="true">›</span></b></button></div>`);
   } else if (activeTab === 'batches') {
     rows = [...(customer.batchQuotationHistory || [])].reverse().map(batch => `<button type="button" class="task-row customer-history-row" data-action="history-batch" data-customer="${e(id)}" data-id="${e(batch.id)}"><span><strong>${e(batch.quoteNumber)}</strong><small>${batch.quoteIds.length} 款 · ${e(timeLabel(batch.savedAt))}</small></span><b>¥${quoteMoney.format(batchQuotationTotals(customer, batch).amount)}</b></button>`);
@@ -3050,7 +3388,7 @@ function renderCustomerHistory(customer, tab) {
     <nav class="customer-tabs" aria-label="客户资料">${Object.entries(tabs).map(([key, label]) =>
       `<a href="#assets/customers/${e(id)}/${key}"${key === activeTab ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
     <section class="panel" aria-label="${tabs[activeTab]}">
-      ${activeTab === 'quotes' && quotes.length ? `<div class="panel-heading quote-history-toolbar"><button type="button" class="small primary" id="combine-quotes" disabled>生成汇总报价单</button></div>` : ''}
+      ${activeTab === 'quotes' && canEditQuotes && quotes.length ? `<div class="panel-heading quote-history-toolbar"><button type="button" class="small primary" id="combine-quotes" disabled>生成汇总报价单</button></div>` : ''}
       <div class="panel-body" id="customer-history-results"></div>
     </section>
   </section>`;
@@ -3077,22 +3415,38 @@ function quotationActionIcon(name) {
 }
 
 function quotationCard({ customer, quote, batch }) {
+  if (quote?.isDraft) {
+    const draft = quote.draft;
+    const title = draft.style || '未命名报价草稿';
+    const customerName = draft.customer || '尚未选择客户';
+    return `<article class="quote-card quote-draft-card">
+      <button type="button" class="quote-card-open quote-draft-open" data-action="restore-quote-draft" data-draft-id="${e(draft.id)}" aria-label="继续编辑${e(title)}">
+        <span class="quote-draft-badge">草稿</span>
+        <strong>${e(title)}</strong><small>${e(customerName)}</small>
+        <span class="quote-draft-hint">上次保存 ${e(timeLabel(draft.savedAt || now()))}</span>
+      </button>
+      <div class="quote-card-actions"><span class="quote-card-caption"><strong>${e(title)}</strong><small>${e(customerName)}</small></span><button type="button" class="small primary" data-action="restore-quote-draft" data-draft-id="${e(draft.id)}">继续编辑</button></div>
+    </article>`;
+  }
   const { id, quoteNumber } = batch || quote;
   const title = batch ? quoteNumber : quote.style;
+  const styleCount = batch ? batch.quoteIds.length : 1 + (quote.styles?.length || 0);
   const type = batch ? 'batch' : 'single';
   const action = batch ? 'history-batch' : 'history-quote';
   const selectable = quote && clientQuotation(quote, quote).ready;
+  const canEdit = canUseQuotationCalculator();
   const target = `data-quote-type="${type}" data-customer="${e(customer.id)}" data-id="${e(id)}"`;
-  return `<article class="quote-card">
+  return `<article class="quote-card quote-saved-card">
     <button type="button" class="quote-card-open" data-action="${action}" ${target} aria-label="查看 ${e(title)}">
+      <span class="quote-saved-badge">已保存</span>
       <img class="quote-card-sheet" alt="" decoding="async" hidden>
       <span class="quote-card-preview-status" aria-hidden="true">生成预览中</span>
     </button>
     <div class="quote-card-actions">
-      ${selectable ? `<input type="checkbox" value="${e(JSON.stringify([customer.id, id]))}" aria-label="选择 ${e([customer.name, title, quoteNumber].filter(Boolean).join(' '))}">` : ''}
-      <span class="quote-card-caption"><strong>${e(title)}</strong><small>${e(customer.name)}</small></span>
-      <button type="button" class="quote-action-icon" data-action="edit-quotation-record" ${target} aria-label="编辑 ${e(title)}" title="编辑">${quotationActionIcon('edit')}</button>
-      <button type="button" class="quote-action-icon quote-action-delete" data-action="delete-quotation-record" ${target} aria-label="删除 ${e(title)}" title="删除">${quotationActionIcon('trash')}</button>
+      ${canEdit && selectable ? `<input type="checkbox" value="${e(JSON.stringify([customer.id, id]))}" aria-label="选择 ${e([customer.name, title, quoteNumber].filter(Boolean).join(' '))}">` : ''}
+      <span class="quote-card-caption"><strong>${e(title)}</strong><small>${e(customer.name)} · ${styleCount} 款 · ¥${quoteMoney.format(quote.grandTotal || 0)}</small></span>
+      ${canEdit ? `<button type="button" class="quote-action-icon" data-action="edit-quotation-record" ${target} aria-label="编辑 ${e(title)}" title="编辑">${quotationActionIcon('edit')}</button>
+      <button type="button" class="quote-action-icon quote-action-delete" data-action="delete-quotation-record" ${target} aria-label="删除 ${e(title)}" title="删除">${quotationActionIcon('trash')}</button>` : ''}
     </div>
   </article>`;
 }
@@ -3120,46 +3474,60 @@ async function renderQuotationThumbnail(button, { customer, quote, batch }) {
 }
 
 function renderQuotationManagement(tab = 'singles') {
-  if (!canUseQuotationCalculator()) { renderQuotationAccess('报价单'); return; }
-  const activeTab = tab === 'batches' ? 'batches' : 'singles';
+  if (!canViewQuotationRecords()) { renderQuotationAccess('报价单'); return; }
+  const activeTab = 'singles';
   const customers = state.assets.filter(asset => asset.category === '客户');
   const quotes = customers.flatMap(customer => (customer.quotationHistory || []).map(quote => ({ customer, quote })))
     .sort((a, b) => new Date(b.quote.savedAt) - new Date(a.quote.savedAt));
-  const batches = customers.flatMap(customer => (customer.batchQuotationHistory || []).map(batch => ({ customer, batch })))
-    .sort((a, b) => new Date(b.batch.savedAt) - new Date(a.batch.savedAt));
-  const rows = activeTab === 'singles' ? quotes : batches;
-  app.innerHTML = `<section class="customer-history">
+  const draftRow = activeTab === 'singles' ? (state.savedQuotationDrafts || []).map(draft =>
+    ({ customer: { id: `draft-${draft.id}`, name: draft.customer || '未选择客户' }, quote: { isDraft: true, draft } })) : [];
+  const rows = [...draftRow, ...quotes];
+  app.innerHTML = `<section class="customer-history quotation-list">
     <h1 class="sr-only">报价单</h1>
-    <nav class="customer-tabs" aria-label="报价单类型"><a href="#quotation-management/singles"${activeTab === 'singles' ? ' aria-current="page"' : ''}>单品报价明细</a><a href="#quotation-management/batches"${activeTab === 'batches' ? ' aria-current="page"' : ''}>汇总报价单</a></nav>
-    <section class="panel" aria-label="${activeTab === 'singles' ? '单品报价明细' : '汇总报价单'}">
-      ${activeTab === 'singles' && quotes.length ? '<div class="panel-heading quote-history-toolbar"><button type="button" class="small primary" id="combine-quotes" disabled>生成汇总报价单</button></div>' : ''}
+    <nav class="sr-only" aria-label="报价单类型"><a href="#quotation-management/singles" aria-current="page">单品报价明细</a><a href="#quotation-management/batches">汇总报价单</a></nav>
+    <section class="panel" aria-label="报价单">
+      <div class="toolbar quotation-list-toolbar">
+        <input class="search" id="quotation-search" type="search" aria-label="搜索报价单" placeholder="搜索客户、款式、报价单号或款式编号">
+        <div class="quotation-filters"><select id="quotation-status-filter" aria-label="报价状态"><option value="all">全部状态</option><option value="draft">草稿</option><option value="quoting">报价中</option><option value="confirmed">已确认</option></select><select id="quotation-link-filter" aria-label="后续关联"><option value="all">全部关联</option><option value="none">未关联</option><option value="sample">已关联打样</option><option value="production">已关联生产</option></select><select id="quotation-updated-filter" aria-label="更新时间"><option value="all">全部时间</option><option value="7">最近 7 天</option><option value="30">最近 30 天</option></select><button type="button" class="small quiet" id="clear-quotation-filters">清空筛选</button></div>
+      </div>
       <div class="panel-body" id="quotation-management-results"></div>
     </section>
   </section>`;
   const results = app.querySelector('#quotation-management-results');
-  const selected = new Map();
-  const combine = app.querySelector('#combine-quotes');
-  renderPagedList(results, rows, 10, page => page.length ? `<div class="quote-card-grid">${page.map(quotationCard).join('')}</div>` : `<p class="muted">暂无${activeTab === 'singles' ? '单品报价明细' : '汇总报价单'}。</p>`, page => {
+  const search = app.querySelector('#quotation-search');
+  const statusFilter = app.querySelector('#quotation-status-filter');
+  const linkFilter = app.querySelector('#quotation-link-filter');
+  const updatedFilter = app.querySelector('#quotation-updated-filter');
+  const statusOf = item => item.quote.isDraft ? 'draft' : item.quote.status || 'quoting';
+  const linkOf = item => {
+    const linked = state.orders.filter(order => order.linkedQuote?.quoteId === item.quote.id);
+    return linked.some(order => order.kind === 'production') ? 'production' : linked.length ? 'sample' : 'none';
+  };
+  const renderRows = () => {
+    const term = search.value.trim().toLowerCase();
+    const filtered = rows.filter(item => {
+      const quoteTerms = [item.customer.name, item.quote.style, item.quote.quoteNumber, item.quote.styleNumber, item.quote.employee, item.quote.isDraft && '草稿'];
+      const updatedDays = Number(updatedFilter.value);
+      const updatedAt = new Date(item.quote.updatedAt || item.quote.savedAt || 0).getTime();
+      const withinUpdatedWindow = updatedFilter.value === 'all' || (Date.now() - updatedAt <= updatedDays * 86400000);
+      return quoteTerms.filter(Boolean).join(' ').toLowerCase().includes(term)
+        && (statusFilter.value === 'all' || statusOf(item) === statusFilter.value)
+        && (linkFilter.value === 'all' || linkOf(item) === linkFilter.value)
+        && withinUpdatedWindow;
+    });
+    renderPagedList(results, filtered, 10, page => page.length ? `<div class="quote-card-grid">${page.map(quotationCard).join('')}</div>` : '<p class="muted">暂无符合条件的报价单。</p>', page => {
     results.querySelectorAll('input[type="checkbox"]').forEach(input => { input.checked = selected.has(input.value); });
-    results.querySelectorAll('.quote-card-open').forEach((button, index) => renderQuotationThumbnail(button, page[index]));
-  });
-  if (!combine) return;
-  results.onchange = ({ target }) => {
-    if (!target.matches('input[type="checkbox"]')) return;
-    const [customerId, quoteId] = JSON.parse(target.value);
-    if (target.checked) selected.set(target.value, { customerId, quoteId });
-    else selected.delete(target.value);
-    const customerIds = new Set([...selected.values()].map(item => item.customerId));
-    combine.disabled = selected.size < 2 || customerIds.size !== 1;
-    combine.textContent = selected.size > 1 && customerIds.size !== 1
-      ? '请选择同一客户的报价'
-      : selected.size ? `生成汇总报价单（已选 ${selected.size} 款）` : '生成汇总报价单';
+    results.querySelectorAll('.quote-card-open:not(.quote-draft-open)').forEach((button, index) => {
+      const item = page.find(row => !row.quote.isDraft && row.quote.id === button.dataset.id);
+      if (item) renderQuotationThumbnail(button, item);
+    });
+    });
   };
-  combine.onclick = () => {
-    const entries = [...selected.values()];
-    const customer = customers.find(asset => asset.id === entries[0]?.customerId);
-    if (customer) createBatchQuotation(customer, entries.map(entry => entry.quoteId), combine, 'quotation-management/batches');
-  };
+  search.oninput = renderRows;
+  [statusFilter, linkFilter, updatedFilter].filter(Boolean).forEach(input => input.onchange = renderRows);
+  const clearFilters = app.querySelector('#clear-quotation-filters');
+  if (clearFilters) clearFilters.onclick = () => { search.value = ''; statusFilter.value = 'all'; linkFilter.value = 'all'; updatedFilter.value = 'all'; renderRows(); };
+  renderRows();
 }
 
 function openQuotationDraft(customer, quote, editing) {
@@ -3289,7 +3657,7 @@ function deleteQuotationRecord(customer, record, type) {
         return fields;
       };
       nextState.quotationDraft = detachDeletedQuote(quotationDraft);
-      nextState.savedQuotationDraft = detachDeletedQuote(state.savedQuotationDraft);
+      nextState.savedQuotationDrafts = (state.savedQuotationDrafts || []).map(detachDeletedQuote).filter(Boolean);
     }
     if (!save(nextState)) return;
     state = nextState;
@@ -3303,10 +3671,12 @@ function deleteQuotationRecord(customer, record, type) {
 function showBatchQuotation(customer, batch) {
   const { quotes, quantity, amount } = batchQuotationTotals(customer, batch);
   const ready = quotes.length === batch.quoteIds.length;
+  const canEdit = canUseQuotationCalculator();
   const rows = quotes.map(quote => `<tr><th scope="row">${e(quote.style)}<small>${e(batchQuotationItemNumber(quote))}</small></th>
     <td>${money(quote.quantity)}</td><td>¥${quoteMoney.format(quote.unitPrice)}</td><td>¥${quoteMoney.format(quote.grandTotal)}</td></tr>`).join('');
   const details = quotes.map(quote => clientQuotationSheet(quote, clientQuotation(quote, quote))).join('');
   openModal('汇总报价单', `${ready ? '' : alertMarkup('部分单品报价明细找不到，请核对原报价。')}
+    <p class="batch-quote-reference-note">此汇总引用最新的单品报价。修改单品后，重新打开或下载时会按最新报价计算。</p>
     <div class="batch-quote-pages">
       <article class="quote-client-sheet batch-quote-sheet">
         <header><span>奥拼服饰 × ${e(customer.name)}</span><div class="quote-sheet-title"><h3>汇总报价单</h3><small>${e(batch.quoteNumber)}</small></div></header>
@@ -3315,13 +3685,13 @@ function showBatchQuotation(customer, batch) {
       </article>
       ${details}
     </div>`, '', null, '', {
-    tools: `
+    tools: canEdit ? `
       <button type="button" class="quote-action-icon" id="edit-batch-quote" aria-label="编辑汇总报价单" title="编辑汇总报价单">${quotationActionIcon('edit')}</button>
-      <button type="button" class="quote-action-icon quote-action-delete" id="delete-batch-quote" aria-label="删除汇总报价单" title="删除汇总报价单">${quotationActionIcon('trash')}</button>`,
+      <button type="button" class="quote-action-icon quote-action-delete" id="delete-batch-quote" aria-label="删除汇总报价单" title="删除汇总报价单">${quotationActionIcon('trash')}</button>` : '',
     download: `<button type="button" class="quote-action-icon quote-action-download" id="download-batch-quote" aria-label="下载汇总报价单 PNG" title="下载汇总报价单 PNG" ${ready ? '' : 'disabled'}>${quotationActionIcon('download')}</button>`
   });
-  modal.querySelector('#edit-batch-quote').onclick = () => editBatchQuotation(customer, batch);
-  modal.querySelector('#delete-batch-quote').onclick = () => deleteQuotationRecord(customer, batch, 'batch');
+  modal.querySelector('#edit-batch-quote')?.addEventListener('click', () => editBatchQuotation(customer, batch));
+  modal.querySelector('#delete-batch-quote')?.addEventListener('click', () => deleteQuotationRecord(customer, batch, 'batch'));
   modal.querySelector('#download-batch-quote').onclick = () => downloadBatchQuotation(customer, batch);
 }
 
@@ -3395,21 +3765,50 @@ async function drawBatchQuotation(customer, batch, { quotes, quantity, amount })
 }
 
 function newSample() {
-  openModal('新建产前样', `<div class="form-grid"><label class="field">客户<input name="customer" required maxlength="100" placeholder="客户名称"></label><label class="field">产前样名称<input name="name" required maxlength="100" placeholder="例如 秋冬训练外套"></label><label class="field">打样交期（选填）<input name="due" type="date"></label><label class="field">预计生产数量（选填）<input name="quantity" type="number" min="1" max="100000000" step="1" placeholder="用于报价参考"></label><label class="field full">来样情况（选填）<textarea name="note" maxlength="10000" placeholder="粘贴客户要求，或记录来样情况"></textarea></label></div>`, '建立产前样项目', form => {
+  const quotes = state.assets.filter(asset => asset.category === '客户')
+    .flatMap(customer => (customer.quotationHistory || []).map(quote => ({ customer, quote })));
+  if (!quotes.length) {
+    showAlert('请先保存报价单，再建立打样项目。');
+    location.hash = canUseQuotationCalculator() ? 'quotations' : 'quotation-management/singles';
+    return;
+  }
+  const options = quotes.map(({ customer, quote }, index) =>
+    `<option value="${index}">${e(customer.name)} · ${e(quote.style)} · ${e(quote.quoteNumber || quote.id)}</option>`).join('');
+  openModal('新建打样项目', `<div class="form-grid">
+    <label class="field full">关联报价单<select name="quote" required><option value="">选择已保存报价</option>${options}</select></label>
+    <label class="field">客户<input name="customer" readonly></label>
+    <label class="field">款式<input name="name" readonly></label>
+    <label class="field">打样交期（选填）<input name="due" type="date"></label>
+    <label class="field">预计生产数量<input name="quantity" type="number" readonly></label>
+    <label class="field full">来样情况（选填）<textarea name="note" maxlength="10000" placeholder="记录客户打样要求或来样情况"></textarea></label>
+  </div>`, '建立打样项目', form => {
+    const selected = quotes[Number(form.get('quote'))];
+    if (!selected) { showAlert('请选择关联报价单。'); return; }
+    const { customer, quote } = selected;
     const sample = {
-      id: uid('SY').toUpperCase(), kind: 'sample', customer: form.get('customer').trim(), name: form.get('name').trim(),
-      quantity: Number(form.get('quantity')) || 0, due: form.get('due'), quote: 0, received: 0, tasks: {},
+      id: uid('SY').toUpperCase(), kind: 'sample', customer: customer.name, name: quote.style,
+      quantity: quote.quantity, due: form.get('due'), quote: quote.unitPrice, received: 0,
+      tasks: { quote: true }, linkedQuote: { customerId: customer.id, quoteId: quote.id },
       process: '', pattern: '', checks: [], records: [], bom: [], candidates: [], events: [], created: now(), factory: ''
     };
-    if (!sample.customer || !sample.name) { showAlert('请填写客户和样衣名称。'); return; }
     const note = form.get('note').trim();
-    if (note) sample.records.push({ id: uid('record'), type: '客户来样', text: note, ...recordActor(), at: now(), files: [] });
-    log(sample, '建立样衣项目，等待报价确认');
+    const quoteRef = quote.quoteNumber || quote.id;
+    sample.records.push({ id: uid('record'), type: '关联报价单', text: `关联报价 ${quoteRef}${note ? `\n${note}` : ''}`, ...recordActor(), at: now(), files: [] });
+    log(sample, `建立打样项目并关联报价 ${quoteRef}`);
     state.orders.unshift(sample);
     const saved = save(); modal.close(); selectedPhase = null; location.hash = `order/${sample.id}`;
-    if (saved) showAlert('产前样项目已建立', 'success');
+    if (saved) showAlert('打样项目已建立', 'success');
     else showAlert('浏览器存储空间不足，本次修改仅保留在当前页面。', 'error');
   });
+  const form = modal.querySelector('#modal-form');
+  const syncQuote = () => {
+    const selected = quotes[Number(form.elements.quote.value)];
+    form.elements.customer.value = selected?.customer.name || '';
+    form.elements.name.value = selected?.quote.style || '';
+    form.elements.quantity.value = selected?.quote.quantity || '';
+  };
+  form.elements.quote.onchange = syncQuote;
+  syncQuote();
 }
 
 function deleteSample(sample) {
@@ -3472,6 +3871,64 @@ function arrangeProduction(sample) {
   });
 }
 
+function repeatProduction(sourceOrder) {
+  if (sourceOrder.kind !== 'production' || !sourceOrder.deliveredAt) {
+    showAlert('只有已交付订单可以再次下单。');
+    return;
+  }
+  openModal('再次下单', `<div class="source-note">${e(sourceOrder.name)} · 原订单 ${e(sourceOrder.id)} · 确认版 V${e(sourceOrder.sampleVersion || 1)}</div>
+    <fieldset class="field"><legend>本次制作要求</legend><label><input type="radio" name="requirementsChanged" value="no" checked> 与原单一致或仅调整数量、交期、成交价</label><label><input type="radio" name="requirementsChanged" value="yes"> 款式或制作要求有变化</label></fieldset>
+    <div class="form-grid">
+      <label class="field">本次数量（件）<input name="quantity" type="number" min="1" max="100000000" required value="${sourceOrder.quantity}"></label>
+      <label class="field">本次交期<input name="due" type="date" required></label>
+      <label class="field">本次成交单价（元 / 件）<input name="quote" type="number" min="0.01" step="0.01" required value="${sourceOrder.quote}"></label>
+      <label class="field full">本次要求（选填）<textarea name="note" maxlength="10000"></textarea></label>
+    </div>`, '建立新订单', form => {
+    if (!sourceOrder.deliveredAt) { showAlert('原订单尚未交付。'); return; }
+    const sample = state.orders.find(item => item.kind === 'sample' && item.id === sourceOrder.sampleId);
+    const snapshot = structuredClone(sourceOrder.snapshot || sample?.snapshot);
+    if (!snapshot) { showAlert('找不到原订单引用的确认产前样资料。'); return; }
+    if (form.get('requirementsChanged') === 'yes') {
+      if (!sample) { showAlert('找不到原打样项目，无法登记新一轮样衣开发。'); return; }
+      const next = structuredClone(sample);
+      ensureSampleRoundData(next);
+      const sourceIndex = Number.isInteger(next.activeRoundIndex) ? next.activeRoundIndex : next.developmentRounds.length - 1;
+      const data = sourceIndex >= 0 ? structuredClone(next.developmentRounds[sourceIndex].data) : sampleRoundData(next);
+      data.tasks = Object.fromEntries(sampleRoundTasks.map(key => [key, false]));
+      data.customerFeedback = [];
+      const copiedFiles = sourceIndex >= 0 ? structuredClone(next.developmentRounds[sourceIndex].files || []) : [];
+      next.developmentRounds.push({ id: uid('round'), files: copiedFiles, note: `基于已交付订单 ${sourceOrder.id} 发起，制作要求有变化。`, records: [], data, at: now(), ...recordActor() });
+      next.tasks = { ...next.tasks, development: false, sample: false, internal: false, customer: false, final: false };
+      applySampleRoundData(next, next.developmentRounds.length - 1);
+      if (!saveSampleRoundChange(sample, next, `由已交付订单 ${sourceOrder.id} 发起新一轮样衣开发`)) return;
+      modal.close();
+      selectedSampleStep = 'preparation';
+      location.hash = `order/${sample.id}`;
+      showAlert('已返回原打样项目，请维护并确认新一轮样衣资料。', 'success');
+      return;
+    }
+    const order = {
+      ...structuredClone(sourceOrder),
+      id: uid('SC').toUpperCase(), kind: 'production', sourceOrderId: sourceOrder.id,
+      sampleVersion: sourceOrder.sampleVersion || snapshot.version || 1,
+      quantity: Number(form.get('quantity')), due: form.get('due'), quote: Number(form.get('quote')),
+      received: 0, tasks: { ...sourceOrder.tasks, bulk: false, outsource: false, qcInternal: false, qcCustomer: false, payment: false, delivery: false },
+      snapshot, materialReceipts: {}, records: [], events: [], created: now(),
+      deliveredAt: null, factory: ''
+    };
+    const note = form.get('note').trim();
+    const message = `基于已交付订单 ${sourceOrder.id} 再次下单，沿用确认版 V${order.sampleVersion}${note ? `\n${note}` : ''}`;
+    order.records.push({ id: uid('record'), type: '再次下单', text: message, ...recordActor(), at: now(), files: [] });
+    log(order, message);
+    if (!save({ ...state, orders: [order, ...state.orders] })) return;
+    state.orders.unshift(order);
+    modal.close();
+    selectedPhase = null;
+    location.hash = `order/${order.id}`;
+    showAlert('新订单已建立，原订单保持结束状态。', 'success');
+  });
+}
+
 async function handleFiles(files) {
   if (fileLoading) return;
   const incoming = Array.from(files).slice(0, 6);
@@ -3507,6 +3964,14 @@ function saveRecord(order) {
   if (!text && !draftFiles.length) { showAlert('请先补充文字或选择文件。'); return; }
   const record = { id: uid('record'), text, type, ...recordActor(), files: [...draftFiles], at: now() };
   order.records.push(record);
+  if (order.kind === 'sample' && type === '客户沟通') {
+    const round = Number.isInteger(order.activeRoundIndex) ? order.developmentRounds?.[order.activeRoundIndex] : null;
+    if (round) {
+      round.data ||= sampleRoundData(order);
+      round.data.customerFeedback ||= [];
+      round.data.customerFeedback.push(structuredClone(record));
+    }
+  }
   if (order.kind === 'sample' && (type === '面辅料资料' || /供应商|货号|面料名称|辅料名称/.test(text))) order.candidates.push(extractCandidate(text, record.id));
   log(order, `补充了${type}${order.candidates.some(candidate => candidate.recordId === record.id) ? '，材料信息待核对' : ''}`);
   document.querySelector('#record-text').value = '';
@@ -3516,7 +3981,7 @@ function saveRecord(order) {
 }
 function adoptCandidate(order, candidate) {
   if (order.kind !== 'sample' || !candidate || !requireTaskPrerequisites(order, 'bom')) return;
-  openModal('核对材料并加入样衣', `<div class="source-note">${e(order.records.find(record => record.id === candidate.recordId)?.text || '来源为样衣附件。本原型根据文字模拟提取，请补充附件中的内容。')}</div><div class="form-grid"><label class="field">分类<select name="category"><option ${candidate.category === '面料' ? 'selected' : ''}>面料</option><option ${candidate.category === '辅料' ? 'selected' : ''}>辅料</option></select></label><label class="field">材料名称<input name="name" required maxlength="100" value="${e(candidate.name)}" placeholder="核对材料名称"></label><label class="field">货号<input name="code" maxlength="80" value="${e(candidate.code)}"></label><label class="field">供应商<input name="supplier" maxlength="100" value="${e(candidate.supplier)}"></label><label class="field full">规格<input name="spec" maxlength="200" value="${e(candidate.spec)}" placeholder="成分、克重、幅宽、颜色或辅料规格"></label><label class="field">单件用量<input name="amount" type="number" min="0.0001" step="any" value="${e(candidate.amount)}" placeholder="可稍后补充"></label><label class="field">单位<input name="unit" required maxlength="12" value="${e(candidate.unit)}"></label></div><p class="modal-note">采用后加入本样衣 BOM，并关联材料库和供应商。规格或货号不同的材料会分别留存。</p>`, '确认采用', form => {
+  openModal('核对物料并加入清单', `<div class="source-note">${e(order.records.find(record => record.id === candidate.recordId)?.text || '来源为样衣附件。请核对附件中的内容。')}</div><div class="form-grid"><label class="field">分类<select name="category"><option ${candidate.category === '面料' ? 'selected' : ''}>面料</option><option ${candidate.category === '辅料' ? 'selected' : ''}>辅料</option></select></label><label class="field">物料名称<input name="name" required maxlength="100" value="${e(candidate.name)}" placeholder="核对物料名称"></label><label class="field">编号<input name="code" maxlength="80" value="${e(candidate.code)}"></label><label class="field">供应商<input name="supplier" maxlength="100" value="${e(candidate.supplier)}"></label><label class="field full">规格<input name="spec" maxlength="200" value="${e(candidate.spec)}" placeholder="成分、克重、幅宽、颜色或辅料规格"></label><label class="field">单件用量<input name="amount" type="number" min="0.0001" step="any" value="${e(candidate.amount)}" placeholder="可稍后补充"></label><label class="field">单位<input name="unit" required maxlength="12" value="${e(candidate.unit)}"></label></div><p class="modal-note">采用后加入本轮物料清单，并关联材料库和供应商。规格或编号不同的物料会分别留存。</p>`, '确认采用', form => {
     const item = { id: uid('bom'), category: form.get('category'), name: form.get('name').trim(), code: form.get('code').trim(), supplier: form.get('supplier').trim(), spec: form.get('spec').trim(), amount: form.get('amount'), unit: form.get('unit').trim(), recordId: candidate.recordId };
     if (!item.name || !item.unit) { showAlert('请核对名称和单位。'); return; }
     if (candidate.bomId) {
@@ -3531,9 +3996,10 @@ function adoptCandidate(order, candidate) {
     if (item.supplier) upsertAsset({ category: '供应商', name: item.supplier, code: '', spec: '', supplier: '', source: '样衣材料确认', orderId: order.id, recordId: candidate.recordId });
     // New BOM content invalidates downstream confirmation while retaining prior records.
     invalidate(order, 'bom');
-    log(order, `采用${item.category}「${item.name}」，已归入样衣 BOM 和公司资产`);
+    syncActiveSampleRound(order);
+    log(order, `采用${item.category}「${item.name}」，已归入本轮物料清单和公司资产`);
     const saved = save(); modal.close(); renderDetail(order);
-    if (saved) showAlert('已加入 BOM，并归类到公司资产', 'success');
+    if (saved) showAlert('已加入物料清单，并归类到公司资产', 'success');
     else showAlert('浏览器存储空间不足，本次修改仅保留在当前页面。', 'error');
   });
 }
@@ -3580,15 +4046,15 @@ function requireTaskPrerequisites(order, key) {
 
 function editProcess(order) {
   if (order.kind !== 'sample' || !requireTaskPrerequisites(order, 'process')) return;
-  openModal('上传工艺单', `<label class="field">选择 PDF 工艺单<input name="processFiles" type="file" accept="application/pdf,.pdf" multiple aria-describedby="process-file-help"><span id="process-file-help" class="field-hint">支持多页、包含多个单品的客户工艺单，可一次选择多份 PDF。</span></label>${processFilesHTML(order.processFiles)}<label class="field">补充说明（选填）<textarea name="process" maxlength="20000" style="min-height:120px" placeholder="如果 PDF 中已有完整要求，这里可以不填">${e(order.process)}</textarea></label><div class="spacer"></div><label class="field">样衣工核对项（选填，每行一项）<textarea name="checks" maxlength="10000">${e(order.checks.join('\n'))}</textarea></label><p class="modal-note">PDF 将与本产前样的确认版本一起留存。后续修改工艺单会要求重新确认相关结果。</p>`, '保存工艺单', async form => {
+  openModal('上传工艺文件', `<label class="field">选择 PDF 工艺文件<input name="processFiles" type="file" accept="application/pdf,.pdf" multiple aria-describedby="process-file-help"><span id="process-file-help" class="field-hint">支持多页、包含多个单品的客户工艺文件，可一次选择多份 PDF。</span></label>${processFilesHTML(order.processFiles)}<label class="field">补充说明（选填）<textarea name="process" maxlength="20000" style="min-height:120px" placeholder="如果 PDF 中已有完整要求，这里可以不填">${e(order.process)}</textarea></label><div class="spacer"></div><label class="field">样衣工核对项（选填，每行一项）<textarea name="checks" maxlength="10000">${e(order.checks.join('\n'))}</textarea></label><p class="modal-note">文件将与本轮确认资料一起留存。后续修改工艺文件会要求重新确认相关结果。</p>`, '保存工艺文件', async form => {
     const process = form.get('process').trim();
     const selected = form.getAll('processFiles').filter(file => file.name);
     const dialogForm = modal.querySelector('form');
     const actor = recordActor();
-    if (selected.some(file => file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) { showAlert('工艺单仅支持 PDF 文件。'); return; }
+    if (selected.some(file => file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) { showAlert('工艺文件仅支持 PDF 文件。'); return; }
     const filesChanged = selected.length > 0;
     const existing = order.processFiles || [];
-    if (!process && !existing.length && !filesChanged) { showAlert('请上传至少一份 PDF 工艺单，或补充工艺要求。'); return; }
+    if (!process && !existing.length && !filesChanged) { showAlert('请上传至少一份 PDF 工艺文件，或补充工艺要求。'); return; }
     const checks = form.get('checks').split('\n').map(line => line.trim()).filter(Boolean);
     const checksChanged = checks.join('\n') !== order.checks.join('\n');
     if (process !== order.process || checksChanged || filesChanged) {
@@ -3609,18 +4075,19 @@ function editProcess(order) {
         order.checks = checks;
         invalidate(order, 'process');
         if (order.processFiles.length) order.tasks.process = true;
-        order.records.push({ id: uid('record'), type: '工艺资料', text: `工艺单更新${process ? `\n${process}` : ''}${previous ? `\n\n上一版\n${previous}` : ''}`, ...actor, at: now(), files: uploadedFiles });
-        log(order, filesChanged ? '保存 PDF 工艺单，相关制作与确认结果待复核' : '更新工艺单说明', actor);
+        order.records.push({ id: uid('record'), type: '工艺资料', text: `工艺文件更新${process ? `\n${process}` : ''}${previous ? `\n\n上一版\n${previous}` : ''}`, ...actor, at: now(), files: uploadedFiles });
+        syncActiveSampleRound(order);
+        log(order, filesChanged ? '保存 PDF 工艺文件，相关制作与确认结果待复核' : '更新工艺文件说明', actor);
         if (!save()) { Object.assign(order, previousOrder); await deleteProcessFiles(newKeys); return; }
       } catch (_) {
         Object.assign(order, previousOrder);
         await deleteProcessFiles(newKeys).catch(() => {});
-        showAlert('PDF 工艺单未能保存，请检查浏览器可用空间后重试。', 'error');
+        showAlert('PDF 工艺文件未能保存，请检查浏览器可用空间后重试。', 'error');
         return;
       }
     }
     modal.close(); renderDetail(order);
-    showAlert('工艺单已保存', 'success');
+    showAlert('工艺文件已保存', 'success');
   });
 }
 
@@ -3631,7 +4098,7 @@ function confirmTask(order, key) {
   if (!requireTaskPrerequisites(order, key)) return;
   if (key === 'process' && !order.process.trim() && !order.processFiles?.length) { editProcess(order); return; }
   if (key === 'bom' && (!order.bom.length || order.bom.some(item => !item.amount || !item.supplier || !item.spec))) {
-    showAlert('请先在材料信息中核对规格、供应商及单件用量，再确认 BOM。'); return;
+    showAlert('请先在物料清单中核对规格、供应商及单件用量，再确认。'); return;
   }
   let fields = '';
   if (key === 'quote') fields = `<label class="field">报价单价（元 / 件）<input name="quote" type="number" min="0.01" step="0.01" required value="${order.quote || ''}"></label><div class="spacer"></div>`;
@@ -3649,10 +4116,23 @@ function confirmTask(order, key) {
       upsertAsset({ category: '供应商', name: order.factory, spec: '外发工厂', orderId: order.id, source: '外发交接记录' });
     }
     if (key === 'payment') order.received = Number(form.get('received'));
+    if (key === 'delivery') order.deliveredAt = now();
     if (order.kind === 'sample') invalidateSampleDependents(order, key);
     order.tasks[key] = true;
     if (key === 'sample') order.madeAt = now();
-    order.records.push({ id: uid('record'), type: task.label, text: result, ...recordActor(), at: now(), files: [] });
+    const record = { id: uid('record'), type: task.label, text: result, ...recordActor(), at: now(), files: [] };
+    order.records.push(record);
+    if (order.kind === 'sample' && Number.isInteger(order.activeRoundIndex)) {
+      if (samplePreparationTasks.includes(key)) syncActiveSampleRound(order);
+      if (key === 'customer') {
+        const round = order.developmentRounds?.[order.activeRoundIndex];
+        if (round) {
+          round.data ||= sampleRoundData(order);
+          round.data.customerFeedback ||= [];
+          round.data.customerFeedback.push(structuredClone(record));
+        }
+      }
+    }
     if (key === 'final') {
       order.snapshot = { process: order.process, processFiles: structuredClone(order.processFiles || []), pattern: order.pattern, patternFiles: structuredClone(order.patternFiles || []), bomFiles: structuredClone(order.bomFiles || []), bom: structuredClone(order.bom), checks: [...order.checks], at: now(), version: (order.snapshot?.version || 0) + 1 };
       order.snapshotNeedsReview = false;
@@ -3666,10 +4146,10 @@ function confirmTask(order, key) {
 }
 
 function printSample(order) {
-  if (!order.process.trim() && !order.processFiles?.length) { showAlert('请先上传工艺单，再打印样衣工单。'); return; }
-  const checks = order.checks.length ? order.checks : ['核对面辅料与本次 BOM', '按工艺单逐项制作', '核对版型、尺码及尺寸', '检查成衣外观，反馈异常'];
-  const processFiles = order.processFiles?.length ? `<ul>${order.processFiles.map(file => `<li>${e(file.name)}</li>`).join('')}</ul><p>原始 PDF 工艺单已归档于产前样项目。</p>` : '';
-  document.querySelector('#print-root').innerHTML = `<h1>样衣制作工单</h1><div class="print-info"><span>${subjectOf(order)} ${e(order.id)}</span><span>客户 ${e(order.customer)}</span><span>产品 ${e(order.name)}</span><span>打印日期 ${dateLabel(localDate())}</span><span>版型 ${e(order.pattern || '待确认')}</span><span>工艺状态 ${order.tasks.process ? '已确认' : '待确认'}</span></div><h2>工艺要求</h2><div class="print-block">${e(order.process)}${processFiles}</div><h2>面辅料 BOM</h2>${bomHTML(order, true)}<h2>制作与核对</h2><table class="print-table"><thead><tr><th>核对项</th><th>完成</th><th>异常 / 备注</th></tr></thead><tbody>${checks.map(check => `<tr><td>${e(check)}</td><td style="width:60px">□</td><td style="width:160px"></td></tr>`).join('')}</tbody></table><div class="print-sign"><span>样衣工 __________</span><span>组长核对 __________</span><span>日期 __________</span></div>`;
+  if (!order.process.trim() && !order.processFiles?.length) { showAlert('请先上传工艺文件，再打印样衣工单。'); return; }
+  const checks = order.checks.length ? order.checks : ['核对本次物料清单', '按工艺文件逐项制作', '核对版型、尺码及尺寸', '检查成衣外观，反馈异常'];
+  const processFiles = order.processFiles?.length ? `<ul>${order.processFiles.map(file => `<li>${e(file.name)}</li>`).join('')}</ul><p>原始 PDF 工艺文件已归档于样衣项目。</p>` : '';
+  document.querySelector('#print-root').innerHTML = `<h1>样衣制作工单</h1><div class="print-info"><span>${subjectOf(order)} ${e(order.id)}</span><span>客户 ${e(order.customer)}</span><span>产品 ${e(order.name)}</span><span>打印日期 ${dateLabel(localDate())}</span><span>版型 ${e(order.pattern || '待确认')}</span><span>工艺状态 ${order.tasks.process ? '已确认' : '待确认'}</span></div><h2>工艺文件</h2><div class="print-block">${e(order.process)}${processFiles}</div><h2>物料清单</h2>${bomHTML(order, true)}<h2>制作与核对</h2><table class="print-table"><thead><tr><th>核对项</th><th>完成</th><th>异常 / 备注</th></tr></thead><tbody>${checks.map(check => `<tr><td>${e(check)}</td><td style="width:60px">□</td><td style="width:160px"></td></tr>`).join('')}</tbody></table><div class="print-sign"><span>样衣工 __________</span><span>组长核对 __________</span><span>日期 __________</span></div>`;
   window.print();
 }
 function editOrder(order) {
@@ -3702,6 +4182,72 @@ function showAsset(id) {
   openModal(asset.name, `${details.length ? readOnlyFields(details, '资产资料') + '<div class="spacer"></div>' : ''}<h3>关联样衣与订单</h3><div class="checklist">${asset.orderIds.map(orderId => { const order = state.orders.find(item => item.id === orderId); return `<a class="task-row" data-close href="#order/${e(orderId)}">${order ? subjectOf(order) + ' · ' : ''}${e(order?.name || orderId)}<span class="arrow">›</span></a>`; }).join('')}</div><div class="spacer"></div><h3>资料来源</h3><div class="checklist">${asset.sources.map(source => { const order = state.orders.find(item => item.id === source.orderId); const record = order?.records.find(item => item.id === source.recordId); return `<div class="source-note">${e(source.label)} · ${e(order?.id || source.orderId)}${record?.text ? '\n' + e(record.text) : ''}</div>`; }).join('')}</div>`, '', null);
 }
 
+workspaceContent.addEventListener('change', async event => {
+  if (event.target.id === 'quote-style-files') {
+    const files = [...(event.target.files || [])];
+    if (!files.length) return;
+    const imported = [];
+    for (const file of files) {
+      try {
+        const url = URL.createObjectURL(file);
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        const ratio = Math.min(1, 720 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * ratio));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * ratio));
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        imported.push({ ...createQuotationDraft(), id: uid('style'), style: file.name.replace(/\.[^.]+$/, ''), photo: canvas.toDataURL('image/jpeg', 0.8) });
+        URL.revokeObjectURL(url);
+      } catch (_) { showAlert(`无法读取文件「${file.name}」。`, 'error'); }
+    }
+    if (imported.length) {
+      const current = quotationStyleSnapshot(quotationDraft);
+      quotationDraft.styles = [...(quotationDraft.styles || []).filter(item => item.id !== current.id), current, ...imported];
+      saveQuotationDraft();
+      renderQuotationCalculator();
+    }
+    return;
+  }
+  const input = event.target.closest('[data-style-photo]');
+  if (!input?.files?.[0]) return;
+  const file = input.files[0];
+  const styleId = input.dataset.stylePhoto;
+  const current = quotationStyleSnapshot(quotationDraft);
+  const target = styleId === current.id ? current : (quotationDraft.styles || []).find(item => item.id === styleId);
+  if (!target) return;
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const ratio = Math.min(1, 720 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * ratio));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * ratio));
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    target.photo = canvas.toDataURL('image/jpeg', 0.8);
+    if (styleId === current.id) {
+      quotationDraft.photo = target.photo;
+    } else {
+      quotationDraft.styles = (quotationDraft.styles || []).map(item => item.id === styleId ? target : item);
+    }
+    saveQuotationDraft();
+    renderQuotationCalculator();
+  } catch (_) {
+    showAlert('无法读取这张照片，请重新选择。', 'error');
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+});
+
 workspaceContent.addEventListener('click', event => {
   const button = event.target.closest('[data-action]');
   if (!button) return;
@@ -3717,7 +4263,7 @@ workspaceContent.addEventListener('click', event => {
     else openQuotationDraft(customer, record, true);
     return;
   }
-  if (['download-client-quote', 'history-quote', 'history-batch'].includes(button.dataset.action) && !requireQuotationPermission()) return;
+  if (['download-client-quote', 'history-quote', 'history-batch'].includes(button.dataset.action) && !requireQuotationViewPermission()) return;
   if (button.dataset.action === 'download-client-quote') {
     downloadClientQuotation();
     return;
@@ -3744,8 +4290,52 @@ workspaceContent.addEventListener('click', event => {
     renderQuotationCalculator();
     return;
   }
+  if (button.dataset.action === 'add-quote-style') {
+    const style = structuredClone(createQuotationDraft());
+    style.id = uid('style');
+    style.style = '';
+    style.styleNumber = '';
+    const current = quotationStyleSnapshot(quotationDraft);
+    quotationDraft.styles = [...(quotationDraft.styles || []).filter(item => item.id !== style.id && item.id !== current.id), current, style];
+    Object.assign(quotationDraft, structuredClone(style), { id: quotationDraft.id, styles: quotationDraft.styles, activeStyleId: style.id });
+    saveQuotationDraft();
+    renderQuotationCalculator();
+    return;
+  }
+  if (button.dataset.action === 'import-quote-styles') {
+    app.querySelector('#quote-style-files')?.click();
+    return;
+  }
+  if (button.dataset.action === 'select-quote-style') {
+    const targetId = button.dataset.styleId;
+    const current = quotationStyleSnapshot(quotationDraft);
+    if (targetId === current.id) return;
+    const target = (quotationDraft.styles || []).find(item => item.id === targetId);
+    if (!target) return;
+    const styles = (quotationDraft.styles || [])
+      .map(item => item.id === targetId ? current : item)
+      .filter((item, index, all) => item.id !== current.id || all.findIndex(candidate => candidate.id === current.id) === index);
+    Object.assign(quotationDraft, structuredClone(target), { id: quotationDraft.id, styles, activeStyleId: targetId });
+    saveQuotationDraft();
+    renderQuotationCalculator();
+    return;
+  }
+  if (button.dataset.action === 'remove-quote-style') {
+    const styleId = button.dataset.styleId;
+    const current = quotationStyleSnapshot(quotationDraft);
+    if (styleId === current.id) return;
+    quotationDraft.styles = (quotationDraft.styles || []).filter(item => item.id !== styleId);
+    if (quotationDraft.activeStyleId === styleId) quotationDraft.activeStyleId = current.id;
+    saveQuotationDraft();
+    renderQuotationCalculator();
+    return;
+  }
   if (button.dataset.action === 'save-quote-draft') {
     storeQuotationDraft();
+    return;
+  }
+  if (button.dataset.action === 'new-quotation') {
+    if (requireQuotationPermission()) replaceQuotationDraft(createQuotationDraft());
     return;
   }
   if (button.dataset.action === 'clear-quote') {
@@ -3753,7 +4343,9 @@ workspaceContent.addEventListener('click', event => {
     return;
   }
   if (button.dataset.action === 'restore-quote-draft') {
-    if (state.savedQuotationDraft) replaceQuotationDraft(migrateQuotationDraft(structuredClone(state.savedQuotationDraft)));
+    const draftId = button.dataset.draftId;
+    const draft = (state.savedQuotationDrafts || []).find(item => item.id === draftId) || state.savedQuotationDrafts?.[0];
+    if (draft) replaceQuotationDraft(migrateQuotationDraft(structuredClone(draft)));
     return;
   }
   if (button.dataset.action === 'save-quote') {
@@ -3764,16 +4356,17 @@ workspaceContent.addEventListener('click', event => {
     const customer = state.assets.find(asset => asset.id === button.dataset.customer && asset.category === '客户');
     const quote = customer?.quotationHistory?.find(entry => entry.id === button.dataset.id);
     if (!quote) return;
+    const editable = canUseQuotationCalculator();
     openModal('单品报价明细', savedQuotationMarkup(quote), '', null, '', {
-      tools: `
+      tools: editable ? `
         <button type="button" class="quote-action-icon" id="edit-history-quote" aria-label="编辑单品报价明细" title="编辑单品报价明细">${quotationActionIcon('edit')}</button>
         <button type="button" class="quote-action-icon" id="requote-style" aria-label="同款新报价" title="同款新报价">${quotationActionIcon('copy')}</button>
-        <button type="button" class="quote-action-icon quote-action-delete" id="delete-history-quote" aria-label="删除单品报价明细" title="删除单品报价明细">${quotationActionIcon('trash')}</button>`,
+        <button type="button" class="quote-action-icon quote-action-delete" id="delete-history-quote" aria-label="删除单品报价明细" title="删除单品报价明细">${quotationActionIcon('trash')}</button>` : '',
       download: `<button type="button" class="quote-action-icon quote-action-download" id="download-history-quote" aria-label="下载单品报价明细 PNG" title="下载单品报价明细 PNG">${quotationActionIcon('download')}</button>`
     });
-    modal.querySelector('#edit-history-quote').onclick = () => openQuotationDraft(customer, quote, true);
-    modal.querySelector('#delete-history-quote').onclick = () => deleteQuotationRecord(customer, quote, 'single');
-    modal.querySelector('#requote-style').onclick = () => openQuotationDraft(customer, quote, false);
+    modal.querySelector('#edit-history-quote')?.addEventListener('click', () => openQuotationDraft(customer, quote, true));
+    modal.querySelector('#delete-history-quote')?.addEventListener('click', () => deleteQuotationRecord(customer, quote, 'single'));
+    modal.querySelector('#requote-style')?.addEventListener('click', () => openQuotationDraft(customer, quote, false));
     modal.querySelector('#download-history-quote').onclick = () => downloadClientQuotation(quote, quote);
     return;
   }
@@ -3787,14 +4380,24 @@ workspaceContent.addEventListener('click', event => {
     ? state.orders.find(item => item.id === button.dataset.id) : currentOrder();
   const action = button.dataset.action;
   if (attributedOrderActions.has(action) && !requireEmployee()) return;
+  if (attributedOrderActions.has(action) && !canPerformOrderAction(action, button)) {
+    showAlert('当前角色没有此项操作权限。');
+    return;
+  }
   if (action === 'new') newSample();
   else if (action === 'edit-staff') editStaff(button.dataset.position);
+  else if (action === 'edit-role-permissions') editRolePermissions(button.dataset.position);
   else if (action === 'add-staff') editStaff();
-  else if (action === 'manage-admins') editStaffAdministrators();
   else if (action === 'delete-sample') deleteSample(state.orders.find(item => item.id === button.dataset.id));
   else if (action === 'track-sample') trackSample(state.orders.find(item => item.id === button.dataset.id));
   else if (action === 'choose-sample') location.hash = 'samples/ready';
-  else if (action === 'new-purchase') editPurchase();
+  else if (action === 'new-purchase') {
+    if (!hasRolePermission('purchase-create')) {
+      showAlert('当前角色没有采购单创建权限。');
+      return;
+    }
+    editPurchase();
+  }
   else if (action === 'view-purchase') {
     const purchase = (state.purchases || []).find(entry => entry.id === button.dataset.id);
     if (purchase) viewPurchase(purchase);
@@ -3810,10 +4413,12 @@ workspaceContent.addEventListener('click', event => {
     if (action === 'upload-sample-files' && Object.hasOwn(sampleUploadTypes, button.dataset.key)) uploadSampleFiles(order, button.dataset.key, roundIndex);
     if (action === 'confirm-sample-round') confirmDevelopmentRound(order, roundIndex);
     if (action === 'convert-sample-round') convertDevelopmentRound(order, roundIndex);
+    if (action === 'select-development-round') selectDevelopmentRound(order, roundIndex);
     if (action === 'add-bom-item') adoptCandidate(order, { category: '面料', unit: '米' });
     if (action === 'print') printSample(order);
     if (action === 'edit-order') editOrder(order);
     if (action === 'repeat') arrangeProduction(order);
+    if (action === 'repeat-order') repeatProduction(order);
     if (action === 'toggle-sample-pause' && order.kind === 'sample') {
       order.paused = !order.paused;
       log(order, order.paused ? '搁置产前样项目' : '恢复产前样项目');
@@ -3831,33 +4436,37 @@ workspaceContent.addEventListener('click', event => {
     }
   }
 });
-staffPicker.onchange = () => {
-  if (account) return;
-  const nextState = { ...state, employee: staffPicker.value };
+activeRolePicker.onchange = () => {
+  const names = staffByRole[activeRolePicker.value] || [];
+  const employee = names.includes(state.employee) ? state.employee : names[0] || '';
+  const nextState = { ...state, activeRole: activeRolePicker.value, employee };
   if (save(nextState)) state = nextState;
-  renderStaffPicker();
   if (modal.open) modal.close();
+  renderStaffPicker();
+  updateQuotationNavigation();
   render();
 };
-if (account) window.addEventListener('focus', async () => {
-  try {
-    const response = await fetch('/api/workbench/access');
-    if (response.status === 401) { location.replace('/signin.html'); return; }
-    if (!response.ok) return;
-    const updated = await response.json();
-    if (updated.id !== account.id) { location.reload(); return; }
-    if (JSON.stringify(updated) === JSON.stringify(account)) return;
-    account = updated;
-    if (modal.open) modal.close();
-    renderStaffPicker();
-    render();
-  } catch { /* Keep the current view when the local server is unavailable. */ }
+const accountSummary = document.querySelector('#account-summary');
+const accountDetails = document.querySelector('#account-details');
+accountSummary.addEventListener('click', () => {
+  const expanded = accountSummary.getAttribute('aria-expanded') === 'true';
+  accountDetails.hidden = expanded;
+  accountSummary.setAttribute('aria-expanded', String(!expanded));
 });
+document.querySelector('.account-actions').addEventListener('click', event => {
+  const action = event.target.closest('[data-account-action]')?.dataset.accountAction;
+  if (action === 'password') {
+    openModal('修改密码', '<label class="field">当前密码<input name="currentPassword" type="password" autocomplete="current-password" required></label><label class="field">新密码<input name="newPassword" type="password" autocomplete="new-password" minlength="12" required></label><label class="field">确认新密码<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required></label>', '保存', () => {});
+  }
+  if (action === 'sign-out') {
+    openModal('退出登录', '<p>确认退出当前工作区？</p>', '退出登录', () => {});
+  }
+});
+renderStaffPicker();
 addWorkbenchExamples();
 installSampleScenarios();
 addConversionDemoRound();
 addExampleQuotationDraft();
-renderStaffPicker();
 window.addEventListener('hashchange', () => {
   selectedPhase = null;
   selectedSampleStep = null;

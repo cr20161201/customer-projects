@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "contractVersion": "doc.operation.v1",
+  "data": {
+    "blockId": "mx4mxt8btk1jq0a6xel",
+    "fileName": "y01-products.png",
+    "inserted": true,
+    "mimeType": "image/png",
+    "nodeId": "ydxXB52LJq7LdLBOC2OmeZpRWqjMp697",
+    "resourceId": "930d0735-54a4-40ab-8993-9679c185d075",
+    "resourceUrl": "/core/api/resources/img/5eecdaf48460cde591fe18ec5421ce80352b186fd0d1a14b75b8339e1c4c2483eb249dfadd3539078d68742cd653602a7a5c135778ee098c615253cd3f00bd62cd91253df38e95b11a10e1d7587541cce255fc54cf11543ba14cff7bbdcee95e",
+    "sizeBytes": 153256,
+    "verified": true
+  },
+  "ok": true,
+  "operation": "doc.media_insert",
+  "status": "success",
+  "steps": [
+    {
+      "name": "resolve_upload",
+      "status": "success"
+    },
+    {
+      "name": "upload_oss",
+      "status": "success"
+    },
+    {
+      "name": "insert_block",
+      "status": "success"
+    },
+    {
+      "name": "verify",
+      "status": "success"
+    }
+  ]
+}

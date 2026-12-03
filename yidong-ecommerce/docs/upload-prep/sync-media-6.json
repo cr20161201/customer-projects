@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "contractVersion": "doc.operation.v1",
+  "data": {
+    "blockId": "mx4myew4viwi2w3ji",
+    "fileName": "y05-template-banner.png",
+    "inserted": true,
+    "mimeType": "image/png",
+    "nodeId": "ydxXB52LJq7LdLBOC2OmeZpRWqjMp697",
+    "resourceId": "3797d166-f0d2-4144-b88b-23350c476a0d",
+    "resourceUrl": "/core/api/resources/img/5eecdaf48460cde591fe18ec5421ce80352b186fd0d1a14b75b8339e1c4c2483eb249dfadd3539078d68742cd653602a15464a86392b1bf55ab95b2727762109e8b0382f0bf0ebe53edf3ad89d3b95c55002d6dd8cc6a6864f6d3972e415e8ba",
+    "sizeBytes": 106319,
+    "verified": true
+  },
+  "ok": true,
+  "operation": "doc.media_insert",
+  "status": "success",
+  "steps": [
+    {
+      "name": "resolve_upload",
+      "status": "success"
+    },
+    {
+      "name": "upload_oss",
+      "status": "success"
+    },
+    {
+      "name": "insert_block",
+      "status": "success"
+    },
+    {
+      "name": "verify",
+      "status": "success"
+    }
+  ]
+}

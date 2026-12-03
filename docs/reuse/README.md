@@ -6,6 +6,13 @@
 
 - [业务模块与来源对应表](business-modules.md)
 - [交互与交付方法对应表](interaction-patterns.md)
+- [内层项目分类索引](project-index.md)：2026-12-02 新增，按形态、目的、真实程度、范围、证据与状态统一打标；仅分类导航，奥拼排除，Fit Vision 外层完整项目暂不纳入。
+- [外层项目与资源分类索引](outer-project-index.md)：2026-12-02 补充，登记 `/Users/cr_weng/code` 外层工程、验证、工具、参考和备份；包含 Fit Vision 完整项目，仅分类，后续处理暂不启动。
+- [创新生产协同 PRD 审查复盘](chuangxin-prd-audit-retro.md)记录五轮审查、问题关闭证据和工具改进待办。
+- [内层项目快速复盘](project-retros.md)收录逸动、代客选品、VTON Benchmark 和其他内层项目速记。
+- [沉淀进度与待决事项](retro-decisions.md)
+
+[返回 CR 工作知识库](../../../cr-ai-assistants/knowledge/README.md)
 
 ## 使用方式
 

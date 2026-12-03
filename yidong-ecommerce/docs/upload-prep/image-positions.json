@@ -1,0 +1,47 @@
+[
+  {
+    "marker": "页面图片位置-01",
+    "path": "yidong-ecommerce/docs/business-pages/y01-products.png",
+    "blockId": "867a065f-cea4-4288-a1c9-9af1ea01f17c"
+  },
+  {
+    "marker": "页面图片位置-02",
+    "path": "yidong-ecommerce/docs/business-pages/y01-product-edit.png",
+    "blockId": "f52e1614-a1d3-4999-9e68-7e1fba08e28f"
+  },
+  {
+    "marker": "页面图片位置-03",
+    "path": "yidong-ecommerce/docs/business-pages/y03-authorization.png",
+    "blockId": "aa959cea-fda0-4b7f-bd95-f92a4d46006a"
+  },
+  {
+    "marker": "页面图片位置-04",
+    "path": "yidong-ecommerce/docs/business-pages/y05-purchases.png",
+    "blockId": "c78566bf-98e8-4139-b8a5-c61a90a6a4cc"
+  },
+  {
+    "marker": "页面图片位置-05",
+    "path": "yidong-ecommerce/docs/business-pages/y05-settlement.png",
+    "blockId": "af3ba0c4-c89c-4e75-83c9-cfa87edfeefe"
+  },
+  {
+    "marker": "页面图片位置-06",
+    "path": "yidong-ecommerce/docs/business-pages/d01-price.png",
+    "blockId": "2d7ba0a7-bc37-43e1-9e2b-7cde2b715e11"
+  },
+  {
+    "marker": "页面图片位置-07",
+    "path": "yidong-ecommerce/docs/business-pages/d02-home.png",
+    "blockId": "593035ea-786a-48f0-b977-0e04d792471a"
+  },
+  {
+    "marker": "页面图片位置-08",
+    "path": "yidong-ecommerce/docs/business-pages/d03-account.png",
+    "blockId": "31ad8bef-9633-4905-a260-a40472255ff7"
+  },
+  {
+    "marker": "页面图片位置-09",
+    "path": "yidong-ecommerce/docs/business-pages/d05-sales.png",
+    "blockId": "6436597a-7e0b-4918-93be-ab52f7711223"
+  }
+]

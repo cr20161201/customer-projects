@@ -1,0 +1,57 @@
+{
+  "compensation": {
+    "available": false,
+    "reason": ""
+  },
+  "complete": true,
+  "contractVersion": "doc.operation.v1",
+  "data": {
+    "nodeId": "ydxXB52LJq7LdLBOC2OmeZpRWqjMp697",
+    "result": {
+      "blockId": "58c5ad97-8a4b-42bb-a5da-59239f3ba78a,a852a86d-d245-43ec-8654-5b6a38191e04,4e3a5c84-0b88-4889-a789-6d4c83f1658a,890ced72-e8d4-47fc-85c3-6b6c69c93035,e971565c-4086-494b-948d-aa64d1ff3795,2c55c308-061f-49df-a72b-f26b79f03add,ac3ea715-f16a-4b50-822d-7a6bc6be2433,dcce175d-887f-451f-b615-05f7aa8b0d4a,d8e53cd5-291b-475b-9c65-1a720bc956a2,0d954fad-7923-4043-8546-67b8fcc8469d,0cb29e88-c133-4aee-ae63-08546b1715e0,2d60aad9-7ab0-4a1e-864f-e363a9559359,6af74da6-5a5f-4a52-9124-814a180d6005,7ee01b6a-2237-4f02-8e73-074e0f7a72a7,a73ced57-27f0-41e2-a74b-a86ea720b78c,495e7d87-3455-4949-ac0e-136f04ee202a",
+      "deletedBlockIds": [
+        "58c5ad97-8a4b-42bb-a5da-59239f3ba78a",
+        "a852a86d-d245-43ec-8654-5b6a38191e04",
+        "4e3a5c84-0b88-4889-a789-6d4c83f1658a",
+        "890ced72-e8d4-47fc-85c3-6b6c69c93035",
+        "e971565c-4086-494b-948d-aa64d1ff3795",
+        "2c55c308-061f-49df-a72b-f26b79f03add",
+        "ac3ea715-f16a-4b50-822d-7a6bc6be2433",
+        "dcce175d-887f-451f-b615-05f7aa8b0d4a",
+        "d8e53cd5-291b-475b-9c65-1a720bc956a2",
+        "0d954fad-7923-4043-8546-67b8fcc8469d",
+        "0cb29e88-c133-4aee-ae63-08546b1715e0",
+        "2d60aad9-7ab0-4a1e-864f-e363a9559359",
+        "6af74da6-5a5f-4a52-9124-814a180d6005",
+        "7ee01b6a-2237-4f02-8e73-074e0f7a72a7",
+        "a73ced57-27f0-41e2-a74b-a86ea720b78c",
+        "495e7d87-3455-4949-ac0e-136f04ee202a"
+      ],
+      "logId": "213d21af17961259277071283e0590",
+      "message": "16 block(s) deleted successfully.",
+      "notFoundBlockIds": [],
+      "success": true
+    },
+    "verification": {
+      "kind": "blocks",
+      "readbackBlockCount": 94,
+      "targetBlockId": "58c5ad97-8a4b-42bb-a5da-59239f3ba78a,a852a86d-d245-43ec-8654-5b6a38191e04,4e3a5c84-0b88-4889-a789-6d4c83f1658a,890ced72-e8d4-47fc-85c3-6b6c69c93035,e971565c-4086-494b-948d-aa64d1ff3795,2c55c308-061f-49df-a72b-f26b79f03add,ac3ea715-f16a-4b50-822d-7a6bc6be2433,dcce175d-887f-451f-b615-05f7aa8b0d4a,d8e53cd5-291b-475b-9c65-1a720bc956a2,0d954fad-7923-4043-8546-67b8fcc8469d,0cb29e88-c133-4aee-ae63-08546b1715e0,2d60aad9-7ab0-4a1e-864f-e363a9559359,6af74da6-5a5f-4a52-9124-814a180d6005,7ee01b6a-2237-4f02-8e73-074e0f7a72a7,a73ced57-27f0-41e2-a74b-a86ea720b78c,495e7d87-3455-4949-ac0e-136f04ee202a",
+      "verified": true
+    },
+    "verified": true
+  },
+  "ok": true,
+  "operation": "doc.update",
+  "status": "success",
+  "steps": [
+    {
+      "name": "delete_document_block",
+      "status": "success"
+    },
+    {
+      "name": "verify",
+      "status": "success"
+    }
+  ],
+  "warnings": []
+}

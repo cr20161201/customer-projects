@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "contractVersion": "doc.operation.v1",
+  "data": {
+    "blockId": "mx4mzcohayj2zd2oo5d",
+    "fileName": "d02-home.png",
+    "inserted": true,
+    "mimeType": "image/png",
+    "nodeId": "ydxXB52LJq7LdLBOC2OmeZpRWqjMp697",
+    "resourceId": "acda1cbf-3214-4a29-82cd-2989150887f3",
+    "resourceUrl": "/core/api/resources/img/5eecdaf48460cde591fe18ec5421ce80352b186fd0d1a14b75b8339e1c4c2483eb249dfadd3539078d68742cd653602a8169d9d9ddf3b83fb00dbaba692d3c2672ee78b41558432f32446cf90c62bcc46fac8c95fb63bb96d0293786bc19bbd7",
+    "sizeBytes": 681496,
+    "verified": true
+  },
+  "ok": true,
+  "operation": "doc.media_insert",
+  "status": "success",
+  "steps": [
+    {
+      "name": "resolve_upload",
+      "status": "success"
+    },
+    {
+      "name": "upload_oss",
+      "status": "success"
+    },
+    {
+      "name": "insert_block",
+      "status": "success"
+    },
+    {
+      "name": "verify",
+      "status": "success"
+    }
+  ]
+}

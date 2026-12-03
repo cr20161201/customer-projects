@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>奥拼服饰</title>
-<link rel="stylesheet" href="styles.css?v=sample-arrow-status">
+<link rel="stylesheet" href="styles.css?v=oem-ui-system-2026-12-03">
 <script src="combobox.js" defer></script>
 <script src="customer-initials.js" defer></script>
 <script src="development-docs.js?v=3" defer></script>
-<script src="auth-context.js" defer></script>
-<script src="app.js?v=workspace-nav-groups" defer></script>
-<script src="global-agent.js?v=sample-stage-gates" defer></script>
+<script type="module" src="/src/main.js"></script>
+<script src="app.js?v=oem-ui-system-2026-12-03" defer></script>
 </head>
 <body>
 <div class="workspace-shell">
@@ -20,48 +19,40 @@
   </a>
   <nav class="workspace-nav" aria-label="主导航">
     <div class="workspace-nav-group">
-      <div>
-        <a href="#quotations" data-nav="quotations" aria-label="报价工作台"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#calculator"/></svg>报价工作台</a>
-        <div class="workspace-subnav" aria-label="报价工作台页面">
-          <a href="#quotations" data-page="quotation-calculator">计算器</a>
-          <a href="#quotation-management/singles" data-page="quotation-management">报价单</a>
-        </div>
+      <a href="#business" data-nav="business"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#orders"/></svg>业务模块</a>
+      <div class="workspace-subnav" aria-label="业务模块页面">
+        <a href="#quotation-management/singles" data-page="quotation-management">报价单</a>
+        <a href="#samples" data-page="samples">打样项目</a>
+        <a href="#sample-library" data-page="sample-library">样衣管理</a>
+        <a href="#orders" data-page="orders">大货订单</a>
+        <a href="#assets" data-page="fabric-purchases" data-asset="面料">采购记录</a>
       </div>
     </div>
     <div class="workspace-nav-group">
-      <div>
-        <a href="#samples" data-nav="samples" aria-label="打样工作台"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#sample"/></svg>打样工作台</a>
-        <div class="workspace-subnav" aria-label="打样工作台页面">
-          <a href="#sample-library" data-page="sample-library">样衣管理</a>
-        </div>
-      </div>
-      <a href="#orders" data-nav="orders" aria-label="大货工作台"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#orders"/></svg>大货工作台</a>
-    </div>
-    <div class="workspace-nav-group">
-      <a href="#assets" data-nav="purchases" aria-label="采购记录"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#receiving"/></svg>采购记录</a>
-      <div class="workspace-subnav" aria-label="采购记录页面">
-        <a href="#assets" data-page="fabric-purchases" data-asset="面料">面料采购记录</a>
-        <a href="#assets/trims" data-page="trim-purchases" data-asset="辅料">辅料采购记录</a>
-      </div>
-    </div>
-    <div class="workspace-nav-group">
-      <a href="#assets/customers" data-nav="assets" aria-label="公司资产管理"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#assets"/></svg>公司资产管理</a>
-      <div class="workspace-subnav" aria-label="公司资产管理页面">
+      <a href="#materials" data-nav="assets"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#assets"/></svg>资料</a>
+      <div class="workspace-subnav" aria-label="资料页面">
         <a href="#assets/customers" data-page="customers" data-asset="客户">客户资料</a>
         <a href="#assets/suppliers" data-page="suppliers" data-asset="供应商">供应商资料</a>
       </div>
     </div>
+    <div class="workspace-nav-group">
+      <a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#settings"/></svg>系统设置</a>
+      <div class="workspace-subnav" aria-label="系统设置页面">
+        <a href="#settings/roles" data-page="roles" data-asset="员工角色">角色管理</a>
+        <a href="#assets/employees" data-page="employees">员工档案</a>
+        <a href="#settings/logs" data-page="logs">操作记录</a>
+      </div>
+    </div>
   </nav>
   <section class="workspace-settings" aria-labelledby="workspace-settings-title">
-    <h2 id="workspace-settings-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#settings"/></svg>设置</h2>
-    <nav class="workspace-subnav" aria-label="设置页面">
-      <a href="#settings/roles" data-page="roles">员工角色</a>
-      <a href="#settings/logs" data-page="logs">操作日志</a>
-      <a href="#settings/development" data-page="development">开发说明</a>
-    </nav>
-    <label class="role-label">当前员工<select id="role" aria-label="当前员工"></select></label>
-    <div id="staff-account" hidden></div>
-    <span class="demo-label">本地演示</span>
+    <h2 id="workspace-settings-title" class="sr-only">当前角色</h2>
+    <button type="button" class="account-summary" id="account-summary" aria-expanded="false" aria-controls="account-details">
+      <span class="account-avatar" aria-hidden="true">岗</span><span class="account-summary-copy"><strong id="account-name">当前角色</strong><small id="account-role">老板</small></span><span class="account-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div id="account-details" hidden>
+    <div class="account-menu-section" id="simulated-controls"><span class="account-menu-label">当前工作角色</span><label class="role-label"><select id="active-role" aria-label="当前工作角色"></select></label></div>
+    <div class="account-actions"><button type="button" data-account-action="password">修改密码</button><button type="button" data-account-action="sign-out">退出登录</button></div>
+    </div>
   </section>
 </aside>
 <button type="button" class="workspace-scrim" aria-label="关闭导航" hidden></button>
@@ -77,26 +68,5 @@
 <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
 <div id="app-notice"></div>
 <div id="print-root"></div>
-<button type="button" class="agent-launcher" id="agent-launcher" aria-label="AI 助手" aria-expanded="false" aria-controls="global-agent">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#assistant"/></svg>
-  <span>AI 助手</span>
-</button>
-<section id="global-agent" class="global-agent" role="dialog" aria-labelledby="agent-title" hidden>
-  <header class="agent-header">
-    <div><h2 id="agent-title">AI 助手</h2><p>全站资料 · 模拟语义检索</p></div>
-    <button id="agent-close" class="icon-button" aria-label="收起 AI 助手">×</button>
-  </header>
-  <div class="agent-scroller">
-    <div id="agent-messages" class="agent-messages" role="log" aria-label="对话记录" aria-live="polite" tabindex="0"></div>
-    <button id="agent-jump-latest" class="agent-jump-latest" type="button" aria-label="跳到最新消息" title="跳到最新消息" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
-    </button>
-  </div>
-  <form id="agent-form" class="agent-form">
-    <label class="sr-only" for="global-query">向 AI 助手提问</label>
-    <textarea id="global-query" rows="2" maxlength="2000" placeholder="现在还差哪些辅料没有到？"></textarea>
-    <div class="agent-compose-footer"><span>查询全站当前数据</span><button class="primary small" type="submit">发送</button></div>
-  </form>
-</section>
 </body>
 </html>

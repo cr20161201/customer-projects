@@ -1,0 +1,50 @@
+{
+  "compensation": {
+    "available": false,
+    "reason": ""
+  },
+  "complete": true,
+  "contractVersion": "doc.operation.v1",
+  "data": {
+    "nodeId": "ydxXB52LJq7LdLBOC2OmeZpRWqjMp697",
+    "result": {
+      "blockId": "867a065f-cea4-4288-a1c9-9af1ea01f17c,f52e1614-a1d3-4999-9e68-7e1fba08e28f,aa959cea-fda0-4b7f-bd95-f92a4d46006a,c78566bf-98e8-4139-b8a5-c61a90a6a4cc,af3ba0c4-c89c-4e75-83c9-cfa87edfeefe,2d7ba0a7-bc37-43e1-9e2b-7cde2b715e11,593035ea-786a-48f0-b977-0e04d792471a,31ad8bef-9633-4905-a260-a40472255ff7,6436597a-7e0b-4918-93be-ab52f7711223",
+      "deletedBlockIds": [
+        "867a065f-cea4-4288-a1c9-9af1ea01f17c",
+        "f52e1614-a1d3-4999-9e68-7e1fba08e28f",
+        "aa959cea-fda0-4b7f-bd95-f92a4d46006a",
+        "c78566bf-98e8-4139-b8a5-c61a90a6a4cc",
+        "af3ba0c4-c89c-4e75-83c9-cfa87edfeefe",
+        "2d7ba0a7-bc37-43e1-9e2b-7cde2b715e11",
+        "593035ea-786a-48f0-b977-0e04d792471a",
+        "31ad8bef-9633-4905-a260-a40472255ff7",
+        "6436597a-7e0b-4918-93be-ab52f7711223"
+      ],
+      "logId": "213f15a517961245209468042e0590",
+      "message": "9 block(s) deleted successfully.",
+      "notFoundBlockIds": [],
+      "success": true
+    },
+    "verification": {
+      "kind": "blocks",
+      "readbackBlockCount": 77,
+      "targetBlockId": "867a065f-cea4-4288-a1c9-9af1ea01f17c,f52e1614-a1d3-4999-9e68-7e1fba08e28f,aa959cea-fda0-4b7f-bd95-f92a4d46006a,c78566bf-98e8-4139-b8a5-c61a90a6a4cc,af3ba0c4-c89c-4e75-83c9-cfa87edfeefe,2d7ba0a7-bc37-43e1-9e2b-7cde2b715e11,593035ea-786a-48f0-b977-0e04d792471a,31ad8bef-9633-4905-a260-a40472255ff7,6436597a-7e0b-4918-93be-ab52f7711223",
+      "verified": true
+    },
+    "verified": true
+  },
+  "ok": true,
+  "operation": "doc.update",
+  "status": "success",
+  "steps": [
+    {
+      "name": "delete_document_block",
+      "status": "success"
+    },
+    {
+      "name": "verify",
+      "status": "success"
+    }
+  ],
+  "warnings": []
+}

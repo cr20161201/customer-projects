@@ -1,0 +1,66 @@
+[
+  {
+    "blockId": "58c5ad97-8a4b-42bb-a5da-59239f3ba78a",
+    "path": "yidong-ecommerce/docs/business-pages/y01-products.png"
+  },
+  {
+    "blockId": "a852a86d-d245-43ec-8654-5b6a38191e04",
+    "path": "yidong-ecommerce/docs/business-pages/y01-product-edit.png"
+  },
+  {
+    "blockId": "4e3a5c84-0b88-4889-a789-6d4c83f1658a",
+    "path": "yidong-ecommerce/docs/business-pages/y03-sites.png"
+  },
+  {
+    "blockId": "890ced72-e8d4-47fc-85c3-6b6c69c93035",
+    "path": "yidong-ecommerce/docs/business-pages/y04-authorization.png"
+  },
+  {
+    "blockId": "e971565c-4086-494b-948d-aa64d1ff3795",
+    "path": "yidong-ecommerce/docs/business-pages/y05-templates.png"
+  },
+  {
+    "blockId": "2c55c308-061f-49df-a72b-f26b79f03add",
+    "path": "yidong-ecommerce/docs/business-pages/y05-template-banner.png"
+  },
+  {
+    "blockId": "ac3ea715-f16a-4b50-822d-7a6bc6be2433",
+    "path": "yidong-ecommerce/docs/business-pages/y05-template-products.png"
+  },
+  {
+    "blockId": "dcce175d-887f-451f-b615-05f7aa8b0d4a",
+    "path": "yidong-ecommerce/docs/business-pages/y05-purchases.png"
+  },
+  {
+    "blockId": "d8e53cd5-291b-475b-9c65-1a720bc956a2",
+    "path": "yidong-ecommerce/docs/business-pages/y06-print.png"
+  },
+  {
+    "blockId": "0d954fad-7923-4043-8546-67b8fcc8469d",
+    "path": "yidong-ecommerce/docs/business-pages/y05-settlement.png"
+  },
+  {
+    "blockId": "0cb29e88-c133-4aee-ae63-08546b1715e0",
+    "path": "yidong-ecommerce/docs/business-pages/d01-price.png"
+  },
+  {
+    "blockId": "2d60aad9-7ab0-4a1e-864f-e363a9559359",
+    "path": "yidong-ecommerce/docs/business-pages/d02-templates.png"
+  },
+  {
+    "blockId": "6af74da6-5a5f-4a52-9124-814a180d6005",
+    "path": "yidong-ecommerce/docs/business-pages/d02-home.png"
+  },
+  {
+    "blockId": "7ee01b6a-2237-4f02-8e73-074e0f7a72a7",
+    "path": "yidong-ecommerce/docs/business-pages/d03-account.png"
+  },
+  {
+    "blockId": "a73ced57-27f0-41e2-a74b-a86ea720b78c",
+    "path": "yidong-ecommerce/docs/business-pages/d05-sales.png"
+  },
+  {
+    "blockId": "495e7d87-3455-4949-ac0e-136f04ee202a",
+    "path": "yidong-ecommerce/docs/business-pages/d05-settlement.png"
+  }
+]

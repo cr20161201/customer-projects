@@ -11,13 +11,23 @@ function renderer(start, end) {
 }
 
 function renderQuotationPage(tab, canAccess) {
-  const app = { innerHTML: '', querySelector: () => null };
+  const elements = {
+    '#quotation-management-results': { innerHTML: '', querySelectorAll: () => [], oninput: null },
+    '#quotation-search': { value: '', oninput: null },
+    '#combine-quotes': null
+  };
+  const app = { innerHTML: '', querySelector: selector => elements[selector] || null };
   const context = {
     app,
     state: { assets: [] },
     workspaceActions: { replaceChildren() {} },
     canUseQuotationCalculator: () => canAccess,
-    renderPagedList() {},
+    canViewQuotationRecords: () => canAccess,
+    renderPagedList(target, items, pageSize, renderPage, onPageRendered) {
+      const page = items.slice(0, pageSize);
+      target.innerHTML = renderPage(page);
+      onPageRendered?.(page);
+    },
     document: { querySelector: () => ({}) },
     alertMarkup: message => message,
     e: String
@@ -31,8 +41,8 @@ function renderQuotationPage(tab, canAccess) {
   return app.innerHTML;
 }
 
-for (const [tab, label] of [['singles', '单品报价明细'], ['batches', '汇总报价单']]) {
-  test(`${label} keeps the page title visually hidden`, () => {
+for (const [tab, label] of [['singles', '单品报价明细']]) {
+  test('quotation list keeps the page title visually hidden', () => {
     const markup = renderQuotationPage(tab, true);
     assert.match(markup, /^<section[^>]*>\s*<h1 class="sr-only">报价单<\/h1>\s*<nav/);
     assert.match(markup, new RegExp(`aria-current="page">${label}<\/a>`));
@@ -43,5 +53,5 @@ for (const [tab, label] of [['singles', '单品报价明细'], ['batches', '汇�
 test('quotation access notice also keeps the page title visually hidden', () => {
   const markup = renderQuotationPage('singles', false);
   assert.match(markup, /<h1 id="quote-access-title" class="sr-only">报价单<\/h1>/);
-  assert.match(markup, /请先选择当前员工/);
+  assert.match(markup, /当前角色没有报价权限/);
 });

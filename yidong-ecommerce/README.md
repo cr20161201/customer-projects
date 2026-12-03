@@ -26,3 +26,9 @@
 - `vendor/`：第三方依赖
 - `tools/`：检查脚本和数据恢复工具（`reset.html`）
 - `docs/`：方案、验收和截图
+
+## 业务方案配图版 · 2026-12-01
+
+站点管理与商品授权独立配置；新增公共模板、经销商模板、普通销售价、结算入口和采购单打印。经销商确认已付款销售订单后生成采购单，生产发货在线下处理，经营统计不在本次页面中展示。新增配置和交易仍保存在本机浏览器，不代表真实认证、支付或独立服务部署。
+
+本地方案与配图：`docs/PROJECT-BUSINESS-EVALUATION.md`、`docs/business-pages/`。检查脚本：`tools/check-document-alignment.cjs`（本地 HTTP 服务 8765，使用已有 Playwright 环境）。
