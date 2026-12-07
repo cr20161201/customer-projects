@@ -10,6 +10,10 @@
 4. 用真实字段做关键页面／主链路，按任务规模确认方向后再扩展。
 5. 最后选择[实现资源](implementation/README.md)，目标项目独立适配。
 
+## 预读入口
+
+先查[预读资料索引](catalogs/README.md)：[本地54组](catalogs/local-designs.md)及[GitHub 8个来源](catalogs/github-designs.md)，另有[14项增量](catalogs/design-increments.md)已预读并本机预存；再按需读取原文和预览。预读范围、缺口、来源指纹分别记录，不按品牌知名度推定质量。
+
 ## 首批内容
 
 - [创新精细化工案例](cases/chuangxin.md)：岗位、跨端任务、已实现与规则缺口；不是完整验收模板。

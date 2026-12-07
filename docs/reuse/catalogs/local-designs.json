@@ -1,0 +1,2058 @@
+{
+  "date": "2026-12-07",
+  "method": "overview/layout/responsive excerpt pre-reading; section presence and source hashes; editorial recommendations are not official claims",
+  "items": [
+    {
+      "id": "airbnb",
+      "group": "图片浏览",
+      "visual": "白底、图片主导、圆角与单一强调",
+      "use": "商品图录、客户选款",
+      "learn": "图片网格、分类浏览、信息层级",
+      "caution": "不要套旅行预订逻辑",
+      "source": "vendor/awesome-design-md/design-md/airbnb/DESIGN.md",
+      "sha256": "183342946944d6d8e8dced2e6115e4296464388fb75c6ad8a1d84a7f9a18cde1",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1378
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Airbnb's website is a warm, photography-forward marketplace that feels like flipping through a travel magazine where every page invites you to book. The design operates on a foundation of pure white (`#ffffff`) with the iconic Rausch Red (`#ff385c`) — named after Airbnb's first street address — serving as the singular brand accent. The result is a clean, airy canvas where listing photogra",
+      "layout_excerpt": " - Full-width header with centered search - Category pill bar: horizontal scrollable row - Listing grid: responsive multi-column (3–5 columns on desktop) - Full-width footer with link columns ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/airbnb/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/airbnb/preview-dark.html"
+    },
+    {
+      "id": "airtable",
+      "group": "企业表达",
+      "visual": "白底深蓝、双层字体、专业轻量",
+      "use": "协作平台介绍",
+      "learn": "清晰字体层级和有限品牌色",
+      "caution": "缺布局章节，响应式仅简短列表；不当数据表交互依据",
+      "source": "vendor/awesome-design-md/design-md/airtable/DESIGN.md",
+      "sha256": "252db4af67ecb37952549fb879c7da85ececa7fb14e114aa8045884e8a8490a2",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout",
+        "6. Depth",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": false,
+        "responsive": true,
+        "responsive_chars": 65
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Airtable's website is a clean, enterprise-friendly platform that communicates \"sophisticated simplicity\" through a white canvas with deep navy text (`#181d26`) and Airtable Blue (`#1b61c9`) as the primary interactive accent. The Haas font family (display + text variants) creates a Swiss-precision typography system with positive letter-spacing throughout. **Key Characteristics:** - White c",
+      "layout_excerpt": "",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/airtable/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/airtable/preview-dark.html"
+    },
+    {
+      "id": "apple",
+      "group": "产品展示",
+      "visual": "黑白大画面、产品居中、克制导航",
+      "use": "产品介绍、展厅展示",
+      "learn": "媒体节奏、产品焦点、留白",
+      "caution": "高质量素材与设备验证是前提",
+      "source": "vendor/awesome-design-md/design-md/apple/DESIGN.md",
+      "sha256": "7bf672ddc0484e1e8ed4c2eaaa031327fb9f72b0d7656833845a131563e9ab34",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1686
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Apple's website is a masterclass in controlled drama — vast expanses of pure black and near-white serve as cinematic backdrops for products that are photographed as if they were sculptures in a gallery. The design philosophy is reductive to its core: every pixel exists in service of the product, and the interface itself retreats until it becomes invisible. This is not minimalism as aesthe",
+      "layout_excerpt": " - Max content width: approximately 980px (the recurring \"980px radius\" in pill buttons echoes this width) - Hero: full-viewport-width sections with centered content block - Product grids: 2-3 column layouts within centered container - Single-column for hero moments — one product, one message, full attention - No visible grid lines or gutters — spa",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/apple/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/apple/preview-dark.html"
+    },
+    {
+      "id": "bmw",
+      "group": "产品展示",
+      "visual": "深浅交替、全幅摄影、展厅节奏",
+      "use": "工业品牌、设备展示",
+      "learn": "摄影与参数内容分区",
+      "caution": "不是生产管理后台规范",
+      "source": "vendor/awesome-design-md/design-md/bmw/DESIGN.md",
+      "sha256": "b3a6387ba009ceb658feed2e1d9a6ee46916084006577355919f119df1e5bbad",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 745
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere BMW's website is automotive engineering made visual — a design system that communicates precision, performance, and German industrial confidence. The page alternates between deep dark hero sections (featuring full-bleed automotive photography) and clean white content areas, creating a cinematic rhythm reminiscent of a luxury car showroom where vehicles are lit against darkness. The BMW CI",
+      "layout_excerpt": " - Full-width hero photography - Centered content sections - Footer: multi-column link grid ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/bmw/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/bmw/preview-dark.html"
+    },
+    {
+      "id": "cal",
+      "group": "品牌说明",
+      "visual": "单色、几何标题、充足章节间距",
+      "use": "轻量产品介绍、预约入口说明",
+      "learn": "单色层级和功能分组",
+      "caution": "没有验证实际日历排期流程",
+      "source": "vendor/awesome-design-md/design-md/cal/DESIGN.md",
+      "sha256": "6d57b0aa7e9354e514ddf89f4b11c4bcfdcf8d8025ebf5828e16c9296a34faae",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1343
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Cal.com's website is a masterclass in monochromatic restraint — a grayscale world where boldness comes not from color but from the sheer confidence of black text on white space. Inspired by Uber's minimal aesthetic, the palette is deliberately stripped of hue: near-black headings (`#242424`), mid-gray secondary text (`#898989`), and pure white surfaces. Color is treated as a foreign subst",
+      "layout_excerpt": " - **Max width**: ~1200px content container, centered - **Column patterns**: Full-width hero, centered text blocks, 2-3 column feature grids - **Feature showcase**: Product screenshots flanked by description text - **Breakpoints**: 98px, 640px, 768px, 810px, 1024px, 1199px — Framer-generated ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/cal/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/cal/preview-dark.html"
+    },
+    {
+      "id": "claude",
+      "group": "阅读友好",
+      "visual": "纸色、衬线标题、编辑式节奏",
+      "use": "咨询式AI介绍、报告阅读",
+      "learn": "长内容层级和温和视觉",
+      "caution": "聊天、工具调用和可信反馈需另查",
+      "source": "vendor/awesome-design-md/design-md/claude/DESIGN.md",
+      "sha256": "b94955413ca4b5d9e978b97d85c669d9f00e2aa1ef372b1b7f63a7fcd58a9c27",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1336
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Claude's interface is a literary salon reimagined as a product page — warm, unhurried, and quietly intellectual. The entire experience is built on a parchment-toned canvas (`#f5f4ed`) that deliberately evokes the feeling of high-quality paper rather than a digital surface. Where most AI product pages lean into cold, futuristic aesthetics, Claude's design radiates human warmth, as if the A",
+      "layout_excerpt": " - Max container width: approximately 1200px, centered - Hero: centered with editorial layout - Feature sections: single-column or 2–3 column card grids - Model comparison: clean 3-column grid - Full-width dark sections breaking the container for emphasis ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/claude/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/claude/preview-dark.html"
+    },
+    {
+      "id": "clay",
+      "group": "创意表达",
+      "visual": "暖奶油、彩色色块、手作感",
+      "use": "亲和型B2B介绍、创意方案",
+      "learn": "色块分区与品牌个性",
+      "caution": "多色不应混淆业务状态，身份以原文版本为准",
+      "source": "vendor/awesome-design-md/design-md/clay/DESIGN.md",
+      "sha256": "0df87a376cdbcece751522d65edc53b217eb94507fe4b59795c8bb3a8a443ac4",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 955
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Clay's website is a warm, playful celebration of color that treats B2B data enrichment like a craft rather than an enterprise chore. The design language is built on a foundation of warm cream backgrounds (`#faf9f7`) and oat-toned borders (`#dad4c8`, `#eee9df`) that give every surface the tactile quality of handmade paper. Against this artisanal canvas, a vivid swatch palette explodes with",
+      "layout_excerpt": " - Max content width centered - Feature sections alternate between white cards and colorful swatch backgrounds - Card grids: 2–3 columns on desktop - Full-width colorful sections break the grid - Footer with generous 40px radius container ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/clay/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/clay/preview-dark.html"
+    },
+    {
+      "id": "clickhouse",
+      "group": "暗色技术",
+      "visual": "黑底荧黄绿、超重标题",
+      "use": "性能产品、技术发布",
+      "learn": "单一高强度强调和节奏",
+      "caution": "高刺激颜色不直接用于长时间操作",
+      "source": "vendor/awesome-design-md/design-md/clickhouse/DESIGN.md",
+      "sha256": "9255cfd7d2b9fe04e11a97203cfd46a40218b3c002ee58ffe1e6a0f2ac276d5e",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 852
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere ClickHouse's interface is a high-performance cockpit rendered in acid yellow-green on obsidian black — a design that screams \"speed\" before you read a single word. The entire experience lives in darkness: pure black backgrounds (`#000000`) with dark charcoal cards (`#414141` borders) creating a terminal-grade aesthetic where the only chromatic interruption is the signature neon yellow-gre",
+      "layout_excerpt": " - Max container width: up to 2200px (extra-wide) with responsive scaling - Hero: full-width dark with massive typography - Feature sections: multi-column card grids with dark borders - Stats: horizontal metric bar - Full-dark page — no light sections ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/clickhouse/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/clickhouse/preview-dark.html"
+    },
+    {
+      "id": "cohere",
+      "group": "企业表达",
+      "visual": "明亮、圆润分区、技术与亲和结合",
+      "use": "企业AI能力介绍",
+      "learn": "复杂能力分组、深浅内容节奏",
+      "caution": "不等于企业控制台，超宽布局另验",
+      "source": "vendor/awesome-design-md/design-md/cohere/DESIGN.md",
+      "sha256": "82d48b6d78187d9d1acb297f4a4a5922f37930aefc01d16b9c572ba8bafdd7b0",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1132
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Cohere's interface is a polished enterprise command deck — confident, clean, and designed to make AI feel like serious infrastructure rather than a consumer toy. The experience lives on a bright white canvas where content is organized into generously rounded cards (22px radius) that create an organic, cloud-like containment language. This is a site that speaks to CTOs and enterprise archi",
+      "layout_excerpt": " - Max container width: up to 2560px (very wide) with responsive scaling - Hero: centered with dramatic typography - Feature sections: multi-column card grids - Enterprise sections: full-width purple bands - 26 breakpoints detected — extremely granular responsive system ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/cohere/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/cohere/preview-dark.html"
+    },
+    {
+      "id": "coinbase",
+      "group": "金融品牌",
+      "visual": "蓝白、专业字体、胶囊动作",
+      "use": "可信服务介绍",
+      "learn": "清晰主动作和品牌一致性",
+      "caution": "缺网格细节，响应式仅列表；不是交易操作规范",
+      "source": "vendor/awesome-design-md/design-md/coinbase/DESIGN.md",
+      "sha256": "03fffe50ff3c30c089780feacadbe19a5995c72338b8c4a3fb3bc852c0df9574",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 96
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Coinbase's website is a clean, trustworthy crypto platform that communicates financial reliability through a blue-and-white binary palette. The design uses Coinbase Blue (`#0052ff`) — a deep, saturated blue — as the singular brand accent against white and near-black surfaces. The proprietary font family includes CoinbaseDisplay for hero headlines, CoinbaseSans for UI text, CoinbaseText fo",
+      "layout_excerpt": "5. Layout Principles ### Spacing System - Base: 8px - Scale: 1px, 3px, 4px, 5px, 6px, 8px, 10px, 12px, 15px, 16px, 20px, 24px, 25px, 32px, 48px ### Border Radius Scale - Small (4px–8px): Article links, small cards - Standard (12px–16px): Cards, menus - Large (24px–32px): Feature containers - XL (40px): Large buttons/containers - Pill (56px): Primar",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/coinbase/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/coinbase/preview-dark.html"
+    },
+    {
+      "id": "composio",
+      "group": "暗色技术",
+      "visual": "近黑、青蓝信号、代码风格",
+      "use": "开发者集成产品介绍",
+      "learn": "稀疏强调与技术内容组织",
+      "caution": "不推广为非技术岗位工作台",
+      "source": "vendor/awesome-design-md/design-md/composio/DESIGN.md",
+      "sha256": "5be668ebeefb024da78be092abd3d9d217e69dc94799e186782d90fb3eb5a498",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1516
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Composio's interface is a nocturnal command center — a dense, developer-focused darkness punctuated by electric cyan and deep cobalt signals. The entire experience is built on an almost-pure-black canvas (`#0f0f0f`) where content floats within barely-visible containment borders, creating the feeling of a high-tech control panel rather than a traditional marketing page. It's a site that wh",
+      "layout_excerpt": " - Max container width: approximately 1200px, centered - Content sections use single-column or 2-3 column grids for feature cards - Hero: centered single-column with maximum impact - Feature sections: asymmetric layouts mixing text blocks with product screenshots ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/composio/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/composio/preview-dark.html"
+    },
+    {
+      "id": "cursor",
+      "group": "阅读友好",
+      "visual": "暖白、深棕文字、代码产品示意",
+      "use": "轻量工具介绍、专业说明",
+      "learn": "中性色、内容节奏、截图容器",
+      "caution": "代码编辑器交互不由营销网站证明",
+      "source": "vendor/awesome-design-md/design-md/cursor/DESIGN.md",
+      "sha256": "02819b24625feb58ec931fe6faec0632f16e9b7b64ef3e9134b59d709c9414b8",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Interaction & Motion",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1325
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Cursor's website is a study in warm minimalism meets code-editor elegance. The entire experience is built on a warm off-white canvas (`#f2f1ed`) with dark warm-brown text (`#26251e`) -- not pure black, not neutral gray, but a deeply warm near-black with a yellowish undertone that evokes old paper, ink, and craft. This warmth permeates every surface: backgrounds lean toward cream (`#e6e5e0",
+      "layout_excerpt": " - Max content width: approximately 1200px - Hero: centered single-column with generous top padding (80-120px) - Feature sections: 2-3 column grids for cards and features - Full-width sections with warm cream or slightly darker backgrounds - Sidebar layouts for documentation and settings pages ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/cursor/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/cursor/preview-dark.html"
+    },
+    {
+      "id": "elevenlabs",
+      "group": "产品说明",
+      "visual": "近白、温和石色、微层次",
+      "use": "音视频能力介绍",
+      "learn": "产品演示与留白、文字层级",
+      "caution": "实际音频控制需另查",
+      "source": "vendor/awesome-design-md/design-md/elevenlabs/DESIGN.md",
+      "sha256": "cdf6c4d78da22b2a2075ceb8d9957e3cb2ce7b227e8e691c2e972ca5867d09a6",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 877
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere ElevenLabs' website is a study in restrained elegance — a near-white canvas (`#ffffff`, `#f5f5f5`) where typography and subtle shadows do all the heavy lifting. The design feels like a premium audio product brochure: clean, spacious, and confident enough to let the content speak (literally, given ElevenLabs makes voice AI). There's an almost Apple-like quality to the whitespace strategy, ",
+      "layout_excerpt": " - Centered content with generous max-width - Single-column hero, expanding to feature grids - Full-width gradient sections for product showcases - White card grids on light gray backgrounds ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/elevenlabs/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/elevenlabs/preview-dark.html"
+    },
+    {
+      "id": "expo",
+      "group": "产品说明",
+      "visual": "浅冷白、大留白、工具展示",
+      "use": "开发平台介绍、功能说明",
+      "learn": "产品示意、章节节奏、网格",
+      "caution": "大留白不适合密集操作页",
+      "source": "vendor/awesome-design-md/design-md/expo/DESIGN.md",
+      "sha256": "444f4fba99bf131b8d59819590c59268076d7fd9076d4f2dd16ba63e478258d1",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1322
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Expo's interface is a luminous, confidence-radiating developer platform built on the premise that tools for building apps should feel as polished as the apps themselves. The entire experience lives on a bright, airy canvas — a cool-tinted off-white (`#f0f0f3`) that gives the page a subtle technological coolness without the starkness of pure white. This is a site that breathes: enormous ve",
+      "layout_excerpt": " - Max container width: approximately 1200–1400px, centered - Hero: centered single-column with massive breathing room - Feature sections: alternating layouts (image left/right, full-width showcases) - Card grids: 2–3 column for feature highlights - Full-width sections with contained inner content ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/expo/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/expo/preview-dark.html"
+    },
+    {
+      "id": "figma",
+      "group": "创意表达",
+      "visual": "多色、渐变、产品展示区",
+      "use": "协作与创意工具介绍",
+      "learn": "多样内容保持统一层级",
+      "caution": "官网不能证明画布编辑器交互",
+      "source": "vendor/awesome-design-md/design-md/figma/DESIGN.md",
+      "sha256": "d91d11f0290bc0d1f5f55bd408aa3959291079bd4c105dfa130df8e931ebca48",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 554
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Figma's interface is the design tool that designed itself — a masterclass in typographic sophistication where a custom variable font (figmaSans) modulates between razor-thin (weight 320) and bold (weight 700) with stops at unusual intermediates (330, 340, 450, 480, 540) that most type systems never explore. This granular weight control gives every text element a precisely calibrated visua",
+      "layout_excerpt": " - Max container width: up to 1920px - Hero: full-width gradient with centered content - Product sections: alternating showcases - Footer: dark full-width section - Responsive from 559px to 1920px ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/figma/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/figma/preview-dark.html"
+    },
+    {
+      "id": "framer",
+      "group": "暗色技术",
+      "visual": "纯黑、精细媒体、非对称展示",
+      "use": "创意工具、视觉作品",
+      "learn": "产品媒体与布局节奏",
+      "caution": "动效与交互性能未验证",
+      "source": "vendor/awesome-design-md/design-md/framer/DESIGN.md",
+      "sha256": "5469be7f533070d3e76a103658afa81603e303aeaff12ce3c28b8f1d65c8dc53",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1443
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Framer's website is a cinematic, tool-obsessed dark canvas that radiates the confidence of a design tool built by designers who worship craft. The entire experience is drenched in pure black — not a warm charcoal or a cozy dark gray, but an absolute void (`#000000`) that makes every element, every screenshot, every typographic flourish feel like it's floating in deep space. This is a webs",
+      "layout_excerpt": " - **Max width**: ~1200px container, centered - **Column patterns**: Full-width hero, 2-column feature sections, single-column product showcases - **Asymmetric layouts**: Feature sections often pair text (40%) with screenshot (60%) ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/framer/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/framer/preview-dark.html"
+    },
+    {
+      "id": "hashicorp",
+      "group": "企业表达",
+      "visual": "深浅双模式、结构化网格",
+      "use": "技术架构、企业基础设施介绍",
+      "learn": "复杂产品分区与对比",
+      "caution": "不直接继承基础设施专业术语",
+      "source": "vendor/awesome-design-md/design-md/hashicorp/DESIGN.md",
+      "sha256": "18e0172805ad1ab720ca90a78d9c037aeab0946a454fedf8ccee41a5ac01e3c5",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 598
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere HashiCorp's website is enterprise infrastructure made tangible — a design system that must communicate the complexity of cloud infrastructure management while remaining approachable. The visual language splits between two modes: a clean white light-mode for informational sections and a dramatic dark-mode (`#15181e`, `#0d0e12`) for hero areas and product showcases, creating a day/night dua",
+      "layout_excerpt": " - Max content width: ~1150px (xl breakpoint) - Full-width dark hero sections with contained content - Card grids: 2–3 column layouts - Generous horizontal padding at desktop scale ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/hashicorp/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/hashicorp/preview-dark.html"
+    },
+    {
+      "id": "ibm",
+      "group": "企业表达",
+      "visual": "白底深字、网格、语义色",
+      "use": "企业方案、结构化信息",
+      "learn": "网格、对齐、语义令牌",
+      "caution": "组件与交互再查官方Carbon",
+      "source": "vendor/awesome-design-md/design-md/ibm/DESIGN.md",
+      "sha256": "be16ae06d52faa3574a3118dead49dc44cdba2ceb652b5c4e99bb646396a72e7",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1319
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere IBM's website is the digital embodiment of enterprise authority built on the Carbon Design System — a design language so methodically structured it reads like an engineering specification rendered as a webpage. The page operates on a stark duality: a bright white (`#ffffff`) canvas with near-black (`#161616`) text, punctuated by a single, unwavering accent — IBM Blue 60 (`#0f62fe`). This ",
+      "layout_excerpt": " - 16-column grid (Carbon's 2x grid system) - Max content width: 1584px (max breakpoint) - Column gutters: 32px (16px on mobile) - Margin: 16px (mobile), 32px (tablet+) - Content typically spans 8-12 columns for readable line lengths - Full-bleed sections alternate with contained content ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/ibm/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/ibm/preview-dark.html"
+    },
+    {
+      "id": "intercom",
+      "group": "阅读友好",
+      "visual": "暖白、编辑排版、亲和表达",
+      "use": "客户服务介绍、帮助入口",
+      "learn": "内容语气与视觉亲和感",
+      "caution": "客服坐席处理流程需另查",
+      "source": "vendor/awesome-design-md/design-md/intercom/DESIGN.md",
+      "sha256": "27181a3588a830e9a545e3485d48c713ec83c9181c819fed798021955c4e084a",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 78
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Intercom's website is a warm, confident customer service platform that communicates \"AI-first helpdesk\" through a clean, editorial design language. The page operates on a warm off-white canvas (`#faf9f6`) with off-black (`#111111`) text, creating an intimate, magazine-like reading experience. The signature Fin Orange (`#ff5600`) — named after Intercom's AI agent — serves as the singular v",
+      "layout_excerpt": "5. Layout Principles ### Spacing: 8px, 10px, 12px, 14px, 16px, 20px, 24px, 32px, 40px, 48px, 60px, 64px, 80px, 96px ### Border Radius: 4px (buttons), 6px (nav items), 8px (cards, containers) ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/intercom/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/intercom/preview-dark.html"
+    },
+    {
+      "id": "kraken",
+      "group": "金融品牌",
+      "visual": "白底紫强调、克制表面",
+      "use": "服务介绍、账户产品说明",
+      "learn": "有限强调与内容分组",
+      "caution": "摘要较短，交易行为与风险提示需另查",
+      "source": "vendor/awesome-design-md/design-md/kraken/DESIGN.md",
+      "sha256": "13eb113933cbd8a4b466010c5686369fa4080df016bb41775bf6ed5927d008b7",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 88
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Kraken's website is a clean, trustworthy crypto exchange that uses purple as its commanding brand color. The design operates on white backgrounds with Kraken Purple (`#7132f5`, `#5741d8`, `#5b1ecf`) creating a distinctive, professional crypto identity. The proprietary Kraken-Brand font handles display headings with bold (700) weight and negative tracking, while Kraken-Product (with IBM Pl",
+      "layout_excerpt": "5. Layout Principles ### Spacing: 1px, 2px, 3px, 4px, 5px, 6px, 8px, 10px, 12px, 13px, 15px, 16px, 20px, 24px, 25px ### Border Radius: 3px, 6px, 8px, 10px, 12px, 16px, 9999px, 50% ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/kraken/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/kraken/preview-dark.html"
+    },
+    {
+      "id": "linear.app",
+      "group": "暗色技术",
+      "visual": "近黑、多级灰、克制紫色",
+      "use": "技术品牌、精密工具展示",
+      "learn": "暗表面层次、细边界",
+      "caution": "源为网站分析，不是项目管理工作区规范",
+      "source": "vendor/awesome-design-md/design-md/linear.app/DESIGN.md",
+      "sha256": "5093d709dedcf7a176c43c2efe18d8fd9cf4a0c711821392f29390e2130ab49e",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1493
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Linear's website is a masterclass in dark-mode-first product design — a near-black canvas (`#08090a`) where content emerges from darkness like starlight. The overall impression is one of extreme precision engineering: every element exists in a carefully calibrated hierarchy of luminance, from barely-visible borders (`rgba(255,255,255,0.05)`) to soft, luminous text (`#f7f8f8`). This is not",
+      "layout_excerpt": " - Max content width: approximately 1200px - Hero: centered single-column with generous vertical padding - Feature sections: 2–3 column grids for feature cards - Full-width dark sections with internal max-width constraints - Changelog: single-column timeline layout ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/linear.app/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/linear.app/preview-dark.html"
+    },
+    {
+      "id": "lovable",
+      "group": "阅读友好",
+      "visual": "奶油底、轻层次、中心首屏",
+      "use": "友好型AI产品介绍",
+      "learn": "低压迫感、有限强调、留白",
+      "caution": "不能据此认定生成流程可用",
+      "source": "vendor/awesome-design-md/design-md/lovable/DESIGN.md",
+      "sha256": "19e33434a36bce04bb49280aa9ddb049408f2c04ff02ba60a1464b319ccec096",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1366
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Lovable's website radiates warmth through restraint. The entire page sits on a creamy, parchment-toned background (`#f7f4ed`) that immediately separates it from the cold-white conventions of most developer tool sites. This isn't minimalism for minimalism's sake — it's a deliberate choice to feel approachable, almost analog, like a well-crafted notebook. The near-black text (`#1c1c1c`) aga",
+      "layout_excerpt": " - Max content width: approximately 1200px (centered) - Hero: centered single-column with massive vertical padding (96px+) - Feature sections: 2–3 column grids - Full-width footer with multi-column link layout - Showcase sections with centered card grids ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/lovable/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/lovable/preview-dark.html"
+    },
+    {
+      "id": "minimax",
+      "group": "企业表达",
+      "visual": "浅色留白、产品卡组、技术展示",
+      "use": "多产品AI门户",
+      "learn": "不同产品入口和卡组排列",
+      "caution": "横向滚动内容需检查可发现性",
+      "source": "vendor/awesome-design-md/design-md/minimax/DESIGN.md",
+      "sha256": "45b4e5e4eea833ecf20d16513310308950cefc24a31324391923edae9ac8f3ea",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 596
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere MiniMax's website is a clean, product-showcase platform for a Chinese AI technology company that bridges consumer-friendly appeal with technical credibility. The design language is predominantly white-space-driven with a light, airy feel — pure white backgrounds (`#ffffff`) dominate, letting colorful product cards and AI model illustrations serve as the visual anchors. The overall aesthet",
+      "layout_excerpt": " - Max content width centered on page - Product card grids: horizontal scroll or 3–4 column layout - Full-width white sections with contained content - Dark footer at full-width ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/minimax/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/minimax/preview-dark.html"
+    },
+    {
+      "id": "mintlify",
+      "group": "阅读友好",
+      "visual": "白底、绿色强调、阅读优先",
+      "use": "产品文档入口、帮助中心介绍",
+      "learn": "文字层级、内容分组",
+      "caution": "营销首屏不能代替完整文档导航",
+      "source": "vendor/awesome-design-md/design-md/mintlify/DESIGN.md",
+      "sha256": "9f96687f7d34cf7acd6e0382457e2b8941f375bfc10075f771ed2237410d1f8d",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Dark Mode",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1036
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Mintlify's website is a study in documentation-as-product design — a white, airy, information-rich surface that treats clarity as its highest aesthetic value. The page opens with a luminous white (`#ffffff`) background, near-black (`#0d0d0d`) text, and a signature green brand accent (`#18E299`) that signals freshness and intelligence without dominating the palette. The overall mood is cal",
+      "layout_excerpt": " - Max content width: approximately 1200px - Hero: centered single-column with generous top padding (96px+) - Feature sections: 2–3 column CSS Grid for cards - Full-width sections with contained content - Consistent horizontal padding: 24px (mobile) to 32px (desktop) ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/mintlify/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/mintlify/preview-dark.html"
+    },
+    {
+      "id": "miro",
+      "group": "创意表达",
+      "visual": "白底、柔和色块、几何文字",
+      "use": "协作概念、工作坊介绍",
+      "learn": "分组与轻量视觉容器",
+      "caution": "响应式说明很短，不是无限画布方案",
+      "source": "vendor/awesome-design-md/design-md/miro/DESIGN.md",
+      "sha256": "976bd62edff35991b0a7a1862936e528d14be59ea7a76c1bf904ec03e0dc079f",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 112
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Miro's website is a clean, collaborative-tool-forward platform that communicates \"visual thinking\" through generous whitespace, pastel accent colors, and a confident geometric font. The design uses a predominantly white canvas with near-black text (`#1c1c1e`) and a distinctive pastel color palette — coral, rose, teal, orange, yellow, moss — each representing different collaboration contex",
+      "layout_excerpt": "5. Layout Principles - Spacing: 1–24px base scale - Radius: 8px (buttons), 10px–12px (cards), 20px–24px (panels), 40px–50px (large containers) - Ring shadow: `rgb(224,226,232) 0px 0px 0px 1px` ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/miro/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/miro/preview-dark.html"
+    },
+    {
+      "id": "mistral.ai",
+      "group": "创意表达",
+      "visual": "暖金橙、强标题、宽幅内容",
+      "use": "温暖技术品牌、AI介绍",
+      "learn": "减少冷科技感、章节对比",
+      "caution": "不把暖色与大标题直接套高频业务页",
+      "source": "vendor/awesome-design-md/design-md/mistral.ai/DESIGN.md",
+      "sha256": "a0074f1e8855f53748cdb3240869e7d57b2dc46c8ccf81545bca24f90181d6a6",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1017
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Mistral AI's interface is a sun-drenched landscape rendered in code — a warm, bold, unapologetically European design that trades the typical blue-screen AI aesthetic for golden amber, burnt orange, and the feeling of late-afternoon light in southern France. Every surface glows with warmth: backgrounds fade from pale cream to deep amber, shadows carry golden undertones (`rgba(127, 99, 21, ",
+      "layout_excerpt": " - Max container width: approximately 1280px, centered - Hero: full-width with massive typography overlaying warm backgrounds - Feature sections: wide-format layouts with dramatic imagery - Card grids: 2–3 column layouts ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/mistral.ai/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/mistral.ai/preview-dark.html"
+    },
+    {
+      "id": "mongodb",
+      "group": "企业表达",
+      "visual": "深青暗底与浅色内容交替",
+      "use": "技术平台、企业产品说明",
+      "learn": "明暗章节与内容分组",
+      "caution": "数据库品牌不证明报表分析交互",
+      "source": "vendor/awesome-design-md/design-md/mongodb/DESIGN.md",
+      "sha256": "f06e078fbc7e0ba8a51b7dc082984a83e143795594a8877ac59d896e1a638c94",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 977
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere MongoDB's website is a deep-forest-meets-terminal experience — a design system rooted in the darkest teal-black (`#001e2b`) that evokes both the density of a database and the depth of a forest canopy. Against this near-black canvas, a striking neon green (`#00ed64`) pulses as the brand accent — bright enough to feel electric, organic enough to feel alive. This isn't the cold neon of cyber",
+      "layout_excerpt": " - Max content width centered - Dark hero section with contained content - Light content sections below - Card grids: 2–3 columns - Full-width dark footer ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/mongodb/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/mongodb/preview-dark.html"
+    },
+    {
+      "id": "notion",
+      "group": "阅读友好",
+      "visual": "暖中性、薄分隔、克制阴影",
+      "use": "说明页、知识内容、轻量入口",
+      "learn": "阅读层次、温和表面分区",
+      "caution": "网站分析不是块编辑器交互规范",
+      "source": "vendor/awesome-design-md/design-md/notion/DESIGN.md",
+      "sha256": "f798e0dbea2f5c1e9dd04f54dcd74f6fabdead3048ed15ba62ee1ad7ab5ec61d",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Responsive Behavior",
+        "8. Accessibility & States",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1467
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Notion's website embodies the philosophy of the tool itself: a blank canvas that gets out of your way. The design system is built on warm neutrals rather than cold grays, creating a distinctly approachable minimalism that feels like quality paper rather than sterile glass. The page canvas is pure white (`#ffffff`) but the text isn't pure black -- it's a warm near-black (`rgba(0,0,0,0.95)`",
+      "layout_excerpt": " - Max content width: approximately 1200px - Hero: centered single-column with generous top padding (80-120px) - Feature sections: 2-3 column grids for cards - Full-width warm white (`#f6f5f4`) section backgrounds for alternation - Code/dashboard screenshots as contained with whisper border ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/notion/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/notion/preview-dark.html"
+    },
+    {
+      "id": "nvidia",
+      "group": "企业表达",
+      "visual": "黑白高对比、绿色强调、产品图",
+      "use": "工业技术与算力展示",
+      "learn": "产品卡、技术内容与媒体搭配",
+      "caution": "不默认科技绿适合所有制造客户",
+      "source": "vendor/awesome-design-md/design-md/nvidia/DESIGN.md",
+      "sha256": "d7261c2e1b479544181d22b141c3ffb7c5271c3b75a67c16da2ee7727284a5bd",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Responsive Behavior",
+        "8. Responsive Behavior (Extended)",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1405
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere NVIDIA's website is a high-contrast, technology-forward experience that communicates raw computational power through design restraint. The page is built on a stark black (`#000000`) and white (`#ffffff`) foundation, punctuated by NVIDIA's signature green (`#76b900`) -- a color so specific it functions as a brand fingerprint. This is not the lush green of nature; it's the electric, lime-sh",
+      "layout_excerpt": " - Max content width: approximately 1200px (contained) - Full-width hero sections with contained text - Feature sections: 2-3 column grids for product cards - Single-column for article/blog content - Sidebar layouts for documentation ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/nvidia/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/nvidia/preview-dark.html"
+    },
+    {
+      "id": "ollama",
+      "group": "阅读友好",
+      "visual": "纯白、低装饰、窄内容",
+      "use": "轻量工具页、短文档",
+      "learn": "删除无关装饰、明确内容焦点",
+      "caution": "复杂业务不能靠极简隐藏必要信息",
+      "source": "vendor/awesome-design-md/design-md/ollama/DESIGN.md",
+      "sha256": "cd4a4d17c7b63b7b0bde1b0c909c60bc5b8af8c520a08d1becad7f6ccb5e902a",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1049
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Ollama's interface is radical minimalism taken to its logical conclusion — a pure-white void where content floats without decoration, shadow, or color. The design philosophy mirrors the product itself: strip away everything unnecessary until only the essential tool remains. This is the digital equivalent of a Dieter Rams object — every pixel earns its place, and the absence of design IS t",
+      "layout_excerpt": " - Max container width: approximately 1024–1280px, centered - Hero: centered single-column with llama illustration - Feature sections: 2-column layout (text left, code right) - Integration grid: responsive multi-column - Footer: clean single-row ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/ollama/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/ollama/preview-dark.html"
+    },
+    {
+      "id": "opencode.ai",
+      "group": "暗色技术",
+      "visual": "暖黑、等宽文字、窄单栏",
+      "use": "开源工具、技术阅读页",
+      "learn": "窄内容、清楚阅读顺序",
+      "caution": "等宽字体和暗底不默认适合中文业务",
+      "source": "vendor/awesome-design-md/design-md/opencode.ai/DESIGN.md",
+      "sha256": "37b866a467f3fb88dd3b99740f97f5983750f476337877868224721c8048aa4a",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Interaction & Motion",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1139
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere OpenCode's website embodies a terminal-native, monospace-first aesthetic that reflects its identity as an open source AI coding agent. The entire visual system is built on a stark dark-on-light contrast using a near-black background (`#201d1d`) with warm off-white text (`#fdfcfc`). This isn't a generic dark theme -- it's a warm, slightly reddish-brown dark that feels like a sophisticated ",
+      "layout_excerpt": " - Max content width: approximately 800-900px (narrow, reading-optimized) - Single-column layout as the primary pattern - Centered content with generous horizontal margins - Hero section: full-width dark terminal element - Feature sections: single-column text blocks - Footer: multi-column link grid ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/opencode.ai/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/opencode.ai/preview-dark.html"
+    },
+    {
+      "id": "pinterest",
+      "group": "图片浏览",
+      "visual": "暖白、瀑布流、搜索优先",
+      "use": "灵感库、素材探索",
+      "learn": "不等高图片集合与搜索入口",
+      "caution": "不适合需要逐行精确对比的清单",
+      "source": "vendor/awesome-design-md/design-md/pinterest/DESIGN.md",
+      "sha256": "241467d6459d754ef8a5f33927a2affc181a2bf0827b9d718b01b45fa53a6761",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 682
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Pinterest's website is a warm, inspiration-driven canvas that treats visual discovery like a lifestyle magazine. The design operates on a soft, slightly warm white background with Pinterest Red (`#e60023`) as the singular, bold brand accent. Unlike the cool blues of most tech platforms, Pinterest's neutral scale has a distinctly warm undertone — grays lean toward olive/sand (`#91918c`, `#",
+      "layout_excerpt": " - Masonry grid for pin content (signature layout) - Centered content sections with generous max-width - Full-width dark footer - Search bar as primary navigation element ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/pinterest/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/pinterest/preview-dark.html"
+    },
+    {
+      "id": "posthog",
+      "group": "创意表达",
+      "visual": "暖色、非正式语气、多样分区",
+      "use": "有个性的工具与开发者介绍",
+      "learn": "内容个性和信息分层",
+      "caution": "品牌趣味不适合所有正式客户",
+      "source": "vendor/awesome-design-md/design-md/posthog/DESIGN.md",
+      "sha256": "83a0d904be977de950efecb3809f573c50f20b2cd7e4f6744c8be84ef0ab3820",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1508
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere PostHog's website feels like a startup's internal wiki that escaped into the wild — warm, irreverent, and deliberately anti-corporate. The background isn't the expected crisp white or dark void of developer tools; it's a warm, sage-tinted cream (`#fdfdf8`) that gives every surface a handmade, paper-like quality. Colors lean into earthy olive greens and muted sage rather than the conventio",
+      "layout_excerpt": " - **Max width**: 1536px (largest breakpoint), with content containers likely 1200px–1280px - **Column patterns**: Varied — single column for text content, 2-3 column grids for feature cards, asymmetric layouts for product demos - **Breakpoints**: 13 defined — 1px, 425px, 482px, 640px, 768px, 767px, 800px, 900px, 1024px, 1076px, 1160px, 1280px, 153",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/posthog/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/posthog/preview-dark.html"
+    },
+    {
+      "id": "raycast",
+      "group": "暗色技术",
+      "visual": "蓝黑、精密层次、居中展示",
+      "use": "高端效率工具介绍",
+      "learn": "暗背景文字层级与局部强调",
+      "caution": "不继承命令面板行为假设",
+      "source": "vendor/awesome-design-md/design-md/raycast/DESIGN.md",
+      "sha256": "459df61ff32392719f9e0a98ed2d3fe6f096e50ea67d5175a0f8d3c6ad813c99",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1480
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Raycast's marketing site feels like the dark interior of a precision instrument — a Swiss watch case carved from obsidian. The background isn't just dark, it's an almost-black blue-tint (`#07080a`) that creates a sense of being inside a macOS native application rather than a website. Every surface, every border, every shadow is calibrated to evoke the feeling of a high-performance desktop",
+      "layout_excerpt": " - **Max width**: ~1200px container (breakpoint at 1204px), centered - **Column patterns**: Single-column hero, 2–3 column feature grids, full-width showcase sections - **App showcase**: Product UI presented in centered window frames ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/raycast/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/raycast/preview-dark.html"
+    },
+    {
+      "id": "replicate",
+      "group": "创意表达",
+      "visual": "鲜明渐变、高对比、模型网格",
+      "use": "AI模型／效果展示",
+      "learn": "结果集合与内容卡片",
+      "caution": "渐变不代替真实结果及状态反馈",
+      "source": "vendor/awesome-design-md/design-md/replicate/DESIGN.md",
+      "sha256": "8aa90458a05e87ca6c7e9d5dcebd36e9364a6884f7a206f9d6377726d69e3013",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 638
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Replicate's interface is a developer playground crackling with creative energy — a bold, high-contrast design that feels more like a music festival poster than a typical API platform. The hero section explodes with a vibrant orange-red-magenta gradient that immediately signals \"this is where AI models come alive,\" while the body of the page grounds itself in a clean white canvas where cod",
+      "layout_excerpt": " - Fluid width with responsive constraints - Hero: full-width gradient with centered content - Model gallery: multi-column responsive grid - Feature sections: mixed layouts - Code examples: contained dark blocks ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/replicate/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/replicate/preview-dark.html"
+    },
+    {
+      "id": "resend",
+      "group": "暗色技术",
+      "visual": "纯黑、电影感、简洁网格",
+      "use": "开发者服务介绍",
+      "learn": "低噪声排版与产品示意",
+      "caution": "深色可读性与显示设备需实测",
+      "source": "vendor/awesome-design-md/design-md/resend/DESIGN.md",
+      "sha256": "e1e40c28144672bf4c7718317589030638ac1aca192ce34d3c78c887c1da7973",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1060
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Resend's website is a dark, cinematic canvas that treats email infrastructure like a luxury product. The entire page is draped in pure black (`#000000`) with text that glows in near-white (`#f0f0f0`), creating a theater-like experience where content performs on a void stage. This isn't the typical developer-tool darkness — it's the controlled darkness of a photography gallery, where every",
+      "layout_excerpt": " - Centered content with generous max-width - Full-width black sections with contained inner content - Single-column hero, expanding to feature grids below - Code preview panels as full-width or contained showcases ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/resend/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/resend/preview-dark.html"
+    },
+    {
+      "id": "revolut",
+      "group": "金融品牌",
+      "visual": "中性色、大字号、强留白",
+      "use": "高端服务介绍",
+      "learn": "主次层级与章节呼吸",
+      "caution": "原文偏品牌展示，不作为金融业务流程依据",
+      "source": "vendor/awesome-design-md/design-md/revolut/DESIGN.md",
+      "sha256": "7db0ab0b744263ea90451aee6a5d97b9de4792a2d321b0de54c7356ebe258ed0",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 321
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Revolut's website is fintech confidence distilled into pixels — a design system that communicates \"your money is in capable hands\" through massive typography, generous whitespace, and a disciplined neutral palette. The visual language is built on Aeonik Pro, a geometric grotesque that creates billboard-scale headlines at 136px with weight 500 and aggressive negative tracking (-2.72px). Th",
+      "layout_excerpt": "5. Layout Principles ### Spacing System - Base unit: 8px - Scale: 4px, 6px, 8px, 14px, 16px, 20px, 24px, 32px, 40px, 48px, 80px, 88px, 120px - Large section spacing: 80px–120px ### Border Radius Scale - Standard (12px): Navigation, small buttons - Card (20px): Feature cards - Pill (9999px): All buttons ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/revolut/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/revolut/preview-dark.html"
+    },
+    {
+      "id": "runwayml",
+      "group": "产品展示",
+      "visual": "暗色、全幅视频、编辑式不对称",
+      "use": "创意作品、视频方案展示",
+      "learn": "媒体编排与少量关键入口",
+      "caution": "视频性能、裁切和减弱动态需实测",
+      "source": "vendor/awesome-design-md/design-md/runwayml/DESIGN.md",
+      "sha256": "0432920bf488dc13f652004e41f9781ebd64bc16c2c1f4e4c34ddb59eb1472f0",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1037
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Runway's interface is a cinematic reel brought to life as a website — a dark, editorial, film-production-grade design where full-bleed photography and video ARE the primary UI elements. This is not a typical tech product page; it's a visual manifesto for AI-powered creativity. Every section feels like a frame from a film: dramatic lighting, sweeping landscapes, and intimate human moments ",
+      "layout_excerpt": " - Max container width: up to 1600px (cinema-wide) - Hero: full-viewport, edge-to-edge - Content sections: centered with generous margins - Image grids: asymmetric, magazine-style mixed sizes - Footer: full-width dark section ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/runwayml/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/runwayml/preview-dark.html"
+    },
+    {
+      "id": "sanity",
+      "group": "暗色技术",
+      "visual": "近黑、结构化容器、内容网格",
+      "use": "技术内容平台介绍",
+      "learn": "分区边界与内容密度",
+      "caution": "不由网站推断内容审核和发布模型",
+      "source": "vendor/awesome-design-md/design-md/sanity/DESIGN.md",
+      "sha256": "c81c08fbc960aa49b52449677884aaf9f6379fa851a42d9e9d801e7df82f349c",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1604
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Sanity's website is a developer-content platform rendered as a nocturnal command center -- dark, precise, and deeply structured. The entire experience sits on a near-black canvas (`#0b0b0b`) that reads less like a \"dark mode toggle\" and more like the natural state of a tool built for people who live in terminals. Where most CMS marketing pages reach for friendly pastels and soft illustrat",
+      "layout_excerpt": " - Max content width: ~1440px (inferred from breakpoints) - Page gutter: 32px on desktop, 16px on mobile - Content sections use full-bleed backgrounds with centered, max-width content - Multi-column layouts: 2-3 columns on desktop, single column on mobile - Card grids: CSS Grid with consistent gaps (16-24px) ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/sanity/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/sanity/preview-dark.html"
+    },
+    {
+      "id": "sentry",
+      "group": "暗色技术",
+      "visual": "紫黑、紧凑文字、开发工具感",
+      "use": "技术诊断产品介绍",
+      "learn": "暗底层级与内容分区",
+      "caution": "监控告警处置流程需另查",
+      "source": "vendor/awesome-design-md/design-md/sentry/DESIGN.md",
+      "sha256": "26826802a824f04b70aa650c53d1b1349d6eaf7b6a5684f87f61195cbe9624a1",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 682
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Sentry's website is a dark-mode-first developer tool interface that speaks the language of code editors and terminal windows. The entire aesthetic is rooted in deep purple-black backgrounds (`#1f1633`, `#150f23`) that evoke the late-night debugging sessions Sentry was built for. Against this inky canvas, a carefully curated set of purples, pinks, and a distinctive lime-green accent (`#c2e",
+      "layout_excerpt": " - Max content width: 1152px (XL breakpoint) - Responsive padding: 2rem (mobile) → 4rem (tablet+) - Content centered within container - Full-width dark sections with contained inner content ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/sentry/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/sentry/preview-dark.html"
+    },
+    {
+      "id": "spacex",
+      "group": "产品展示",
+      "visual": "全屏摄影、极少界面、分幕叙事",
+      "use": "大型展示、沉浸介绍",
+      "learn": "画面与文字对比、章节节奏",
+      "caution": "不适合高频录入和复杂导航",
+      "source": "vendor/awesome-design-md/design-md/spacex/DESIGN.md",
+      "sha256": "526b341d16c36700a09a532ba6fc23f5605f88b2c09610b7b41978df2235744e",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1065
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere SpaceX's website is a full-screen cinematic experience that treats aerospace engineering like a film — every section is a scene, every photograph is a frame, and the interface disappears entirely behind the imagery. The design is pure black (`#000000`) with photography of rockets, space, and planets occupying 100% of the viewport. Text overlays sit directly on these photographs with no ba",
+      "layout_excerpt": " - No traditional grid — each section is a full-viewport cinematic frame - Text is positioned absolutely or with generous padding over imagery - Left-aligned text blocks on photography backgrounds - No max-width container — content bleeds to viewport edges ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/spacex/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/spacex/preview-dark.html"
+    },
+    {
+      "id": "spotify",
+      "group": "媒体工作区",
+      "visual": "深色容器、内容网格、底部持续播放区",
+      "use": "媒体浏览、结果预览",
+      "learn": "内容与持续操作区的分离",
+      "caution": "只参考布局，音乐播放习惯不等于业务任务",
+      "source": "vendor/awesome-design-md/design-md/spotify/DESIGN.md",
+      "sha256": "8989c4e4b6ac2ef5e588207e1a04af5247a3335655b3edd4e60c8cbbd4955ea9",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 654
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Spotify's web interface is a dark, immersive music player that wraps listeners in a near-black cocoon (`#121212`, `#181818`, `#1f1f1f`) where album art and content become the primary source of color. The design philosophy is \"content-first darkness\" — the UI recedes into shadow so that music, podcasts, and playlists can glow. Every surface is a shade of charcoal, creating a theater-like e",
+      "layout_excerpt": " - Sidebar (fixed) + main content area - Grid-based album/playlist cards - Full-width now-playing bar at bottom - Responsive content area fills remaining space ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/spotify/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/spotify/preview-dark.html"
+    },
+    {
+      "id": "stripe",
+      "group": "品牌说明",
+      "visual": "白底深蓝文字、精细层级、轻层次",
+      "use": "售前方案、产品能力介绍",
+      "learn": "说明与产品示意交替、有限强调",
+      "caution": "营销页不是财务操作台，专有字体需替换",
+      "source": "vendor/awesome-design-md/design-md/stripe/DESIGN.md",
+      "sha256": "8bc753c98e14d72c0804b64fb99a2b41fcb49bce2d18e339cbd6f24e4b453464",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1329
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Stripe's website is the gold standard of fintech design -- a system that manages to feel simultaneously technical and luxurious, precise and warm. The page opens on a clean white canvas (`#ffffff`) with deep navy headings (`#061b31`) and a signature purple (`#533afd`) that functions as both brand anchor and interactive accent. This isn't the cold, clinical purple of enterprise software; i",
+      "layout_excerpt": " - Max content width: approximately 1080px - Hero: centered single-column with generous padding, lightweight headlines - Feature sections: 2-3 column grids for feature cards - Full-width dark sections with `#1c1e54` background for brand immersion - Code/dashboard previews as contained cards with blue-tinted shadows ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/stripe/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/stripe/preview-dark.html"
+    },
+    {
+      "id": "supabase",
+      "group": "暗色技术",
+      "visual": "黑底绿强调、代码与网格",
+      "use": "技术平台介绍",
+      "learn": "代码示意、信任内容、模块分组",
+      "caution": "响应式简略；不能当后台数据管理规范",
+      "source": "vendor/awesome-design-md/design-md/supabase/DESIGN.md",
+      "sha256": "fd8121fb705944ba5b7c25fff224462e13427ebf62a5777a126f30e1c69ed055",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 510
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Supabase's website is a dark-mode-native developer platform that channels the aesthetic of a premium code editor — deep black backgrounds (`#0f0f0f`, `#171717`) with emerald green accents (`#3ecf8e`, `#00c573`) that reference the brand's open-source, PostgreSQL-green identity. The design system feels like it was born in a terminal window and evolved into a sophisticated marketing surface ",
+      "layout_excerpt": " - Centered content with generous max-width - Full-width dark sections with constrained inner content - Feature grids: icon-based grids with consistent card sizes - Logo grids for \"Trusted by\" sections - Footer: multi-column on dark background ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/supabase/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/supabase/preview-dark.html"
+    },
+    {
+      "id": "superhuman",
+      "group": "产品说明",
+      "visual": "白底与紫色首屏、精细排版",
+      "use": "高端工具介绍",
+      "learn": "首屏与后续内容的节奏",
+      "caution": "邮件处理效率不能由官网判断",
+      "source": "vendor/awesome-design-md/design-md/superhuman/DESIGN.md",
+      "sha256": "f9c5ced75632967f5333a233caad546c78994726b2566b525d1dcc3f705056d1",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1467
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Superhuman's website feels like opening a luxury envelope — predominantly white, immaculately clean, with a single dramatic gesture of color that commands attention. The hero section is a cinematic purple gradient, a deep twilight wash of `#1b1938` that evokes the moment just before dawn, overlaid with confident white typography. Below this dramatic entrance, the rest of the site is almos",
+      "layout_excerpt": " - **Max width**: ~1200px content container, centered - **Column patterns**: Full-width hero, centered single-column for key messaging, 2-3 column grid for feature cards - **Feature grid**: Even column distribution for \"Your Superhuman suite\" product showcase ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/superhuman/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/superhuman/preview-dark.html"
+    },
+    {
+      "id": "together.ai",
+      "group": "产品说明",
+      "visual": "浅色渐变、抽象插图、宽松排版",
+      "use": "企业AI与云能力介绍",
+      "learn": "软化技术信息与功能分区",
+      "caution": "渐变和插图需有内容依据",
+      "source": "vendor/awesome-design-md/design-md/together.ai/DESIGN.md",
+      "sha256": "46b4208f8ed49a90516c78c1ddabc600dc171aa3f49d2fd12c2852e59631cd2e",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 859
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Together AI's interface is a pastel-gradient dreamscape built for enterprise AI infrastructure — a design that somehow makes GPU clusters and model inference feel light, airy, and optimistic. The hero section blooms with soft pink-blue-lavender gradients and abstract, painterly illustrations that evoke clouds and flight, establishing a visual metaphor for the \"AI-Native Cloud\" proposition",
+      "layout_excerpt": " - Max container width: approximately 1200px, centered - Hero: centered with pastel gradient background - Feature sections: multi-column card grids - Stats: horizontal row of metric cards - Research: dark full-width section ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/together.ai/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/together.ai/preview-dark.html"
+    },
+    {
+      "id": "uber",
+      "group": "品牌说明",
+      "visual": "黑白高对比、分栏首屏、明确行动",
+      "use": "服务介绍、清晰行动入口",
+      "learn": "强主次、紧凑导航、分栏表达",
+      "caution": "不由网站外观推断叫车交互",
+      "source": "vendor/awesome-design-md/design-md/uber/DESIGN.md",
+      "sha256": "2082cea9e98d9160c5b81c11041e32bfd6b7af43c6f71983e1e2cac0ce3f0f5c",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1749
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Uber's design language is a masterclass in confident minimalism -- a black-and-white universe where every pixel serves a purpose and nothing decorates without earning its place. The entire experience is built on a stark duality: jet black (`#000000`) and pure white (`#ffffff`), with virtually no mid-tone grays diluting the message. This isn't the sterile minimalism of a startup that hasn'",
+      "layout_excerpt": " - Max container width: approximately 1136px, centered - Hero: split layout with text left, visual right - Feature sections: 2-column card grids or full-width single-column - Footer: multi-column link grid on black background - Full-width sections extending to viewport edges ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/uber/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/uber/preview-dark.html"
+    },
+    {
+      "id": "vercel",
+      "group": "克制技术",
+      "visual": "黑白、细分隔、网格、少装饰",
+      "use": "专业技术产品说明",
+      "learn": "明确对齐、结构与代码容器",
+      "caution": "避免把所有后台做成开发者产品",
+      "source": "vendor/awesome-design-md/design-md/vercel/DESIGN.md",
+      "sha256": "156faab8b43b118804501e0b13f726cc3ee1eaebc75b0260e64a0668977eec6b",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1425
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Vercel's website is the visual thesis of developer infrastructure made invisible — a design system so restrained it borders on philosophical. The page is overwhelmingly white (`#ffffff`) with near-black (`#171717`) text, creating a gallery-like emptiness where every element earns its pixel. This isn't minimalism as decoration; it's minimalism as engineering principle. The Geist design sys",
+      "layout_excerpt": " - Max content width: approximately 1200px - Hero: centered single-column with generous top padding - Feature sections: 2–3 column grids for cards - Full-width dividers using `border-bottom: 1px solid #171717` - Code/dashboard screenshots as full-width or contained with border ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/vercel/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/vercel/preview-dark.html"
+    },
+    {
+      "id": "voltagent",
+      "group": "暗色技术",
+      "visual": "深黑、翠绿、架构与代码",
+      "use": "AI工程工具介绍",
+      "learn": "复杂技术内容分组",
+      "caution": "不适合直接作为生产现场默认风格",
+      "source": "vendor/awesome-design-md/design-md/voltagent/DESIGN.md",
+      "sha256": "631423db0aefdd4f452b70430e3375409494ef1687db222ee1e22b10083b5560",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 2077
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere VoltAgent's interface is a deep-space command terminal for the AI age — a developer-facing darkness built on near-pure-black surfaces (`#050507`) where the only interruption is the electric pulse of emerald green energy. The entire experience evokes the feeling of staring into a high-powered IDE at 2am: dark, focused, and alive with purpose. This is not a friendly SaaS landing page — it's",
+      "layout_excerpt": " - Max container width: approximately 1280–1440px, centered - Hero: centered single-column with maximum breathing room - Feature sections: alternating asymmetric layouts (code left / text right, then reversed) - Logo marquee: full-width horizontal scroll, breaking the container constraint - Card grids: 2–3 column for feature showcases - Integration",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/voltagent/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/voltagent/preview-dark.html"
+    },
+    {
+      "id": "warp",
+      "group": "暗色技术",
+      "visual": "暖黑、纸白文字、摄影与双栏",
+      "use": "专业工具、温和暗色展示",
+      "learn": "暖暗配色、媒体与文字平衡",
+      "caution": "不是终端交互验证",
+      "source": "vendor/awesome-design-md/design-md/warp/DESIGN.md",
+      "sha256": "5f14198027c8fa5402e4f9bbd9c9b4e1af8c074e96351753e7f99e3215913cda",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1304
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Warp's website feels like sitting at a campfire in a deep forest — warm, dark, and alive with quiet confidence. Unlike the cold, blue-tinted blacks favored by most developer tools, Warp wraps everything in a warm near-black that feels like charred wood or dark earth. The text isn't pure white either — it's Warm Parchment (`#faf9f6`), a barely-perceptible cream that softens every headline ",
+      "layout_excerpt": " - **Max width**: ~1500px container (breakpoint at 1500px), centered - **Column patterns**: Full-width hero, 2-column feature sections with photography, single-column testimonials - **Cinematic layout**: Wide containers that let photography breathe ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/warp/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/warp/preview-dark.html"
+    },
+    {
+      "id": "webflow",
+      "group": "创意表达",
+      "visual": "白底蓝强调、多色内容、强排版",
+      "use": "创意工具介绍、设计服务",
+      "learn": "多色内容与统一标题体系",
+      "caution": "缺独立布局和响应式章节，需补来源",
+      "source": "vendor/awesome-design-md/design-md/webflow/DESIGN.md",
+      "sha256": "64e97bff85a1b779446f8f88752825592528dab4e2b691ff75638f24e7d1e4f5",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout",
+        "6. Depth: 5-layer cascading shadow system",
+        "7. Do's and Don'ts",
+        "8. Responsive: 479px, 768px, 992px",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": false,
+        "responsive": false,
+        "responsive_chars": 0
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Webflow's website is a visually rich, tool-forward platform that communicates \"design without code\" through clean white surfaces, the signature Webflow Blue (`#146ef5`), and a rich secondary color palette (purple, pink, green, orange, yellow, red). The custom WF Visual Sans Variable font creates a confident, precise typographic system with weight 600 for display and 500 for body. **Key Ch",
+      "layout_excerpt": "",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/webflow/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/webflow/preview-dark.html"
+    },
+    {
+      "id": "wise",
+      "group": "金融品牌",
+      "visual": "暖白、亮绿、超重标题",
+      "use": "消费者服务、醒目行动",
+      "learn": "有限强调色与决策焦点",
+      "caution": "超紧行高、重字和圆角不直接套中文",
+      "source": "vendor/awesome-design-md/design-md/wise/DESIGN.md",
+      "sha256": "b75a197571dbf7898d6bbb593391dc4a05d178da3d5764280f6e092dfb5adf3a",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 243
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Wise's website is a bold, confident fintech platform that communicates \"money without borders\" through massive typography and a distinctive lime-green accent. The design operates on a warm off-white canvas with near-black text (`#0e0f0c`) and a signature Wise Green (`#9fe870`) — a fresh, lime-bright color that feels alive and optimistic, unlike the corporate blues of traditional banking. ",
+      "layout_excerpt": "5. Layout Principles ### Spacing System - Base unit: 8px - Scale: 1px, 2px, 3px, 4px, 5px, 8px, 10px, 11px, 12px, 16px, 18px, 19px, 20px, 22px, 24px ### Border Radius Scale - Minimal (2px): Links, inputs - Standard (10px): Comboboxes, inputs - Card (16px): Small cards, buttons, radio - Medium (20px): Links, medium cards - Large (30px): Feature card",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/wise/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/wise/preview-dark.html"
+    },
+    {
+      "id": "x.ai",
+      "group": "暗色技术",
+      "visual": "深色、等宽、大留白、极少色",
+      "use": "技术品牌与概念展示",
+      "learn": "减少视觉竞争、简洁结构",
+      "caution": "超大标题与稀疏间距不适合密集操作",
+      "source": "vendor/awesome-design-md/design-md/x.ai/DESIGN.md",
+      "sha256": "6e6bf0b2a2b448b3da1cc0578ecc082912e29004a1b13b117ec62faa503574b2",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1331
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere xAI's website is a masterclass in dark-first, monospace-driven brutalist minimalism -- a design system that feels like it was built by engineers who understand that restraint is the ultimate form of sophistication. The entire experience is anchored to an almost-black background (`#1f2228`) with pure white text (`#ffffff`), creating a high-contrast, terminal-inspired aesthetic that signals",
+      "layout_excerpt": " - Max content width: approximately 1200px - Hero: full-viewport height with massive centered monospace headline - Feature sections: simple vertical stacking with generous section padding (48px-96px) - Two-column layouts for feature descriptions at desktop - Full-width dark sections maintain the single dark background throughout ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/x.ai/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/x.ai/preview-dark.html"
+    },
+    {
+      "id": "zapier",
+      "group": "创意表达",
+      "visual": "暖白、橙强调、插图与功能网格",
+      "use": "自动化说明、流程价值介绍",
+      "learn": "功能分组与人性化表达",
+      "caution": "不等于流程编排器交互规范",
+      "source": "vendor/awesome-design-md/design-md/zapier/DESIGN.md",
+      "sha256": "12835be11f8b9ce2c1e1c8704b939f376486cb4c4d4c35a271f1a65f2789c23a",
+      "status": "文档预读；未渲染／未验证交互",
+      "sections_present": [
+        "1. Visual Theme & Atmosphere",
+        "2. Color Palette & Roles",
+        "3. Typography Rules",
+        "4. Component Stylings",
+        "5. Layout Principles",
+        "6. Depth & Elevation",
+        "7. Do's and Don'ts",
+        "8. Responsive Behavior",
+        "9. Agent Prompt Guide"
+      ],
+      "scope": {
+        "overview": true,
+        "layout": true,
+        "responsive": true,
+        "responsive_chars": 1555
+      },
+      "overview_excerpt": "1. Visual Theme & Atmosphere Zapier's website radiates warm, approachable professionalism. It rejects the cold monochrome minimalism of developer tools in favor of a cream-tinted canvas (`#fffefb`) that feels like unbleached paper -- the digital equivalent of a well-organized notebook. The near-black (`#201515`) text has a faint reddish-brown warmth, creating an atmosphere more human than mechanical. This is automati",
+      "layout_excerpt": " - Max content width: approximately 1200px - Hero: centered single-column with large top padding - Feature sections: 2-3 column grids for integration cards - Full-width sand-bordered dividers between sections - Footer: multi-column dark background (`#201515`) ",
+      "read_next": [
+        "Visual Theme & Atmosphere",
+        "Layout Principles",
+        "Responsive Behavior",
+        "Do's and Don'ts"
+      ],
+      "preview_light": "vendor/awesome-design-md/design-md/zapier/preview.html",
+      "preview_dark": "vendor/awesome-design-md/design-md/zapier/preview-dark.html"
+    }
+  ]
+}
