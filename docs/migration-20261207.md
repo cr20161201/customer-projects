@@ -19,7 +19,7 @@
 | `sweater-demo` | `pre-sales/sweater-demo` |
 | `ramatex-demo` | `pre-sales/ramatex-demo` |
 | `yidong-ecommerce` | `pre-sales/yidong-ecommerce` |
-| `chuangxin-production` | `pre-sales/chuangxin-production` |
+| `chuangxin-production` | `post-sales/chuangxin-production` |
 | `vton-benchmark` | `experiments/vton-benchmark` |
 | `xmax-realtime-tryon-demo` | `experiments/xmax-realtime-tryon-demo` |
 | `assisted-selection-demo` | `unclassified/assisted-selection-demo` |
@@ -45,3 +45,7 @@
 - 逸动检查脚本语法检查通过，更新仓库根预览路径及截图工作目录；未执行会改写验收截图的完整历史业务测试。
 - cr-demo skill 校验及工具仓库 Radar 配置校验通过。
 - 未调用真实供应商 API，未做全项目浏览器视觉或业务重新验收；本轮结论限于迁移完整性与上述检查。
+
+## 创新项目阶段修正
+
+2026-12-07：用户确认创新为售后项目，已将 `chuangxin-production` 从售前目录迁至 `post-sales/chuangxin-production`，同步更新项目索引与复用引用。产物类型和验收状态保持原记录。

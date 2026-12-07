@@ -49,8 +49,8 @@
 
 | 模块 | 项目与具体参考位置 | 复用范围 / 边界 |
 | --- | --- | --- |
-| 订单、生产通知单、节点、岗位登记 | 创新：[运行入口说明](../../pre-sales/chuangxin-production/README.md)、[App.jsx](../../pre-sales/chuangxin-production/src/App.jsx)、[workflow.js](../../pre-sales/chuangxin-production/src/workflow.js)，`normalizeWorkflow` | React/Vite 项目需启动；节点顺序、负责角色、完成条件按客户确认 |
-| 客户分享进度、质检结果 | 创新：[SharedOrderPage.jsx](../../pre-sales/chuangxin-production/src/SharedOrderPage.jsx)、[PRD](../../pre-sales/chuangxin-production/docs/PRD.md)、[业务流程确认](../../pre-sales/chuangxin-production/docs/BUSINESS-FLOW.md) | 免登录分享、有效期、客户可见内容等要单独确认；规划中的小程序不视为现成实现 |
+| 订单、生产通知单、节点、岗位登记 | 创新：[运行入口说明](../../post-sales/chuangxin-production/README.md)、[App.jsx](../../post-sales/chuangxin-production/src/App.jsx)、[workflow.js](../../post-sales/chuangxin-production/src/workflow.js)，`normalizeWorkflow` | React/Vite 项目需启动；节点顺序、负责角色、完成条件按客户确认 |
+| 客户分享进度、质检结果 | 创新：[SharedOrderPage.jsx](../../post-sales/chuangxin-production/src/SharedOrderPage.jsx)、[PRD](../../post-sales/chuangxin-production/docs/PRD.md)、[业务流程确认](../../post-sales/chuangxin-production/docs/BUSINESS-FLOW.md) | 免登录分享、有效期、客户可见内容等要单独确认；规划中的小程序不视为现成实现 |
 | 仅导出生产资料、不跟踪生产 | 逸动旧版：[production.js](../../pre-sales/yidong-ecommerce/js/production.js)、[admin-workflow.js](../../pre-sales/yidong-ecommerce/js/admin-workflow.js)、`site/admin.html#orders` | 可作为轻量版本；登记实际发货与物流，不自动扩展生产管理 |
 
 ## B06 质检任务、记录与看板
@@ -59,7 +59,7 @@
 | --- | --- | --- |
 | 待检／在检／完成／取消、人员与当天统计 | 样衣质检：[2080 看板](../../unclassified/sample-inspection-dashboard/index-2080.html)、[4K 看板](../../unclassified/sample-inspection-dashboard/index-4k.html)、[dashboard.js](../../unclassified/sample-inspection-dashboard/dashboard.js)、[demo-data.js](../../unclassified/sample-inspection-dashboard/demo-data.js) | 自然日时区、进行中记录与当天完成记录的统计范围要明确；当前看板分别提供入口 |
 | 后台列表、流入流出、记录匹配规则 | 样衣质检：[后台](../../unclassified/sample-inspection-dashboard/backend.html)、[PRD](../../unclassified/sample-inspection-dashboard/docs/PRD.md)，REQ-001～009 | 白名单、匹配、流出补记及自动适配包含正式需求，不能把 PRD 全部当成当前静态实现 |
-| 批次质检报告与生产节点联动 | 创新：[App.jsx](../../pre-sales/chuangxin-production/src/App.jsx)、[PRD](../../pre-sales/chuangxin-production/docs/PRD.md)、[业务流程确认](../../pre-sales/chuangxin-production/docs/BUSINESS-FLOW.md) | 报告结论、流程完成状态、客户公开范围分开 |
+| 批次质检报告与生产节点联动 | 创新：[App.jsx](../../post-sales/chuangxin-production/src/App.jsx)、[PRD](../../post-sales/chuangxin-production/docs/PRD.md)、[业务流程确认](../../post-sales/chuangxin-production/docs/BUSINESS-FLOW.md) | 报告结论、流程完成状态、客户公开范围分开 |
 
 ## B07 代客选品采集与业务分析
 

@@ -4,18 +4,18 @@
 
 | 时间 | 版本与结论 | 可追踪的变化 |
 | --- | --- | --- |
-| 11:44:45 | [v0.3 · 35 分，未通过](../../pre-sales/chuangxin-production/docs/audits/prd-v0.3-2026-12-01/report.md) | 首轮识别字段、质检、权限、状态、公开范围等八项问题。字段基线后来由用户授权产品先定。 |
-| 14:41:08 | [v0.4 · 83 分，未通过](../../pre-sales/chuangxin-production/docs/audits/prd-v0.4-2026-12-01/report.md) | ISSUE-007 重开，发现总述残留与人工开始规则不一致。新增跨工厂回退与授权问题 ISSUE-009、010。 |
-| 14:46:39 | [v0.4 · 100 分，通过](../../pre-sales/chuangxin-production/docs/audits/prd-v0.4-2026-12-01-recheck/report.md) | 人工开始规则同步，跨节点回退收敛为撤销当前节点完成，并明确再次审核和权限规则。 |
-| 18:30:15 | [v1.0 · 85 分，未通过](../../pre-sales/chuangxin-production/docs/audits/prd-v1.0-2026-12-01-103015/report.md) | 识别待质检直接完成后漏建报告可能无法补录，以及中间审核入口不明（ISSUE-011、012）。 |
-| 20:30:25 | [v1.0 · 90 分，未通过](../../pre-sales/chuangxin-production/docs/audits/prd-v1.0-2026-12-01-123025/report.md) | 关闭 ISSUE-011、012。新增 ISSUE-013，质检排在末节点时，订单终态会锁住不通过报告的更正入口。 |
+| 11:44:45 | [v0.3 · 35 分，未通过](../../post-sales/chuangxin-production/docs/audits/prd-v0.3-2026-12-01/report.md) | 首轮识别字段、质检、权限、状态、公开范围等八项问题。字段基线后来由用户授权产品先定。 |
+| 14:41:08 | [v0.4 · 83 分，未通过](../../post-sales/chuangxin-production/docs/audits/prd-v0.4-2026-12-01/report.md) | ISSUE-007 重开，发现总述残留与人工开始规则不一致。新增跨工厂回退与授权问题 ISSUE-009、010。 |
+| 14:46:39 | [v0.4 · 100 分，通过](../../post-sales/chuangxin-production/docs/audits/prd-v0.4-2026-12-01-recheck/report.md) | 人工开始规则同步，跨节点回退收敛为撤销当前节点完成，并明确再次审核和权限规则。 |
+| 18:30:15 | [v1.0 · 85 分，未通过](../../post-sales/chuangxin-production/docs/audits/prd-v1.0-2026-12-01-103015/report.md) | 识别待质检直接完成后漏建报告可能无法补录，以及中间审核入口不明（ISSUE-011、012）。 |
+| 20:30:25 | [v1.0 · 90 分，未通过](../../post-sales/chuangxin-production/docs/audits/prd-v1.0-2026-12-01-123025/report.md) | 关闭 ISSUE-011、012。新增 ISSUE-013，质检排在末节点时，订单终态会锁住不通过报告的更正入口。 |
 
 ## 核对结果
 
-- **稳定问题编号有价值。** ISSUE-007 曾标为文档关闭，后续复评通过流程总述、共用规则和业务方案的摘录将其重开。该轮扣 2 分但门禁未通过，说明报告把表达缺陷的计分与阻塞判断分别处理。当前正文已明确人工开始条件。[问题台账](../../pre-sales/chuangxin-production/docs/audits/issue-ledger.md) · [当前 PRD](../../pre-sales/chuangxin-production/docs/PRD.md#pc-11)
-- **修改验证应回到业务结果。** 当前 PC-15 要求各有效面料先提交质检单，再确认工厂单质检完成，消除了 ISSUE-011 描述的漏建路径。PC-07 明确首节点、中间节点、无审核的进入方式及无需录单人另行提交，覆盖 ISSUE-012。两项可确认达到文档关闭条件，运行验收另有阶段。[当前 PRD](../../pre-sales/chuangxin-production/docs/PRD.md)
-- **ISSUE-013 有充分的文档依据，业务取舍仍需确认。** PC-15 允许“不通过”作为已提交结论。末节点完成后整单进入终态，PC-14 的更正入口要求订单处于非终态。PC-18 还规定客户报告只有在全部通过后才开放。最新报告正确串起这组条件。是否允许带未通过结论结束订单，以及结束后的处置方式，需要业务决定。现有材料不足以判断该组合在上一轮已经存在，故无法定性为上一轮漏报。[最新报告](../../pre-sales/chuangxin-production/docs/audits/prd-v1.0-2026-12-01-123025/report.md) · [当前 PRD](../../pre-sales/chuangxin-production/docs/PRD.md)
-- **门禁适用范围值得校准。** v0.4 的内容一致性门禁使用了 PRD 章节间和业务方案文本之间的差异。当前工具的标准主要描述正文、截图与原型的核对，输出合同中的门禁名称也偏向图文与原型。本样例可以用于确认纯文本矛盾该由哪项门禁表达，并明确同一根因只计一次。现有证据不足以直接否定历史判定。[v0.4 报告](../../pre-sales/chuangxin-production/docs/audits/prd-v0.4-2026-12-01/report.md)
+- **稳定问题编号有价值。** ISSUE-007 曾标为文档关闭，后续复评通过流程总述、共用规则和业务方案的摘录将其重开。该轮扣 2 分但门禁未通过，说明报告把表达缺陷的计分与阻塞判断分别处理。当前正文已明确人工开始条件。[问题台账](../../post-sales/chuangxin-production/docs/audits/issue-ledger.md) · [当前 PRD](../../post-sales/chuangxin-production/docs/PRD.md#pc-11)
+- **修改验证应回到业务结果。** 当前 PC-15 要求各有效面料先提交质检单，再确认工厂单质检完成，消除了 ISSUE-011 描述的漏建路径。PC-07 明确首节点、中间节点、无审核的进入方式及无需录单人另行提交，覆盖 ISSUE-012。两项可确认达到文档关闭条件，运行验收另有阶段。[当前 PRD](../../post-sales/chuangxin-production/docs/PRD.md)
+- **ISSUE-013 有充分的文档依据，业务取舍仍需确认。** PC-15 允许“不通过”作为已提交结论。末节点完成后整单进入终态，PC-14 的更正入口要求订单处于非终态。PC-18 还规定客户报告只有在全部通过后才开放。最新报告正确串起这组条件。是否允许带未通过结论结束订单，以及结束后的处置方式，需要业务决定。现有材料不足以判断该组合在上一轮已经存在，故无法定性为上一轮漏报。[最新报告](../../post-sales/chuangxin-production/docs/audits/prd-v1.0-2026-12-01-123025/report.md) · [当前 PRD](../../post-sales/chuangxin-production/docs/PRD.md)
+- **门禁适用范围值得校准。** v0.4 的内容一致性门禁使用了 PRD 章节间和业务方案文本之间的差异。当前工具的标准主要描述正文、截图与原型的核对，输出合同中的门禁名称也偏向图文与原型。本样例可以用于确认纯文本矛盾该由哪项门禁表达，并明确同一根因只计一次。现有证据不足以直接否定历史判定。[v0.4 报告](../../post-sales/chuangxin-production/docs/audits/prd-v0.4-2026-12-01/report.md)
 
 ## 历史会话中的独立评估
 
@@ -40,7 +40,7 @@
 
 ## 100 分报告与四视角评估的版本对照
 
-两轮显示的版本都是 v0.4，但正文已经变化。100 分报告记录的 PRD 指纹为 `bf25fc…52c0c19`，四视角评估读取的正文指纹为 `731576…0e33d`。两次之间可见多次写入，新增管理员和预置角色、微信绑定与密码管理、日志和节点消息、流程增删与调序、关单及历史订单保留原流程。此前将两轮列为同版本比对候选，现改为跨快照比较。 [评分来源指纹](../../pre-sales/chuangxin-production/docs/audits/prd-v0.4-2026-12-01-recheck/source-snapshots.json) · [流程与关单写入记录](/Users/cr_weng/.codex/sessions/2026/12/01/rollout-2026-12-01T11-08-40-01a22f93-6b3a-7e10-ac0a-b99fffff8ae6.jsonl:939) · [四视角评估读取正文](/Users/cr_weng/.codex/sessions/2026/12/01/rollout-2026-12-01T11-08-40-01a22f93-6b3a-7e10-ac0a-b99fffff8ae6.jsonl:984)
+两轮显示的版本都是 v0.4，但正文已经变化。100 分报告记录的 PRD 指纹为 `bf25fc…52c0c19`，四视角评估读取的正文指纹为 `731576…0e33d`。两次之间可见多次写入，新增管理员和预置角色、微信绑定与密码管理、日志和节点消息、流程增删与调序、关单及历史订单保留原流程。此前将两轮列为同版本比对候选，现改为跨快照比较。 [评分来源指纹](../../post-sales/chuangxin-production/docs/audits/prd-v0.4-2026-12-01-recheck/source-snapshots.json) · [流程与关单写入记录](/Users/cr_weng/.codex/sessions/2026/12/01/rollout-2026-12-01T11-08-40-01a22f93-6b3a-7e10-ac0a-b99fffff8ae6.jsonl:939) · [四视角评估读取正文](/Users/cr_weng/.codex/sessions/2026/12/01/rollout-2026-12-01T11-08-40-01a22f93-6b3a-7e10-ac0a-b99fffff8ae6.jsonl:984)
 
 | 四视角发现 | 对照判断与处理结果 |
 | --- | --- |
@@ -53,7 +53,7 @@
 
 ## 同快照小范围回测
 
-本次只走查自定义节点、质检、发货和关单。当前 PRD 与业务方案的 SHA-256 均匹配 v1.0 最后一轮。分别套用四视角可开发性检查和正式审查规则，并和历史报告对照。同一助手已知历史结论，存在提示偏差。本次结果用于形成候选检查项，不估算检出率，也不生成新的全量分数。 [输入指纹](../../pre-sales/chuangxin-production/docs/audits/prd-v1.0-2026-12-01-123025/source-snapshots.json)
+本次只走查自定义节点、质检、发货和关单。当前 PRD 与业务方案的 SHA-256 均匹配 v1.0 最后一轮。分别套用四视角可开发性检查和正式审查规则，并和历史报告对照。同一助手已知历史结论，存在提示偏差。本次结果用于形成候选检查项，不估算检出率，也不生成新的全量分数。 [输入指纹](../../post-sales/chuangxin-production/docs/audits/prd-v1.0-2026-12-01-123025/source-snapshots.json)
 
 | 场景 | 四视角可开发性检查 | 按正式审查规则的判断 |
 | --- | --- | --- |

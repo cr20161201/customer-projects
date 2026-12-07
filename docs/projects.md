@@ -13,7 +13,7 @@
 | [sweater-demo](../pre-sales/sweater-demo/) | pre-sales | Demo／局部原型，见项目资料 | 生命周期未重新验收 |
 | [ramatex-demo](../pre-sales/ramatex-demo/) | pre-sales | Demo／局部原型，见项目资料 | 生命周期未重新验收 |
 | [yidong-ecommerce](../pre-sales/yidong-ecommerce/) | pre-sales | Demo／局部原型，见项目资料 | 生命周期未重新验收 |
-| [chuangxin-production](../pre-sales/chuangxin-production/) | pre-sales | Demo／局部原型，见项目资料 | 生命周期未重新验收 |
+| [chuangxin-production](../post-sales/chuangxin-production/) | post-sales | Demo／局部原型，见项目资料 | 生命周期未重新验收 |
 | [vton-benchmark](../experiments/vton-benchmark/) | experiments | 评测／能力验证 | 生命周期未重新验收 |
 | [xmax-realtime-tryon-demo](../experiments/xmax-realtime-tryon-demo/) | experiments | 评测／能力验证 | 生命周期未重新验收 |
 | [assisted-selection-demo](../unclassified/assisted-selection-demo/) | unclassified | Demo／局部原型，见项目资料 | 生命周期未重新验收 |

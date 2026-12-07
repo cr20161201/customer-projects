@@ -15,15 +15,15 @@ export function FlowConfig({ nodes, data, update, log }) {
     [next[index], next[index + by]] = [next[index + by], next[index]];
     save(next);
   }
-  return <section className="cx-panel"><h1>节点配置</h1><p>当前配置用于新订单，已有订单沿用创建时的节点。</p>
-    <p><strong>开始</strong></p>{nodes.map((node, index) => <article className="cx-node" key={node.id}>
+  return <section className="cx-panel cx-flow-config"><h1>节点配置</h1><p>当前配置用于新订单，已有订单沿用创建时的节点。</p>
+    <p><strong>开始</strong></p>{nodes.map((node, index) => <article className="cx-node cx-config-node" key={node.id}><span className="cx-node-number">{String(index + 1).padStart(2, '0')}</span>
       <div className="cx-heading"><input aria-label="节点名称" defaultValue={node.name} onBlur={(e) => { if (e.target.value.trim() && e.target.value.trim() !== node.name) save(nodes.map((item) => item.id === node.id ? { ...item, name: e.target.value.trim() } : item)); }} />
         <div className="cx-actions"><button disabled={!index} onClick={() => move(index, -1)}>上移</button><button disabled={index === nodes.length - 1} onClick={() => move(index, 1)}>下移</button><button onClick={() => save(nodes.filter((row) => row.id !== node.id))}>删除</button></div></div>
-      <div className="cx-grid">
+      <details className="cx-node-settings"><summary><span>{node.roles.join('、') || '未配置角色'}</span><span>{node.people.length ? node.people.length + ' 位指定人员' : '未指定人员'}</span><span>{node.notify ? '消息已开启' : '消息关闭'}</span><b>配置授权</b></summary><div className="cx-grid">
         <label>角色<select multiple value={node.roles.filter((name) => data.roles.some((role) => role.name === name))} onChange={(e) => save(nodes.map((item) => item.id === node.id ? { ...item, roles: [...e.target.selectedOptions].map((o) => o.value) } : item))}>{data.roles.filter((role) => role.name !== '系统管理员').map((role) => <option key={role.name}>{role.name}</option>)}</select></label>
         <label>人员<select multiple value={node.people} onChange={(e) => save(nodes.map((item) => item.id === node.id ? { ...item, people: [...e.target.selectedOptions].map((o) => o.value) } : item))}>{data.employees.filter((employee) => employee.status === '在职').map((employee) => <option key={employee.id} value={employee.id}>{employee.name}</option>)}</select></label>
         <label><input type="checkbox" checked={node.notify} onChange={(e) => save(nodes.map((item) => item.id === node.id ? { ...item, notify: e.target.checked } : item))} /> 发送消息</label>
-      </div>
+      </div></details>
     </article>)}<p><strong>完成</strong></p>
     <form className="cx-actions" onSubmit={(e) => { e.preventDefault(); if (!name.trim()) return; save([...nodes, { id: fieldId(), name: name.trim(), scope: 'order', roles: [], people: [], notify: false }]); setName(''); }}>
       <input aria-label="新增节点名称" value={name} onChange={(e) => setName(e.target.value)} required /><button>添加普通节点</button>
@@ -33,12 +33,14 @@ export function FlowConfig({ nodes, data, update, log }) {
 
 export function RoleConfig({ data, update, log }) {
   const [name, setName] = useState('');
-  return <section className="cx-panel"><h1>角色与权限</h1>
-    {data.roles.map((role) => <article key={role.name} className="cx-node"><div className="cx-heading"><strong>{role.name}</strong>{role.name !== '系统管理员' && <button onClick={() => { if (window.confirm('确认删除此角色？')) { update('roles', (rows) => rows.filter((row) => row.name !== role.name)); log('删除角色', role.name); } }}>删除角色</button>}</div>
+  const [selected, setSelected] = useState('系统管理员');
+  const current = data.roles.some((role) => role.name === selected) ? selected : data.roles[0]?.name;
+  return <section className="cx-panel cx-role-page"><h1>角色与权限</h1><p>选择角色，查看和配置该角色的模块访问权限</p><div className="cx-role-layout"><nav className="cx-role-list" aria-label="角色列表">{data.roles.map((role) => <button key={role.name} aria-pressed={role.name === current} onClick={() => setSelected(role.name)}>{role.name}<small>{role.permissions.includes('all') ? '全部权限' : role.permissions.length + ' 项权限'}</small></button>)}</nav><div className="cx-role-content">
+    {data.roles.filter((role) => role.name === current).map((role) => <article key={role.name} className="cx-node"><div className="cx-heading"><strong>{role.name}</strong>{role.name !== '系统管理员' && <button onClick={() => { if (window.confirm('确认删除此角色？')) { update('roles', (rows) => rows.filter((row) => row.name !== role.name)); log('删除角色', role.name); } }}>删除角色</button>}</div>
       {role.name === '系统管理员' ? <p>固定角色 · 全部权限</p> : <div className="cx-checks">{Object.entries({ ...menuNames, editRestricted: '受限订单编辑' }).map(([key, label]) => <label key={key}><input type="checkbox" checked={role.permissions.includes(key)} onChange={(e) => { const checked = e.target.checked; update('roles', (rows) => rows.map((row) => row.name === role.name ? { ...row, permissions: checked ? [...row.permissions, key] : row.permissions.filter((perm) => perm !== key) } : row)); log('修改菜单权限', role.name); }} /> {label}</label>)}</div>}
     </article>)}
-    <form className="cx-actions" onSubmit={(e) => { e.preventDefault(); if (!name.trim() || data.roles.some((role) => role.name === name.trim())) return; update('roles', (rows) => [...rows, { name: name.trim(), permissions: [] }]); log('新建角色', name.trim()); setName(''); }}>
-      <input aria-label="角色名称" value={name} onChange={(e) => setName(e.target.value)} required /><button>新建角色</button>
+    </div></div><form className="cx-actions cx-form-footer" onSubmit={(e) => { e.preventDefault(); if (!name.trim() || data.roles.some((role) => role.name === name.trim())) return; update('roles', (rows) => [...rows, { name: name.trim(), permissions: [] }]); log('新建角色', name.trim()); setName(''); }}>
+      <input aria-label="角色名称" placeholder="输入新角色名称" value={name} onChange={(e) => setName(e.target.value)} required /><button>新建角色</button>
     </form>
   </section>;
 }
