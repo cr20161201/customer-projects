@@ -1,0 +1,4 @@
+interface:
+  display_name: "CR 沉淀与复盘"
+  short_description: "复盘项目与工具使用经验，组织改进待办，沉淀可复用能力并验证任务效率提升"
+  default_prompt: "使用 $cr-retro 盘点现有沉淀，复盘本次项目和工具使用，制定分阶段改进待办。"

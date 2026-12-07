@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "browser": "157.0.8103.81",
+  "checks": [
+    "gallery filters and reference thumbnails",
+    "draft filtering waits for apply, Enter applies, clear restores",
+    "card missing image, independent amount, selection and disabled",
+    "matrix preserves zero and retained quantity through rename and size changes",
+    "tag cancel and Escape discard draft; confirm applies; focus restores",
+    "assets keep duplicate IDs and permission prevents creation; explicit create fills back",
+    "failed save retains input; retry succeeds; guard cancellation and discard",
+    "all five themes and three density recipes affect actual computed controls",
+    "desktop and mobile layouts have no document overflow, dialogs stay visible",
+    "no browser JavaScript errors"
+  ],
+  "errors": []
+}

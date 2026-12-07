@@ -1,0 +1,4 @@
+interface:
+  display_name: "CR 的售前 Demo 助手"
+  short_description: "按 CR 的工作方式规划、制作、检查并交付客户 Demo"
+  default_prompt: "使用 $cr-demo 根据当前需求选择合适模式，完成售前 Demo 的规划、素材、实现或验收工作。"

@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-07",
+  "sources": [
+    {
+      "path": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/stripe/DESIGN.md",
+      "sha256": "8bc753c98e14d72c0804b64fb99a2b41fcb49bce2d18e339cbd6f24e4b453464",
+      "type": "third-party analysis"
+    },
+    {
+      "path": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/stripe/preview.html",
+      "sha256": "cefb87eb3499d7b6b95732c71b50002697ab17ab2c1966b501863d21e625bbfc",
+      "type": "third-party illustrative preview, not official screenshot"
+    },
+    {
+      "path": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/airbnb/DESIGN.md",
+      "sha256": "183342946944d6d8e8dced2e6115e4296464388fb75c6ad8a1d84a7f9a18cde1",
+      "type": "third-party analysis"
+    },
+    {
+      "path": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/airbnb/preview.html",
+      "sha256": "ef9c797ac124b71e87a526b27ca343721bc69142e10f20992d5defef1f516acb",
+      "type": "third-party illustrative preview, not official screenshot"
+    }
+  ],
+  "license": "THIRD-PARTY-LICENSE.txt"
+}

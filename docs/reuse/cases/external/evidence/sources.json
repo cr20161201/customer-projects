@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-07",
+  "method": "curl TLS verified; HTML text extraction, no rendered inspection",
+  "sources": [
+    {
+      "id": "carbon-table",
+      "url": "https://carbondesignsystem.com/components/data-table/usage/",
+      "status": "200",
+      "final_url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
+      "sha256": "092d15deb805e992001b3a29441a03dddd3e2b4eb652659e33850c4a6630a091",
+      "excerpt": "Data table | Carbon Design System\nCarbon Design System\nSearch\nEmployee login\nLogin\nFoundations\nIBM Brand Center\nIBM Design Language\nImplementation\nCarbon Design System\nCarbon for Cloud\nCarbon for IBM.com\nIBM Event Design\nIBM Workplace Design\nPractices\nEnterprise Design Thinking\nIBM Accessibility\nIBM Design for AI\nIBM Design Research\nIBM Experience Standards\nCommunity\nIBM Design\nSearch\nGetting started\nAbout Carbon\nDesigning\nOverview\nDesign resourc"
+    },
+    {
+      "id": "carbon-forms",
+      "url": "https://carbondesignsystem.com/patterns/forms-pattern/",
+      "status": "200",
+      "final_url": "https://www.carbondesignsystem.com/building-blocks/core/patterns/forms",
+      "sha256": "e12188c08ab26b52e138fd0b069b6784a426a5ecd34ccf73cf6f8291f28384ba",
+      "excerpt": "Forms | Carbon Design System\nCarbon Design System\nSearch\nEmployee login\nLogin\nFoundations\nIBM Brand Center\nIBM Design Language\nImplementation\nCarbon Design System\nCarbon for Cloud\nCarbon for IBM.com\nIBM Event Design\nIBM Workplace Design\nPractices\nEnterprise Design Thinking\nIBM Accessibility\nIBM Design for AI\nIBM Design Research\nIBM Experience Standards\nCommunity\nIBM Design\nSearch\nGetting started\nAbout Carbon\nDesigning\nOverview\nDesign resources\nDe"
+    },
+    {
+      "id": "govuk-question",
+      "url": "https://design-system.service.gov.uk/patterns/question-pages/",
+      "status": "200",
+      "final_url": "https://design-system.service.gov.uk/patterns/question-pages/",
+      "sha256": "14fbce63b5088daa9fb48bb2ce348d725e643acb5b7cc84a5023473d3b522e65",
+      "excerpt": "Question pages – GOV.UK Design System\nCookies on GOV.UK Design System\nWe’d like to use analytics cookies so we can understand how you use the Design System and make improvements.\nWe also use essential cookies to remember if you’ve accepted analytics cookies.\nAccept analytics cookies\nReject analytics cookies\nView cookies\nYou’ve accepted analytics cookies. You can\nchange your cookie settings\nat any time.\nHide cookie message\nYou’ve rejected analytic"
+    },
+    {
+      "id": "govuk-errors",
+      "url": "https://design-system.service.gov.uk/components/error-summary/",
+      "status": "200",
+      "final_url": "https://design-system.service.gov.uk/components/error-summary/",
+      "sha256": "9e831acc50cb3a99b2058e3cf8df06b3f71311900ac1103064eb3d39eee76014",
+      "excerpt": "Error summary – GOV.UK Design System\nCookies on GOV.UK Design System\nWe’d like to use analytics cookies so we can understand how you use the Design System and make improvements.\nWe also use essential cookies to remember if you’ve accepted analytics cookies.\nAccept analytics cookies\nReject analytics cookies\nView cookies\nYou’ve accepted analytics cookies. You can\nchange your cookie settings\nat any time.\nHide cookie message\nYou’ve rejected analytics"
+    },
+    {
+      "id": "spectrum",
+      "url": "https://spectrum.adobe.com/page/design-principles/",
+      "status": "404",
+      "final_url": "https://spectrum.adobe.com/page/design-principles/",
+      "sha256": "bb6ab9e75d10e2da786696fe47da4cf2cb1959409407666305455db894378a92",
+      "excerpt": "404\nhttps://main--author-kit--aemsites.aem.page/fragments/404"
+    }
+  ]
+}

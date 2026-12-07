@@ -1,0 +1,2104 @@
+{
+  "date": "2026-12-07",
+  "baseline": "31e7317 + 当前工作区；奥拼业务文档有并行修改，本轮未改",
+  "projects": [
+    {
+      "project": "奥拼",
+      "folder": "post-sales/oem-workbench",
+      "purpose": "业务工作台；多轮资料、数量矩阵、保存与追溯",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "post-sales/oem-workbench/docs/UI-DESIGN-SYSTEM.md",
+          "sha256": "442d4b38c45412ac52bbfd89d586bb83901b4d624b7d9fe990d2baa5722c3267",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## 页面框架"
+            },
+            {
+              "line": 10,
+              "text": "## 页面内容"
+            },
+            {
+              "line": 22,
+              "text": "## 控件"
+            },
+            {
+              "line": 29,
+              "text": "## 响应式"
+            },
+            {
+              "line": 36,
+              "text": "## 页面检查"
+            },
+            {
+              "line": 41,
+              "text": "## 报价列表"
+            },
+            {
+              "line": 47,
+              "text": "## 列表视觉层级（2026-12-04 确认）"
+            },
+            {
+              "line": 61,
+              "text": "## 编辑页操作与报价面板（2026-12-04 确认）"
+            },
+            {
+              "line": 71,
+              "text": "## 报价录入交互（2026-12-04 恢复确认）"
+            },
+            {
+              "line": 96,
+              "text": "## 业务列表搜索与筛选规范（2026-12-04 确认）"
+            }
+          ]
+        },
+        {
+          "path": "post-sales/oem-workbench/src/quotation.css",
+          "sha256": "d7b9519615518938892a376a875a387e29983cc022a1ecc4065fcdbbf20c202d",
+          "locators": []
+        },
+        {
+          "path": "post-sales/oem-workbench/src/quotationMatrix.js",
+          "sha256": "3c6f2b8973ddfdb4965837b4fc2af50f78714e34bcaeafef5f169699fea24b33",
+          "locators": [
+            {
+              "line": 1,
+              "text": "export const quoteSizePresets = ["
+            },
+            {
+              "line": 9,
+              "text": "function newQuoteColor(sizes) { return { name: '', sizes: sizes.map(size => ({size, quantity: null})) }; }"
+            },
+            {
+              "line": 12,
+              "text": "function quoteSizeKey(value) {"
+            },
+            {
+              "line": 19,
+              "text": "export function parseQuoteSizes(value) {"
+            },
+            {
+              "line": 46,
+              "text": "export function existingQuoteSizes(draft) {"
+            },
+            {
+              "line": 52,
+              "text": "export function syncQuoteSizeRows(draft, sizes) {"
+            },
+            {
+              "line": 64,
+              "text": "export function updateQuoteColors(previous, names, sizes) {"
+            }
+          ]
+        },
+        {
+          "path": "post-sales/oem-workbench/src/sampleProjectModel.js",
+          "sha256": "1c20db6d830db3a87d6af6acf2e1d9dedb66240d23fe76cd80e2a5f2d87c4aa4",
+          "locators": [
+            {
+              "line": 1,
+              "text": "export const SAMPLE_WORKS = ["
+            },
+            {
+              "line": 10,
+              "text": "export function createSampleRound(index, sourceRound = null, idFactory = prefix => `${prefix}-${Date.now()}`) {"
+            },
+            {
+              "line": 35,
+              "text": "export function createSampleProject({ id, name, customer, createdFrom = 'manual', quoteId = '', quoteNumber = '', styleId = '', styleNumber = '', photo = '', id"
+            },
+            {
+              "line": 55,
+              "text": "export function roundProgress(round) {"
+            },
+            {
+              "line": 61,
+              "text": "export function projectProgress(project) {"
+            },
+            {
+              "line": 68,
+              "text": "export function markPreproductionSample(project, roundId, at = new Date().toISOString()) {"
+            },
+            {
+              "line": 81,
+              "text": "export function sampleRecord(project, round) {"
+            },
+            {
+              "line": 102,
+              "text": "export function normalizeSampleProject(project, idFactory = prefix => `${prefix}-${Date.now()}`) {"
+            }
+          ]
+        },
+        {
+          "path": "post-sales/oem-workbench/src/localPersistence.js",
+          "sha256": "f3e40d095edb03bd1d6d6947300a68c6e0b021283df21081d3003fe0dd4ace5e",
+          "locators": [
+            {
+              "line": 6,
+              "text": "export async function openLocalPersistence() {"
+            },
+            {
+              "line": 19,
+              "text": "export function persistLocalState(snapshot) {"
+            }
+          ]
+        },
+        {
+          "path": "post-sales/oem-workbench/src/MaterialNameInput.js",
+          "sha256": "c5190022b98d42978e0d02e0f72d28cce3c2e73a29d9266f7ff0f369396d4347",
+          "locators": []
+        }
+      ]
+    },
+    {
+      "project": "逸动",
+      "folder": "pre-sales/yidong-ecommerce",
+      "purpose": "黑白商品图录；渠道交易与确认触发",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "pre-sales/yidong-ecommerce/DESIGN.md",
+          "sha256": "791c3ed48c6a2176235b11eabf5bebcf32f2e58aa63dc99ca8a41d71e4515c96",
+          "locators": []
+        },
+        {
+          "path": "pre-sales/yidong-ecommerce/README.md",
+          "sha256": "c1fda5b430f1637827428abd46b4bf682e6b7dd6e9ad5ff6ae9cdd89fa753c62",
+          "locators": [
+            {
+              "line": 5,
+              "text": "## 打开"
+            },
+            {
+              "line": 21,
+              "text": "## 目录"
+            },
+            {
+              "line": 30,
+              "text": "## 业务方案配图版 · 2026-12-01"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/yidong-ecommerce/docs/PROJECT-BUSINESS-EVALUATION.md",
+          "sha256": "ae5becc2bc95cd92427b73721bcca806986278768df0d0bd113c95f92cd4c9cc",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## 1. 项目目标与系统边界"
+            },
+            {
+              "line": 44,
+              "text": "## 2. 核心业务流程"
+            },
+            {
+              "line": 90,
+              "text": "## 3. 开发模块清单"
+            },
+            {
+              "line": 116,
+              "text": "## 4. 模块功能说明"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/yidong-ecommerce/js/storefront-config.js",
+          "sha256": "d92e1b66be96a6add15e333055510f4422130341df71fc5b00ff1f791d431f68",
+          "locators": [
+            {
+              "line": 12,
+              "text": "function shopText(o,k){return lang==='en'?(o[k+'En']||o[k]||''):(o[k]||'')}"
+            },
+            {
+              "line": 13,
+              "text": "function catLink(name){return '#catalog'+(name?'?cat='+encodeURIComponent(name):'')}"
+            },
+            {
+              "line": 14,
+              "text": "function liveCategories(){return shopCategories.filter(c=>c.active).sort((a,b)=>a.sort-b.sort)}"
+            },
+            {
+              "line": 15,
+              "text": "function refreshShopNavigation(){let nav=document.querySelector('header nav');if(nav)nav.innerHTML=shopNavigation.filter(n=>n.active&&(!n.category||shopCategori"
+            },
+            {
+              "line": 29,
+              "text": "function bannerSource(){return lang==='en'?(shopHome.bannerEn||'assets/home-banner-en.png'):(shopHome.bannerZh||'assets/home-banner-zh.png')}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "创新",
+      "folder": "post-sales/chuangxin-production",
+      "purpose": "深绿生产协同工作台；可配置节点与系统节点",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "post-sales/chuangxin-production/src/styles.css",
+          "sha256": "6065c110bb2e737492188a5311cd684fb3fa37e699b39afb23e2a10614b8230d",
+          "locators": [
+            {
+              "line": 3,
+              "text": ":root {"
+            }
+          ]
+        },
+        {
+          "path": "post-sales/chuangxin-production/src/workflow.js",
+          "sha256": "d36b953a7c27102ddcceedefe5840fe1493ebd8d08fd45f5ff2fc31adb7fd5f8",
+          "locators": [
+            {
+              "line": 1,
+              "text": "export const QUALITY_ID = 'NODE-05';"
+            },
+            {
+              "line": 2,
+              "text": "export const isQualityNode = (node) => node.id === QUALITY_ID || node.system === 'quality';"
+            },
+            {
+              "line": 4,
+              "text": "export function normalizeWorkflow(data) {"
+            }
+          ]
+        },
+        {
+          "path": "post-sales/chuangxin-production/docs/BUSINESS-FLOW.md",
+          "sha256": "1cebd064d50606822a6baa698a7efd42e83ed42f3da5974d4263782b14c7e883",
+          "locators": [
+            {
+              "line": 5,
+              "text": "## 项目概览"
+            },
+            {
+              "line": 13,
+              "text": "## 1. 角色与职责"
+            },
+            {
+              "line": 26,
+              "text": "## 2. 基础维护"
+            },
+            {
+              "line": 83,
+              "text": "## 3. 订单流程与节点处理"
+            },
+            {
+              "line": 187,
+              "text": "## 4. 客户分享与查看"
+            },
+            {
+              "line": 191,
+              "text": "## 5. 资料与单据样本"
+            },
+            {
+              "line": 198,
+              "text": "## 6. 异常处理"
+            },
+            {
+              "line": 207,
+              "text": "## 7. 业务确认范围"
+            },
+            {
+              "line": 225,
+              "text": "## 附录：业务字段确认表"
+            }
+          ]
+        },
+        {
+          "path": "post-sales/chuangxin-production/src/DemoWorkspace.jsx",
+          "sha256": "2d7c3654ba8f193f7f074da3c07e7ef5ad2feba984c331d523b124ff337e0674",
+          "locators": [
+            {
+              "line": 8,
+              "text": "function Field({ label, children }) {"
+            },
+            {
+              "line": 13,
+              "text": "function Action({ children, ...props }) {"
+            },
+            {
+              "line": 17,
+              "text": "function OrderForm({ order, data, actor, restricted, canEditLimited, onSave, onCancel }) {"
+            },
+            {
+              "line": 70,
+              "text": "function imagePreview(file) {"
+            },
+            {
+              "line": 91,
+              "text": "function Inspection({ order, line, actor, mobile, editable, onSave, onClose }) {"
+            },
+            {
+              "line": 138,
+              "text": "function Shipping({ order, onSave, onClose }) {"
+            },
+            {
+              "line": 171,
+              "text": "function PrintOrder({ order, factory, onPrint, onClose }) {"
+            },
+            {
+              "line": 182,
+              "text": "export function OrderWork({ order, data, actor, mobile = false, mobileMode, save, onBack, log, scannedFactory }) {"
+            },
+            {
+              "line": 297,
+              "text": "export function Orders({ data, actor, save, log, mode, Scanner, initialOrder }) {"
+            },
+            {
+              "line": 327,
+              "text": "function publicStages(order) {"
+            },
+            {
+              "line": 350,
+              "text": "export function CustomerProgress({ order }) {"
+            },
+            {
+              "line": 375,
+              "text": "export function MiniProgram({ data, save, log, Scanner, bind, unbind }) {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "代客选品",
+      "folder": "unclassified/assisted-selection-demo",
+      "purpose": "宿主系统分析页、移动连续录入；聚合、下钻与导出",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "unclassified/assisted-selection-demo/DESIGN.md",
+          "sha256": "3aff413b1328e623f247c240efa9b8b5bc7f42760c41a0296d9b626f574403ad",
+          "locators": [
+            {
+              "line": 22,
+              "text": "## 修改内容：直接录入"
+            }
+          ]
+        },
+        {
+          "path": "unclassified/assisted-selection-demo/app.js",
+          "sha256": "20779da04d9b8fb9902684babe29441376326ae00b072f2d17fe19068150c0b9",
+          "locators": [
+            {
+              "line": 21,
+              "text": "function firstScheme(){let n=editing.modificationGroups.find(n=>(n.groupId||n.id)===groupEditorId);if(!n){n={id:crypto.randomUUID(),groupId:groupEditorId,catego"
+            },
+            {
+              "line": 22,
+              "text": "function markSaved(full=false){"
+            },
+            {
+              "line": 30,
+              "text": "function removeModification(id){"
+            },
+            {
+              "line": 39,
+              "text": "function commitSchemePart(key,value){firstScheme()[key]=structuredClone(value);if(schemeDrafts[groupEditorId])schemeDrafts[groupEditorId][key]=structuredClone(v"
+            },
+            {
+              "line": 40,
+              "text": "function groupDirty(){captureNote();const saved=schemeSnapshot?.modificationGroups.find(n=>(n.groupId||n.id)===groupEditorId);return JSON.stringify(schemeData(n"
+            },
+            {
+              "line": 41,
+              "text": "function confirmDiscard(changed){return !changed||confirm('有未保存的修改，退出后将丢弃。确定退出？');}"
+            },
+            {
+              "line": 45,
+              "text": "function notify(message) { $('#toast').textContent = message; $('#toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').hi"
+            },
+            {
+              "line": 46,
+              "text": "function render() {"
+            },
+            {
+              "line": 50,
+              "text": "function footer(text,action){return `<div class=\"sheet-footer\"><button class=\"primary\" data-action=\"${action}\">${text}</button><div class=\"home-indicator\"></div"
+            },
+            {
+              "line": 51,
+              "text": "function show(content, simple=false, label='编辑选品') {"
+            },
+            {
+              "line": 54,
+              "text": "function close(force=false){ if(editing&&!force){if($('#remark'))captureQuote();if(!confirmDiscard(quoteState()!==quoteBaseline))return;} $('#overlay').hidden=t"
+            },
+            {
+              "line": 55,
+              "text": "function simple(title,body,button,action){show(`<div class=\"sheet-content\"><div class=\"simple-heading\"><h2>${title}</h2><button class=\"close\" aria-label=\"关闭\" da"
+            },
+            {
+              "line": 56,
+              "text": "function edit(id, resume=false) {"
+            },
+            {
+              "line": 67,
+              "text": "function groupOverview(product,readOnly=false){"
+            },
+            {
+              "line": 83,
+              "text": "function schemePhotoTarget(){"
+            },
+            {
+              "line": 87,
+              "text": "function renderProductPhotos(){"
+            },
+            {
+              "line": 93,
+              "text": "function orderSuggestions(){"
+            },
+            {
+              "line": 98,
+              "text": "function captureQuote(){"
+            },
+            {
+              "line": 102,
+              "text": "function openAdvice(){"
+            },
+            {
+              "line": 105,
+              "text": "function modificationCard(n,index){"
+            },
+            {
+              "line": 109,
+              "text": "function modificationList(items,id){"
+            },
+            {
+              "line": 114,
+              "text": "function openGroupEditor(groupId){"
+            },
+            {
+              "line": 123,
+              "text": "function openGroupList(){"
+            },
+            {
+              "line": 127,
+              "text": "function addDeleteFooter(label,action,id){"
+            },
+            {
+              "line": 135,
+              "text": "function showAdvice(title,body,button,action){"
+            },
+            {
+              "line": 140,
+              "text": "function returnToQuote(){"
+            },
+            {
+              "line": 145,
+              "text": "function adviceSummary(){"
+            },
+            {
+              "line": 151,
+              "text": "function requestAdviceAction(action){"
+            },
+            {
+              "line": 155,
+              "text": "function mountPopup(content,kind){"
+            },
+            {
+              "line": 165,
+              "text": "function dismissPopup(){"
+            },
+            {
+              "line": 174,
+              "text": "function showDiscardDialog(returning){"
+            },
+            {
+              "line": 178,
+              "text": "function openVoice(){"
+            },
+            {
+              "line": 194,
+              "text": "function openTagPicker(){"
+            },
+            {
+              "line": 199,
+              "text": "function renderTagOptions(){"
+            },
+            {
+              "line": 205,
+              "text": "function commitTags(){"
+            }
+          ]
+        },
+        {
+          "path": "unclassified/assisted-selection-demo/ANALYTICS.md",
+          "sha256": "e252894e575e7abde95f0dd35bf85dc9efefb2509c7fef4bbd2450ec0f5ca15e",
+          "locators": [
+            {
+              "line": 5,
+              "text": "## 打样统计"
+            },
+            {
+              "line": 17,
+              "text": "## 修改与颜色"
+            },
+            {
+              "line": 25,
+              "text": "## 导出源数据"
+            },
+            {
+              "line": 35,
+              "text": "## 演示边界"
+            },
+            {
+              "line": 41,
+              "text": "## 本轮需求与证据（2026-10-20）"
+            },
+            {
+              "line": 51,
+              "text": "## 导出分析表格"
+            }
+          ]
+        },
+        {
+          "path": "unclassified/assisted-selection-demo/source-export.js",
+          "sha256": "cc305bd85b9281c317a877418f8811cd589e4e94e29aa80ac3136fc625711cc5",
+          "locators": [
+            {
+              "line": 4,
+              "text": "function column(n){let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s;}"
+            },
+            {
+              "line": 6,
+              "text": "function crc32(bytes){let crc=0xffffffff;for(const b of bytes)crc=crcTable[(crc^b)&255]^(crc>>>8);return (crc^0xffffffff)>>>0;}"
+            },
+            {
+              "line": 7,
+              "text": "function header(size,fields){const bytes=new Uint8Array(size),v=new DataView(bytes.buffer);for(const [offset,value,length] of fields)length===2?v.setUint16(offs"
+            },
+            {
+              "line": 8,
+              "text": "function zip(files){const parts=[],directory=[];let offset=0,centralSize=0;for(const [path,content] of Object.entries(files)){"
+            },
+            {
+              "line": 15,
+              "text": "function workbook(rows,title,images=[]){"
+            },
+            {
+              "line": 36,
+              "text": "async function download(rows,title,kind='源数据'){if(rows.length<2)return false;const images=[],cache=new Map();for(let row=1;row<rows.length;row++)for(let col=0;c"
+            }
+          ]
+        },
+        {
+          "path": "unclassified/assisted-selection-demo/analytics.css",
+          "sha256": "ea500be88690e2eee3351ee9d398c057a8cab039d6aa9a132a5edcd950879c88",
+          "locators": []
+        }
+      ]
+    },
+    {
+      "project": "Ramatex",
+      "folder": "pre-sales/ramatex-demo",
+      "purpose": "深蓝紫色品牌展示；公开空间与品牌空间",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "pre-sales/ramatex-demo/视觉规范.md",
+          "sha256": "e13f36c75e2a09368c219db06009fd3cadb91aa9834262436c690cefe10fa7ac",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## 1. 设计方向"
+            },
+            {
+              "line": 18,
+              "text": "## 2. 视觉原则"
+            },
+            {
+              "line": 29,
+              "text": "## 3. 色彩建议"
+            },
+            {
+              "line": 53,
+              "text": "## 4. 字体建议"
+            },
+            {
+              "line": 64,
+              "text": "## 5. 字号层级"
+            },
+            {
+              "line": 94,
+              "text": "## 6. 布局规范"
+            },
+            {
+              "line": 120,
+              "text": "## 7. 组件规范"
+            },
+            {
+              "line": 242,
+              "text": "## 8. 图片规范"
+            },
+            {
+              "line": 267,
+              "text": "## 9. 动效规范"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/ramatex-demo/styles.css",
+          "sha256": "4a2eb600ebc402b6fef8487ea4155f7d2dd392bfff8d8883be34d0315fa6052f",
+          "locators": [
+            {
+              "line": 1,
+              "text": ":root {"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/ramatex-demo/README.md",
+          "sha256": "787fa37d99865c5e24caa0b514d8b8274fad2dfd0b6f3db694a5d5a7b1a0b9e9",
+          "locators": [
+            {
+              "line": 10,
+              "text": "## 目录结构"
+            },
+            {
+              "line": 30,
+              "text": "## 后续代码入口建议"
+            },
+            {
+              "line": 57,
+              "text": "## 当前边界"
+            },
+            {
+              "line": 84,
+              "text": "## 文档阅读顺序"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/ramatex-demo/客户功能核对清单.md",
+          "sha256": "d81384ca7e1e463ebd6fad6f6f4702a26d3ddcc21577f3e2795aa9045d35fa94",
+          "locators": [
+            {
+              "line": 6,
+              "text": "## 1. 基础规则"
+            },
+            {
+              "line": 17,
+              "text": "## 2. 前台最简功能"
+            },
+            {
+              "line": 43,
+              "text": "## 3. 后台最简功能"
+            },
+            {
+              "line": 70,
+              "text": "## 4. 定制配置最简规则"
+            },
+            {
+              "line": 80,
+              "text": "## 5. 不纳入最简范围"
+            },
+            {
+              "line": 95,
+              "text": "## 6. 需要客户确认的问题"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "帽子",
+      "folder": "pre-sales/hat-demo",
+      "purpose": "绿色商品与定制工作区；受限配置与阶梯价",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "pre-sales/hat-demo/shared.css",
+          "sha256": "a9e96232eccfd51c96bcb2807f12de3bee129c95c26c7ebf1d97fc3bcfdf3952",
+          "locators": [
+            {
+              "line": 1,
+              "text": ":root {"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/hat-demo/shop.js",
+          "sha256": "8459fa7d8ff15cb4c7f06ffda4fb6b899cf91fbfa8bd92cd29963b4a929b903c",
+          "locators": [
+            {
+              "line": 48,
+              "text": "function routeView() {"
+            },
+            {
+              "line": 52,
+              "text": "function navigate(view) {"
+            },
+            {
+              "line": 56,
+              "text": "function productById(id) {"
+            },
+            {
+              "line": 60,
+              "text": "function currentProduct() {"
+            },
+            {
+              "line": 64,
+              "text": "function tierFor(qty) {"
+            },
+            {
+              "line": 68,
+              "text": "function craftPrice() {"
+            },
+            {
+              "line": 78,
+              "text": "function totalQuantity() {"
+            },
+            {
+              "line": 82,
+              "text": "function unitPrice(product = currentProduct()) {"
+            },
+            {
+              "line": 87,
+              "text": "function orderTotal(product = currentProduct()) {"
+            },
+            {
+              "line": 91,
+              "text": "function activePlan() {"
+            },
+            {
+              "line": 95,
+              "text": "function planTotal(plan) {"
+            },
+            {
+              "line": 99,
+              "text": "function render() {"
+            },
+            {
+              "line": 109,
+              "text": "function renderShopHeader() {"
+            },
+            {
+              "line": 147,
+              "text": "function renderShopView() {"
+            },
+            {
+              "line": 158,
+              "text": "function renderHome() {"
+            },
+            {
+              "line": 189,
+              "text": "function infoPanel(title, rows) {"
+            },
+            {
+              "line": 193,
+              "text": "function renderPopular() {"
+            },
+            {
+              "line": 208,
+              "text": "function fakeSelect(label, options) {"
+            },
+            {
+              "line": 212,
+              "text": "function renderProducts() {"
+            },
+            {
+              "line": 233,
+              "text": "function filterGroup(title, items) {"
+            },
+            {
+              "line": 237,
+              "text": "function renderProductCard(product) {"
+            },
+            {
+              "line": 256,
+              "text": "function renderProductDetail() {"
+            },
+            {
+              "line": 289,
+              "text": "function renderDetailTabs(product) {"
+            },
+            {
+              "line": 304,
+              "text": "function renderDetailTabContent(product) {"
+            },
+            {
+              "line": 314,
+              "text": "function renderProductIntro(product) {"
+            },
+            {
+              "line": 333,
+              "text": "function renderCustomizationInfo(product) {"
+            },
+            {
+              "line": 361,
+              "text": "function ruleRow(label, value) {"
+            },
+            {
+              "line": 365,
+              "text": "function renderReviewDetail() {"
+            },
+            {
+              "line": 391,
+              "text": "function ratingBar(label, value) {"
+            },
+            {
+              "line": 395,
+              "text": "function renderCustomizer() {"
+            },
+            {
+              "line": 408,
+              "text": "function renderHatStep() {"
+            },
+            {
+              "line": 431,
+              "text": "function specGroup(title, key, options) {"
+            },
+            {
+              "line": 441,
+              "text": "function renderDetailStep(product) {"
+            },
+            {
+              "line": 464,
+              "text": "function renderPlanPreviewList(product) {"
+            },
+            {
+              "line": 483,
+              "text": "function planPreviewSummary(plan) {"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/hat-demo/hat-config.js",
+          "sha256": "c322beb82a401d3c08f0e7a23dedf34bfb48ca8862234fe52dbf7fb985f259fa",
+          "locators": []
+        },
+        {
+          "path": "pre-sales/hat-demo/产品方案.md",
+          "sha256": "8de86d0797becdf2b6c5c01f65d0778c2961b093bf7fe9df13d1b2afdb664512",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## 一、产品方案"
+            },
+            {
+              "line": 544,
+              "text": "## 二、设计方案"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "球服",
+      "folder": "pre-sales/jersey-demo",
+      "purpose": "黑白定制电商；成品与白板分流、团队数量",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "pre-sales/jersey-demo/styles.css",
+          "sha256": "d9552403ef354dde98ef3f18ed659a6ab5f3ced226daf1dd1f4bd8a8f04d29a4",
+          "locators": [
+            {
+              "line": 1,
+              "text": ":root {"
+            },
+            {
+              "line": 1093,
+              "text": ":root {"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/jersey-demo/app.js",
+          "sha256": "5140d7aa45924f587e5cea54938b377a72c45efdce27495162742dcb0a8f3dca",
+          "locators": [
+            {
+              "line": 221,
+              "text": "function getJersey(id = state.selectedJerseyId) {"
+            },
+            {
+              "line": 225,
+              "text": "function getRule(jerseyId) {"
+            },
+            {
+              "line": 229,
+              "text": "function getTeam(id) {"
+            },
+            {
+              "line": 233,
+              "text": "function getSelectedPlayer(jersey) {"
+            },
+            {
+              "line": 239,
+              "text": "function defaultDesign(jersey) {"
+            },
+            {
+              "line": 264,
+              "text": "function ensureDesign(jerseyId = state.selectedJerseyId) {"
+            },
+            {
+              "line": 273,
+              "text": "function money(value) {"
+            },
+            {
+              "line": 277,
+              "text": "function productTypeLabel(type) {"
+            },
+            {
+              "line": 282,
+              "text": "function positionLabel(position) {"
+            },
+            {
+              "line": 286,
+              "text": "function fabricLabel(value) {"
+            },
+            {
+              "line": 290,
+              "text": "function patternLabel(value) {"
+            },
+            {
+              "line": 294,
+              "text": "function printTypeLabel(value) {"
+            },
+            {
+              "line": 298,
+              "text": "function patternStyle(pattern, primary, secondary) {"
+            },
+            {
+              "line": 305,
+              "text": "function currentColors(jersey, design = state.design) {"
+            },
+            {
+              "line": 315,
+              "text": "function designUnitExtra(design = state.design) {"
+            },
+            {
+              "line": 328,
+              "text": "function unitPrice() {"
+            },
+            {
+              "line": 333,
+              "text": "function totalQuantity() {"
+            },
+            {
+              "line": 337,
+              "text": "function totalPrice() {"
+            },
+            {
+              "line": 341,
+              "text": "function jerseyVisual(jersey, design = null, options = {}) {"
+            },
+            {
+              "line": 360,
+              "text": "function escapeHtml(value) {"
+            },
+            {
+              "line": 369,
+              "text": "function layout(content) {"
+            },
+            {
+              "line": 408,
+              "text": "function navLink(href, label, active) {"
+            },
+            {
+              "line": 412,
+              "text": "function customMegaMenu() {"
+            },
+            {
+              "line": 420,
+              "text": "function megaColumn(title, href, items) {"
+            },
+            {
+              "line": 429,
+              "text": "function pageHeader(eyebrow, title, sub, action = \"\") {"
+            },
+            {
+              "line": 441,
+              "text": "function renderHome() {"
+            },
+            {
+              "line": 477,
+              "text": "function homeTile(title, text, href, jersey) {"
+            },
+            {
+              "line": 486,
+              "text": "function renderList() {"
+            },
+            {
+              "line": 577,
+              "text": "function renderDetail(id) {"
+            },
+            {
+              "line": 608,
+              "text": "function renderReplicaDetail(id) {"
+            },
+            {
+              "line": 663,
+              "text": "function spec(label, value) {"
+            },
+            {
+              "line": 667,
+              "text": "function productPhoto(jersey, large = false) {"
+            },
+            {
+              "line": 671,
+              "text": "function renderDesigner(id) {"
+            },
+            {
+              "line": 802,
+              "text": "function toolTabButton(value, label, active) {"
+            },
+            {
+              "line": 806,
+              "text": "function infoTabButton(value, label, active) {"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/jersey-demo/development-plan.md",
+          "sha256": "a3c5e83f594b5153583a170cf6785ca614f32345e122435f658e3d454a84640f",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## 1. 项目目标"
+            },
+            {
+              "line": 14,
+              "text": "## 2. 核心页面"
+            },
+            {
+              "line": 211,
+              "text": "## 3. 推荐技术方案"
+            },
+            {
+              "line": 233,
+              "text": "## 4. 路由设计"
+            },
+            {
+              "line": 245,
+              "text": "## 5. 基础数据结构"
+            },
+            {
+              "line": 390,
+              "text": "## 6. 页面开发顺序"
+            },
+            {
+              "line": 468,
+              "text": "## 7. 价格规则"
+            },
+            {
+              "line": 486,
+              "text": "## 8. 视觉方向"
+            },
+            {
+              "line": 503,
+              "text": "## 9. 简单版设计规范"
+            },
+            {
+              "line": 666,
+              "text": "## 10. DEMO 边界"
+            },
+            {
+              "line": 690,
+              "text": "## 11. 最小可演示流程"
+            },
+            {
+              "line": 702,
+              "text": "## 12. 初步工期拆分"
+            },
+            {
+              "line": 711,
+              "text": "## 13. 验收清单"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "UQCN",
+      "folder": "pre-sales/UQCN-demo",
+      "purpose": "红色强调内容工作台；任务篮、审核与导出方案",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "pre-sales/UQCN-demo/styles.css",
+          "sha256": "e2b0f17c0fa96a1867d84124498a74630a00e8b925398a9c4614ab4fc78a1b4a",
+          "locators": [
+            {
+              "line": 1,
+              "text": ":root {"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/UQCN-demo/app.js",
+          "sha256": "f6f0d732932ae874a645899bb07bd998bbb448fa81f2a1bfe2dc4650acf15a25",
+          "locators": [
+            {
+              "line": 252,
+              "text": "function render() {"
+            },
+            {
+              "line": 264,
+              "text": "function renderTopbar() {"
+            },
+            {
+              "line": 291,
+              "text": "function renderHome() {"
+            },
+            {
+              "line": 306,
+              "text": "function entryCard(view, title, desc, action) {"
+            },
+            {
+              "line": 317,
+              "text": "function renderOperator() {"
+            },
+            {
+              "line": 336,
+              "text": "function renderSideNav(scope, title, subtitle, items) {"
+            },
+            {
+              "line": 369,
+              "text": "function brandLogo(className = \"\") {"
+            },
+            {
+              "line": 373,
+              "text": "function renderAccountMenu(placement = \"top\") {"
+            },
+            {
+              "line": 386,
+              "text": "function sideButton(key, value, label, icon = \"\") {"
+            },
+            {
+              "line": 395,
+              "text": "function navIcon(name) {"
+            },
+            {
+              "line": 414,
+              "text": "function renderStyleLibrary() {"
+            },
+            {
+              "line": 449,
+              "text": "function renderStyleGrid() {"
+            },
+            {
+              "line": 458,
+              "text": "function renderStyleList() {"
+            },
+            {
+              "line": 469,
+              "text": "function emptyStyles() {"
+            },
+            {
+              "line": 477,
+              "text": "function styleCard(product) {"
+            },
+            {
+              "line": 499,
+              "text": "function filteredProducts() {"
+            },
+            {
+              "line": 512,
+              "text": "function assetSummary(product) {"
+            },
+            {
+              "line": 532,
+              "text": "function renderStyleContentHome() {"
+            },
+            {
+              "line": 601,
+              "text": "function renderAiCreateDrawer() {"
+            },
+            {
+              "line": 626,
+              "text": "function renderAiTargetBlock(selected, fromStyle) {"
+            },
+            {
+              "line": 648,
+              "text": "function renderAiTypeSelect(tools, currentTool) {"
+            },
+            {
+              "line": 671,
+              "text": "function renderAiCreateFields(tool, selected) {"
+            },
+            {
+              "line": 678,
+              "text": "function renderAiField(field, selected) {"
+            },
+            {
+              "line": 700,
+              "text": "function renderAiParamFields(params, selected) {"
+            },
+            {
+              "line": 704,
+              "text": "function shouldShowAiField(field) {"
+            },
+            {
+              "line": 709,
+              "text": "function aiParamValue(label, fallback) {"
+            },
+            {
+              "line": 714,
+              "text": "function aiParamKey(label) {"
+            },
+            {
+              "line": 718,
+              "text": "function formatAiValue(value, selected) {"
+            },
+            {
+              "line": 722,
+              "text": "function renderAiChoiceField(label, options, defaultValue, multiple = false) {"
+            },
+            {
+              "line": 736,
+              "text": "function renderAiInput(label, value) {"
+            },
+            {
+              "line": 744,
+              "text": "function renderAiSelectField(label, options, defaultValue) {"
+            },
+            {
+              "line": 754,
+              "text": "function renderAiTextArea(label, value) {"
+            },
+            {
+              "line": 762,
+              "text": "function renderAiSizeInput(label, width, height) {"
+            },
+            {
+              "line": 773,
+              "text": "function renderAiColorField(label, options, defaultValue = []) {"
+            },
+            {
+              "line": 789,
+              "text": "function renderAiActionField(label, action) {"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/UQCN-demo/产品方案.md",
+          "sha256": "0aaa5216aadc8088800be549187b44bcdc4773b1c65dfc5cfacdbccc23ca4414",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## 目标定位"
+            },
+            {
+              "line": 29,
+              "text": "## 总体结构"
+            },
+            {
+              "line": 53,
+              "text": "## 一句话方案"
+            },
+            {
+              "line": 59,
+              "text": "## 入口设计"
+            },
+            {
+              "line": 76,
+              "text": "## 1. 运营端 AI 工具"
+            },
+            {
+              "line": 167,
+              "text": "## 运营端核心 AI 能力"
+            },
+            {
+              "line": 224,
+              "text": "## 任务篮机制"
+            },
+            {
+              "line": 309,
+              "text": "## 批量生成策略"
+            },
+            {
+              "line": 376,
+              "text": "## 审核规则"
+            },
+            {
+              "line": 418,
+              "text": "## 素材包导出"
+            },
+            {
+              "line": 459,
+              "text": "## 2. B 端团定设计工具"
+            },
+            {
+              "line": 536,
+              "text": "## 3. AI 运营管理后台"
+            },
+            {
+              "line": 654,
+              "text": "## 推荐售前演示路径"
+            },
+            {
+              "line": 672,
+              "text": "## 第一版实现边界"
+            },
+            {
+              "line": 704,
+              "text": "## 关键产品判断"
+            },
+            {
+              "line": 743,
+              "text": "## 后续待确认"
+            },
+            {
+              "line": 751,
+              "text": "## 运营端结构修订记录"
+            },
+            {
+              "line": 1237,
+              "text": "## 最新界面调整记录"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "AI Fashion",
+      "folder": "pre-sales/ai-fashion-demo",
+      "purpose": "灰白时装图录；Looks与Items、多角色内容组织",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "pre-sales/ai-fashion-demo/设计规范.md",
+          "sha256": "ee6044f36876cb2b21f284309807c815ec17600f26b9e897080f27be39686753",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## 1. 设计方向"
+            },
+            {
+              "line": 18,
+              "text": "## 2. 跨端设计原则"
+            },
+            {
+              "line": 35,
+              "text": "## 3. 色彩"
+            },
+            {
+              "line": 65,
+              "text": "## 4. 字体"
+            },
+            {
+              "line": 100,
+              "text": "## 5. APP 移动端规范"
+            },
+            {
+              "line": 170,
+              "text": "## 6. PC 后台规范"
+            },
+            {
+              "line": 307,
+              "text": "## 7. 图片规范"
+            },
+            {
+              "line": 334,
+              "text": "## 8. 组件规范"
+            },
+            {
+              "line": 407,
+              "text": "## 9. 响应式规则"
+            },
+            {
+              "line": 431,
+              "text": "## 10. 交互状态"
+            },
+            {
+              "line": 458,
+              "text": "## 11. 不使用的风格"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/ai-fashion-demo/styles.css",
+          "sha256": "03a36cc091c865fb1cce58f7dbc7c40b400591309dba846449ac5d77e0993c66",
+          "locators": [
+            {
+              "line": 1,
+              "text": ":root {"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/ai-fashion-demo/产品方案.md",
+          "sha256": "7f4e8265525bb398cb6f9b4130d1372a952e28bf8f42110e6a89656090531ec3",
+          "locators": [
+            {
+              "line": 2,
+              "text": "## 1. 项目定位"
+            },
+            {
+              "line": 18,
+              "text": "## 2. 核心角色"
+            },
+            {
+              "line": 60,
+              "text": "## 3. 用户端 APP 流程"
+            },
+            {
+              "line": 193,
+              "text": "## 4. Look 与 Item 详情页"
+            },
+            {
+              "line": 232,
+              "text": "## 5. AI Styling / Try-on 核心流程"
+            },
+            {
+              "line": 357,
+              "text": "## 6. 图片资产规则"
+            },
+            {
+              "line": 373,
+              "text": "## 7. 后台范围"
+            },
+            {
+              "line": 424,
+              "text": "## 8. 款式状态"
+            },
+            {
+              "line": 449,
+              "text": "## 9. 页面范围"
+            },
+            {
+              "line": 477,
+              "text": "## 10. 演示剧情"
+            },
+            {
+              "line": 497,
+              "text": "## 11. 实现约束"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "苏美达",
+      "folder": "pre-sales/sumeida-demo",
+      "purpose": "深绿竖屏体验；预制媒体映射与来源返回",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "pre-sales/sumeida-demo/README.md",
+          "sha256": "b5a0ec24a27ea226892d008904e05a35e2c70c91ae2b5fa62b2dd932619f9c83",
+          "locators": [
+            {
+              "line": 5,
+              "text": "## 打开方式"
+            },
+            {
+              "line": 11,
+              "text": "## 当前内容"
+            },
+            {
+              "line": 21,
+              "text": "## Demo 说明"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/sumeida-demo/styles.css",
+          "sha256": "189f7e8808ff7adceb63645dba9e11d2dbbd45bd13ec6dc43b516b28a4c582ef",
+          "locators": [
+            {
+              "line": 1,
+              "text": ":root{--ink:#1b2421;--muted:#69736f;--line:#d9dfdc;--paper:#f4f6f4;--white:#fff;--green:#174f3d;--mint:#dcece5;--gold:#b99558;--danger:#9c3f3f;--radius:6px;--sh"
+            },
+            {
+              "line": 6,
+              "text": ":root{--screen-scale:1}"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/sumeida-demo/app.js",
+          "sha256": "8565e4e29bde899a52c0e88c499b5410d3be159e923b192193533568d4f37f58",
+          "locators": [
+            {
+              "line": 175,
+              "text": "function go(view, remember = true) {"
+            },
+            {
+              "line": 183,
+              "text": "function back() {"
+            },
+            {
+              "line": 194,
+              "text": "function reset() {"
+            },
+            {
+              "line": 199,
+              "text": "function toast(message) {"
+            },
+            {
+              "line": 208,
+              "text": "function topbar(title, options = {}) {"
+            },
+            {
+              "line": 221,
+              "text": "function mediaPresentationStyle(item) {"
+            },
+            {
+              "line": 227,
+              "text": "function metadataGrid(rows) {"
+            },
+            {
+              "line": 232,
+              "text": "function shell(content) {"
+            },
+            {
+              "line": 236,
+              "text": "function render() {"
+            },
+            {
+              "line": 242,
+              "text": "function renderView() {"
+            },
+            {
+              "line": 261,
+              "text": "function homeView() {"
+            },
+            {
+              "line": 282,
+              "text": "function localeControl() {"
+            },
+            {
+              "line": 286,
+              "text": "function consentView() {"
+            },
+            {
+              "line": 302,
+              "text": "function cameraView() {"
+            },
+            {
+              "line": 309,
+              "text": "function loadingView() {"
+            },
+            {
+              "line": 315,
+              "text": "function recommendationListView() {"
+            },
+            {
+              "line": 327,
+              "text": "function reportView() {"
+            },
+            {
+              "line": 337,
+              "text": "function reportInfoRow(item) {"
+            },
+            {
+              "line": 341,
+              "text": "function reportLookCard(item) {"
+            },
+            {
+              "line": 346,
+              "text": "function adviceItem(item) {"
+            },
+            {
+              "line": 350,
+              "text": "function detailView() {"
+            },
+            {
+              "line": 380,
+              "text": "function productCard(item, action) {"
+            },
+            {
+              "line": 386,
+              "text": "function studioView() {"
+            },
+            {
+              "line": 411,
+              "text": "function imageTryonView() {"
+            },
+            {
+              "line": 426,
+              "text": "function tryOnThumb(item) {"
+            },
+            {
+              "line": 434,
+              "text": "function realtimeView() {"
+            },
+            {
+              "line": 442,
+              "text": "function modal(content, className = \"\") {"
+            },
+            {
+              "line": 447,
+              "text": "function takeawayModal() {"
+            },
+            {
+              "line": 451,
+              "text": "function addUploadedAsset(target, file) {"
+            },
+            {
+              "line": 477,
+              "text": "function scanModal(target = \"style\") {"
+            },
+            {
+              "line": 485,
+              "text": "function applyScannedItem(target, itemId, code) {"
+            },
+            {
+              "line": 502,
+              "text": "function fabricModal() {"
+            },
+            {
+              "line": 507,
+              "text": "function schemesModal() {"
+            },
+            {
+              "line": 512,
+              "text": "function privacyModal() {"
+            },
+            {
+              "line": 516,
+              "text": "function ensureDesign(combo) {"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/sumeida-demo/sumeida-config.js",
+          "sha256": "29c48c89b369ee31cb40b05151b807c08ee24be5f721a7f25e472e3186114de3",
+          "locators": []
+        }
+      ]
+    },
+    {
+      "project": "毛衫",
+      "folder": "pre-sales/sweater-demo",
+      "purpose": "现场大屏约束；款式、结果与设备适配",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "pre-sales/sweater-demo/竖屏大屏问题记录.md",
+          "sha256": "604a763cd7bd69a466b5143e3d123f471fb956f8671842fc63243901059cf621",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## 1. 当前版本定位偏差"
+            },
+            {
+              "line": 15,
+              "text": "## 2. 已发现问题"
+            },
+            {
+              "line": 197,
+              "text": "## 3. 下一版设计原则"
+            },
+            {
+              "line": 241,
+              "text": "## 4. 建议页面结构"
+            },
+            {
+              "line": 325,
+              "text": "## 5. 下一版调整清单"
+            },
+            {
+              "line": 337,
+              "text": "## 6. 2026-06-09 确认方向"
+            }
+          ]
+        },
+        {
+          "path": "pre-sales/sweater-demo/sweater-config.js",
+          "sha256": "a4ddd2ec79947e6a98dffa60230b711ab6f3f37b31b376c10878a19af821f179",
+          "locators": []
+        },
+        {
+          "path": "pre-sales/sweater-demo/AI推荐找款试衣优化方案.md",
+          "sha256": "26f9c09b176ff99f069a3c475fde5d0f9f37f7d921cd06312bd2cfd893987f20",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## 1. 产品定位"
+            },
+            {
+              "line": 21,
+              "text": "## 2. 首页优化"
+            },
+            {
+              "line": 42,
+              "text": "## 3. 链路一：DIY柔性定制"
+            },
+            {
+              "line": 71,
+              "text": "## 4. 链路二：智能穿搭推荐"
+            },
+            {
+              "line": 90,
+              "text": "## 5. 视频试衣页优化"
+            },
+            {
+              "line": 109,
+              "text": "## 6. 数据与配置策略"
+            },
+            {
+              "line": 123,
+              "text": "## 7. 后台规划"
+            },
+            {
+              "line": 148,
+              "text": "## 8. 第一期功能清单"
+            },
+            {
+              "line": 175,
+              "text": "## 9. 第一阶段目标"
+            },
+            {
+              "line": 188,
+              "text": "## 10. 推荐实施顺序"
+            },
+            {
+              "line": 199,
+              "text": "## 11. 试衣页待改记录"
+            },
+            {
+              "line": 259,
+              "text": "## 12. 界面风格方向"
+            },
+            {
+              "line": 426,
+              "text": "## 12. 本轮待修改记录"
+            },
+            {
+              "line": 560,
+              "text": "## 13. 本轮新增待修改记录"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Fit Vision摘要",
+      "folder": "unclassified/fit-vision-report-summary-demo",
+      "purpose": "中性灰报告；摘要、展开全文与推荐集合",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "unclassified/fit-vision-report-summary-demo/README.md",
+          "sha256": "945316f2d13ff7e6316f4264d8ef240e4202d1bcb57cf3c7a365507c9e385f71",
+          "locators": []
+        },
+        {
+          "path": "unclassified/fit-vision-report-summary-demo/styles.css",
+          "sha256": "3083827b08bc2931ccf8ebd21a842015d5f57f23351cfe8f9d1929719ce6b73f",
+          "locators": [
+            {
+              "line": 1,
+              "text": ":root {"
+            }
+          ]
+        },
+        {
+          "path": "unclassified/fit-vision-report-summary-demo/main.js",
+          "sha256": "f92998004b8f3e98c3d8ff2d2e6e8fce0fdea34ae60ea75cfbfb45e86e166bad",
+          "locators": [
+            {
+              "line": 6,
+              "text": "function setPressed(buttons, activeButton) {"
+            },
+            {
+              "line": 36,
+              "text": "async function enablePretextLayout() {"
+            }
+          ]
+        },
+        {
+          "path": "unclassified/fit-vision-report-summary-demo/recommendations.js",
+          "sha256": "1d5d048527f0fd5cba4efb105925100b9a9e4678b8f2792e43a0a49a9ebfe22f",
+          "locators": [
+            {
+              "line": 7,
+              "text": "function activateButton(buttons, selected) {"
+            },
+            {
+              "line": 49,
+              "text": "function filterItems(filter) {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Fit Vision首页",
+      "folder": "unclassified/fit-vision-55-home",
+      "purpose": "暖色竖屏入口；固定画布与触控反馈",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "unclassified/fit-vision-55-home/README.md",
+          "sha256": "a1cdd2ff5109c94bc2d59d816e0e2418c468104653da8992fc621c283f35a2be",
+          "locators": []
+        },
+        {
+          "path": "unclassified/fit-vision-55-home/styles.css",
+          "sha256": "db1bef6efee834e411a183afe5e3fe794cf21daea7d9b3cefa325ec6f6868337",
+          "locators": [
+            {
+              "line": 5,
+              "text": ":root {"
+            }
+          ]
+        },
+        {
+          "path": "unclassified/fit-vision-55-home/main.js",
+          "sha256": "6f006c72dc7555e650957e3354489d90393d17f13eb603bdc54a0265733f3c10",
+          "locators": [
+            {
+              "line": 4,
+              "text": "function updateScale() {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "质检看板",
+      "folder": "unclassified/sample-inspection-dashboard",
+      "purpose": "横屏指标与轮播列表；业务日期与状态集合",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "unclassified/sample-inspection-dashboard/docs/PRD.md",
+          "sha256": "6676647779a3772dd1cf3b40720d873956e351239851da1bae32b6236ceaf112",
+          "locators": [
+            {
+              "line": 12,
+              "text": "## 1. 背景与目标"
+            },
+            {
+              "line": 18,
+              "text": "## 2. 范围与使用场景"
+            },
+            {
+              "line": 30,
+              "text": "## 3. 业务流程"
+            },
+            {
+              "line": 60,
+              "text": "## 4. 功能需求"
+            }
+          ]
+        },
+        {
+          "path": "unclassified/sample-inspection-dashboard/dashboard.js",
+          "sha256": "cda4b46344c3267f4cff04ef5d1d686dac64ac9b28b7543fb297cda6dc2a4b1c",
+          "locators": []
+        },
+        {
+          "path": "unclassified/sample-inspection-dashboard/demo-data.js",
+          "sha256": "b3eade7d8721ca42d35f76e3acf1573381e844ca9383e1e8c52be8f5fe6eef05",
+          "locators": []
+        }
+      ]
+    },
+    {
+      "project": "Logo墙",
+      "folder": "unclassified/logo",
+      "purpose": "展示动效；读写批处理与设备性能复测",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "unclassified/logo/index.html",
+          "sha256": "1fba843fd87b4d9f1b53690231cd9d1dc46f655780e0782f47fa6e9081384f67",
+          "locators": []
+        },
+        {
+          "path": "unclassified/logo/性能优化报告.md",
+          "sha256": "c061d650ae8889ab1d784e3d6299747bf29a0275a8e9bf721f622f376ddeb922",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## 优化背景"
+            },
+            {
+              "line": 14,
+              "text": "## 优化措施一览"
+            },
+            {
+              "line": 89,
+              "text": "## 优化效果"
+            },
+            {
+              "line": 101,
+              "text": "## 硬件相关说明"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "Xmax",
+      "folder": "experiments/xmax-realtime-tryon-demo",
+      "purpose": "真实接口体验；设备预检、会话与凭证边界",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "experiments/xmax-realtime-tryon-demo/README.md",
+          "sha256": "34ecb7ea55aaaf5bed56c36a41d63d04f74d96d39d9ca50bfaf903c56d4231c7",
+          "locators": [
+            {
+              "line": 7,
+              "text": "## 1. 配置 API Key"
+            },
+            {
+              "line": 23,
+              "text": "## 2. 添加款式"
+            },
+            {
+              "line": 33,
+              "text": "## 3. 本机打开"
+            },
+            {
+              "line": 49,
+              "text": "## 4. 内网设备打开"
+            },
+            {
+              "line": 65,
+              "text": "## 真实测试边界"
+            },
+            {
+              "line": 73,
+              "text": "## 常用命令"
+            }
+          ]
+        },
+        {
+          "path": "experiments/xmax-realtime-tryon-demo/DESIGN.md",
+          "sha256": "5bb62e4ab4d33f1ba6bec6bfdbcf33c6cbae78b0d99e7b1fd1996db6247dd0c1",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## 画布"
+            },
+            {
+              "line": 9,
+              "text": "## 信息层级"
+            },
+            {
+              "line": 15,
+              "text": "## 视觉方向"
+            }
+          ]
+        },
+        {
+          "path": "experiments/xmax-realtime-tryon-demo/server.mjs",
+          "sha256": "48cd4c93b9206f8a6f00c3b4f54b21a9062872b391844257f2e36ac9406346eb",
+          "locators": [
+            {
+              "line": 15,
+              "text": "function getMetadata(garmentsDir) {"
+            },
+            {
+              "line": 22,
+              "text": "export function listGarments(garmentsDir = defaultGarmentsDir) {"
+            },
+            {
+              "line": 40,
+              "text": "export function temporaryKeyRequest(environment = process.env) {"
+            },
+            {
+              "line": 47,
+              "text": "export function configuredApiKey(environment = process.env) {"
+            },
+            {
+              "line": 53,
+              "text": "export async function createApp(options = {}) {"
+            },
+            {
+              "line": 116,
+              "text": "export async function startServer(environment = process.env) {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "VTON评测",
+      "folder": "experiments/vton-benchmark",
+      "purpose": "评测方法；固定输入、有效样本与失败记录",
+      "evidence": "本轮文档／源码提取，未重新浏览器验收",
+      "sources": [
+        {
+          "path": "experiments/vton-benchmark/README.md",
+          "sha256": "b4ad9831145f1f0dea33f93f298d25e4bee5c359f9b8685ce8718d7256b3db43",
+          "locators": [
+            {
+              "line": 5,
+              "text": "## 快速开始"
+            },
+            {
+              "line": 24,
+              "text": "## 输出"
+            },
+            {
+              "line": 36,
+              "text": "## 手动模式（想看画面）"
+            },
+            {
+              "line": 44,
+              "text": "## 指标口径（写报告前必读）"
+            },
+            {
+              "line": 50,
+              "text": "## 预算护栏"
+            }
+          ]
+        },
+        {
+          "path": "experiments/vton-benchmark/docs/BLUEPRINT.md",
+          "sha256": "72b3c1405dccef2f03a99118c4f90ee563079663f84f338772dde20de40c43cd",
+          "locators": [
+            {
+              "line": 3,
+              "text": "## Objective"
+            },
+            {
+              "line": 7,
+              "text": "## Main journey"
+            },
+            {
+              "line": 15,
+              "text": "## Capability boundary"
+            },
+            {
+              "line": 22,
+              "text": "## Result layout"
+            },
+            {
+              "line": 35,
+              "text": "## Acceptance criteria"
+            }
+          ]
+        },
+        {
+          "path": "experiments/vton-benchmark/reports/summary.md",
+          "sha256": "3facc8e600cd5508330fcc0b6ee77666713c0625f7c989dc2b7900f74982aeed",
+          "locators": [
+            {
+              "line": 5,
+              "text": "## 1. 数据源与有效性"
+            },
+            {
+              "line": 16,
+              "text": "## 2. 口径定义（重要）"
+            },
+            {
+              "line": 23,
+              "text": "## 3. 汇总指标"
+            },
+            {
+              "line": 37,
+              "text": "## 4. lucy-vton-3 vs 3.5 结论"
+            },
+            {
+              "line": 49,
+              "text": "## 5. 对主报告 v2.1 的修正项（已落入 v2.2）"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

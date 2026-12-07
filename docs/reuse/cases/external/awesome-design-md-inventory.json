@@ -1,0 +1,1003 @@
+{
+  "date": "2026-12-07",
+  "original_root": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md",
+  "stable_root": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md",
+  "type": "third-party website design analysis; not official brand standards",
+  "comparison": "222 non-git, non-DS_Store files identical",
+  "design_count": 54,
+  "items": [
+    {
+      "name": "airbnb",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/airbnb/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/airbnb/DESIGN.md",
+      "sha256": "183342946944d6d8e8dced2e6115e4296464388fb75c6ad8a1d84a7f9a18cde1",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/airbnb/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/airbnb/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "时尚编辑与 Lookbook",
+        "高端零售与门店导购",
+        "展厅大屏与触控体验",
+        "自然与可持续品牌",
+        "电商转化与商业决策"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/airbnb/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/airbnb/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/airbnb/preview-dark.html"
+      }
+    },
+    {
+      "name": "airtable",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/airtable/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/airtable/DESIGN.md",
+      "sha256": "252db4af67ecb37952549fb879c7da85ececa7fb14e114aa8045884e8a8490a2",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/airtable/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/airtable/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "数据与运营工作台",
+        "产品配置器与设计工作台"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/airtable/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/airtable/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/airtable/preview-dark.html"
+      }
+    },
+    {
+      "name": "apple",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/apple/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/apple/DESIGN.md",
+      "sha256": "7bf672ddc0484e1e8ed4c2eaaa031327fb9f72b0d7656833845a131563e9ab34",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/apple/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/apple/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "时尚编辑与 Lookbook",
+        "奢侈品与高端产品目录",
+        "高端零售与门店导购",
+        "展厅大屏与触控体验",
+        "医疗健康与专业可信",
+        "图片视频沉浸体验"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/apple/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/apple/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/apple/preview-dark.html"
+      }
+    },
+    {
+      "name": "bmw",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/bmw/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/bmw/DESIGN.md",
+      "sha256": "b3a6387ba009ceb658feed2e1d9a6ee46916084006577355919f119df1e5bbad",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/bmw/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/bmw/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "奢侈品与高端产品目录",
+        "工业制造与技术可信",
+        "展厅大屏与触控体验"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/bmw/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/bmw/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/bmw/preview-dark.html"
+      }
+    },
+    {
+      "name": "cal",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/cal/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/cal/DESIGN.md",
+      "sha256": "6d57b0aa7e9354e514ddf89f4b11c4bcfdcf8d8025ebf5828e16c9296a34faae",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/cal/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/cal/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/cal/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/cal/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/cal/preview-dark.html"
+      }
+    },
+    {
+      "name": "claude",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/claude/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/claude/DESIGN.md",
+      "sha256": "b94955413ca4b5d9e978b97d85c669d9f00e2aa1ef372b1b7f63a7fcd58a9c27",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/claude/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/claude/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "AI 科技与创新展示"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/claude/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/claude/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/claude/preview-dark.html"
+      }
+    },
+    {
+      "name": "clay",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/clay/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/clay/DESIGN.md",
+      "sha256": "0df87a376cdbcece751522d65edc53b217eb94507fe4b59795c8bb3a8a443ac4",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/clay/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/clay/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/clay/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/clay/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/clay/preview-dark.html"
+      }
+    },
+    {
+      "name": "clickhouse",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/clickhouse/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/clickhouse/DESIGN.md",
+      "sha256": "9255cfd7d2b9fe04e11a97203cfd46a40218b3c002ee58ffe1e6a0f2ac276d5e",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/clickhouse/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/clickhouse/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/clickhouse/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/clickhouse/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/clickhouse/preview-dark.html"
+      }
+    },
+    {
+      "name": "cohere",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/cohere/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/cohere/DESIGN.md",
+      "sha256": "82d48b6d78187d9d1acb297f4a4a5922f37930aefc01d16b9c572ba8bafdd7b0",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/cohere/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/cohere/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "AI 科技与创新展示"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/cohere/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/cohere/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/cohere/preview-dark.html"
+      }
+    },
+    {
+      "name": "coinbase",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/coinbase/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/coinbase/DESIGN.md",
+      "sha256": "03fffe50ff3c30c089780feacadbe19a5995c72338b8c4a3fb3bc852c0df9574",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/coinbase/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/coinbase/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "医疗健康与专业可信",
+        "电商转化与商业决策"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/coinbase/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/coinbase/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/coinbase/preview-dark.html"
+      }
+    },
+    {
+      "name": "composio",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/composio/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/composio/DESIGN.md",
+      "sha256": "5be668ebeefb024da78be092abd3d9d217e69dc94799e186782d90fb3eb5a498",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/composio/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/composio/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/composio/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/composio/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/composio/preview-dark.html"
+      }
+    },
+    {
+      "name": "cursor",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/cursor/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/cursor/DESIGN.md",
+      "sha256": "02819b24625feb58ec931fe6faec0632f16e9b7b64ef3e9134b59d709c9414b8",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/cursor/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/cursor/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/cursor/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/cursor/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/cursor/preview-dark.html"
+      }
+    },
+    {
+      "name": "elevenlabs",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/elevenlabs/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/elevenlabs/DESIGN.md",
+      "sha256": "cdf6c4d78da22b2a2075ceb8d9957e3cb2ce7b227e8e691c2e972ca5867d09a6",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/elevenlabs/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/elevenlabs/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/elevenlabs/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/elevenlabs/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/elevenlabs/preview-dark.html"
+      }
+    },
+    {
+      "name": "expo",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/expo/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/expo/DESIGN.md",
+      "sha256": "444f4fba99bf131b8d59819590c59268076d7fd9076d4f2dd16ba63e478258d1",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/expo/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/expo/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/expo/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/expo/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/expo/preview-dark.html"
+      }
+    },
+    {
+      "name": "figma",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/figma/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/figma/DESIGN.md",
+      "sha256": "d91d11f0290bc0d1f5f55bd408aa3959291079bd4c105dfa130df8e931ebca48",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/figma/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/figma/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "产品配置器与设计工作台"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/figma/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/figma/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/figma/preview-dark.html"
+      }
+    },
+    {
+      "name": "framer",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/framer/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/framer/DESIGN.md",
+      "sha256": "5469be7f533070d3e76a103658afa81603e303aeaff12ce3c28b8f1d65c8dc53",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/framer/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/framer/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/framer/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/framer/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/framer/preview-dark.html"
+      }
+    },
+    {
+      "name": "hashicorp",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/hashicorp/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/hashicorp/DESIGN.md",
+      "sha256": "18e0172805ad1ab720ca90a78d9c037aeab0946a454fedf8ccee41a5ac01e3c5",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/hashicorp/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/hashicorp/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "工业制造与技术可信",
+        "政企正式服务"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/hashicorp/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/hashicorp/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/hashicorp/preview-dark.html"
+      }
+    },
+    {
+      "name": "ibm",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/ibm/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/ibm/DESIGN.md",
+      "sha256": "be16ae06d52faa3574a3118dead49dc44cdba2ceb652b5c4e99bb646396a72e7",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/ibm/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/ibm/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "工业制造与技术可信",
+        "医疗健康与专业可信",
+        "政企正式服务",
+        "数据与运营工作台"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/ibm/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/ibm/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/ibm/preview-dark.html"
+      }
+    },
+    {
+      "name": "intercom",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/intercom/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/intercom/DESIGN.md",
+      "sha256": "27181a3588a830e9a545e3485d48c713ec83c9181c819fed798021955c4e084a",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/intercom/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/intercom/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "医疗健康与专业可信"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/intercom/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/intercom/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/intercom/preview-dark.html"
+      }
+    },
+    {
+      "name": "kraken",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/kraken/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/kraken/DESIGN.md",
+      "sha256": "13eb113933cbd8a4b466010c5686369fa4080df016bb41775bf6ed5927d008b7",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/kraken/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/kraken/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/kraken/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/kraken/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/kraken/preview-dark.html"
+      }
+    },
+    {
+      "name": "linear.app",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/linear.app/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/linear.app/DESIGN.md",
+      "sha256": "5093d709dedcf7a176c43c2efe18d8fd9cf4a0c711821392f29390e2130ab49e",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/linear.app/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/linear.app/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "数据与运营工作台",
+        "产品配置器与设计工作台"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/linear.app/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/linear.app/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/linear.app/preview-dark.html"
+      }
+    },
+    {
+      "name": "lovable",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/lovable/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/lovable/DESIGN.md",
+      "sha256": "19e33434a36bce04bb49280aa9ddb049408f2c04ff02ba60a1464b319ccec096",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/lovable/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/lovable/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/lovable/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/lovable/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/lovable/preview-dark.html"
+      }
+    },
+    {
+      "name": "minimax",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/minimax/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/minimax/DESIGN.md",
+      "sha256": "45b4e5e4eea833ecf20d16513310308950cefc24a31324391923edae9ac8f3ea",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/minimax/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/minimax/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/minimax/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/minimax/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/minimax/preview-dark.html"
+      }
+    },
+    {
+      "name": "mintlify",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/mintlify/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/mintlify/DESIGN.md",
+      "sha256": "9f96687f7d34cf7acd6e0382457e2b8941f375bfc10075f771ed2237410d1f8d",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/mintlify/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/mintlify/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/mintlify/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/mintlify/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/mintlify/preview-dark.html"
+      }
+    },
+    {
+      "name": "miro",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/miro/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/miro/DESIGN.md",
+      "sha256": "976bd62edff35991b0a7a1862936e528d14be59ea7a76c1bf904ec03e0dc079f",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/miro/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/miro/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/miro/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/miro/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/miro/preview-dark.html"
+      }
+    },
+    {
+      "name": "mistral.ai",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/mistral.ai/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/mistral.ai/DESIGN.md",
+      "sha256": "a0074f1e8855f53748cdb3240869e7d57b2dc46c8ccf81545bca24f90181d6a6",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/mistral.ai/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/mistral.ai/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/mistral.ai/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/mistral.ai/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/mistral.ai/preview-dark.html"
+      }
+    },
+    {
+      "name": "mongodb",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/mongodb/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/mongodb/DESIGN.md",
+      "sha256": "f06e078fbc7e0ba8a51b7dc082984a83e143795594a8877ac59d896e1a638c94",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/mongodb/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/mongodb/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "自然与可持续品牌"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/mongodb/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/mongodb/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/mongodb/preview-dark.html"
+      }
+    },
+    {
+      "name": "notion",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/notion/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/notion/DESIGN.md",
+      "sha256": "f798e0dbea2f5c1e9dd04f54dcd74f6fabdead3048ed15ba62ee1ad7ab5ec61d",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/notion/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/notion/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "自然与可持续品牌"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/notion/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/notion/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/notion/preview-dark.html"
+      }
+    },
+    {
+      "name": "nvidia",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/nvidia/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/nvidia/DESIGN.md",
+      "sha256": "d7261c2e1b479544181d22b141c3ffb7c5271c3b75a67c16da2ee7727284a5bd",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/nvidia/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/nvidia/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "工业制造与技术可信",
+        "AI 科技与创新展示"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/nvidia/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/nvidia/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/nvidia/preview-dark.html"
+      }
+    },
+    {
+      "name": "ollama",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/ollama/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/ollama/DESIGN.md",
+      "sha256": "cd4a4d17c7b63b7b0bde1b0c909c60bc5b8af8c520a08d1becad7f6ccb5e902a",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/ollama/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/ollama/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/ollama/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/ollama/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/ollama/preview-dark.html"
+      }
+    },
+    {
+      "name": "opencode.ai",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/opencode.ai/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/opencode.ai/DESIGN.md",
+      "sha256": "37b866a467f3fb88dd3b99740f97f5983750f476337877868224721c8048aa4a",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/opencode.ai/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/opencode.ai/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/opencode.ai/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/opencode.ai/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/opencode.ai/preview-dark.html"
+      }
+    },
+    {
+      "name": "pinterest",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/pinterest/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/pinterest/DESIGN.md",
+      "sha256": "241467d6459d754ef8a5f33927a2affc181a2bf0827b9d718b01b45fa53a6761",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/pinterest/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/pinterest/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "时尚编辑与 Lookbook",
+        "高端零售与门店导购"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/pinterest/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/pinterest/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/pinterest/preview-dark.html"
+      }
+    },
+    {
+      "name": "posthog",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/posthog/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/posthog/DESIGN.md",
+      "sha256": "83a0d904be977de950efecb3809f573c50f20b2cd7e4f6744c8be84ef0ab3820",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/posthog/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/posthog/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/posthog/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/posthog/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/posthog/preview-dark.html"
+      }
+    },
+    {
+      "name": "raycast",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/raycast/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/raycast/DESIGN.md",
+      "sha256": "459df61ff32392719f9e0a98ed2d3fe6f096e50ea67d5175a0f8d3c6ad813c99",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/raycast/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/raycast/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/raycast/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/raycast/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/raycast/preview-dark.html"
+      }
+    },
+    {
+      "name": "replicate",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/replicate/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/replicate/DESIGN.md",
+      "sha256": "8aa90458a05e87ca6c7e9d5dcebd36e9364a6884f7a206f9d6377726d69e3013",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/replicate/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/replicate/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/replicate/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/replicate/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/replicate/preview-dark.html"
+      }
+    },
+    {
+      "name": "resend",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/resend/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/resend/DESIGN.md",
+      "sha256": "e1e40c28144672bf4c7718317589030638ac1aca192ce34d3c78c887c1da7973",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/resend/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/resend/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/resend/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/resend/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/resend/preview-dark.html"
+      }
+    },
+    {
+      "name": "revolut",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/revolut/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/revolut/DESIGN.md",
+      "sha256": "7db0ab0b744263ea90451aee6a5d97b9de4792a2d321b0de54c7356ebe258ed0",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/revolut/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/revolut/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/revolut/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/revolut/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/revolut/preview-dark.html"
+      }
+    },
+    {
+      "name": "runwayml",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/runwayml/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/runwayml/DESIGN.md",
+      "sha256": "0432920bf488dc13f652004e41f9781ebd64bc16c2c1f4e4c34ddb59eb1472f0",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/runwayml/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/runwayml/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "图片视频沉浸体验",
+        "AI 科技与创新展示"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/runwayml/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/runwayml/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/runwayml/preview-dark.html"
+      }
+    },
+    {
+      "name": "sanity",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/sanity/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/sanity/DESIGN.md",
+      "sha256": "c81c08fbc960aa49b52449677884aaf9f6379fa851a42d9e9d801e7df82f349c",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/sanity/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/sanity/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/sanity/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/sanity/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/sanity/preview-dark.html"
+      }
+    },
+    {
+      "name": "sentry",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/sentry/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/sentry/DESIGN.md",
+      "sha256": "26826802a824f04b70aa650c53d1b1349d6eaf7b6a5684f87f61195cbe9624a1",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/sentry/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/sentry/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "数据与运营工作台"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/sentry/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/sentry/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/sentry/preview-dark.html"
+      }
+    },
+    {
+      "name": "spacex",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/spacex/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/spacex/DESIGN.md",
+      "sha256": "526b341d16c36700a09a532ba6fc23f5605f88b2c09610b7b41978df2235744e",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/spacex/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/spacex/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "奢侈品与高端产品目录",
+        "图片视频沉浸体验"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/spacex/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/spacex/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/spacex/preview-dark.html"
+      }
+    },
+    {
+      "name": "spotify",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/spotify/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/spotify/DESIGN.md",
+      "sha256": "8989c4e4b6ac2ef5e588207e1a04af5247a3335655b3edd4e60c8cbbd4955ea9",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/spotify/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/spotify/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "展厅大屏与触控体验",
+        "图片视频沉浸体验"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/spotify/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/spotify/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/spotify/preview-dark.html"
+      }
+    },
+    {
+      "name": "stripe",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/stripe/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/stripe/DESIGN.md",
+      "sha256": "8bc753c98e14d72c0804b64fb99a2b41fcb49bce2d18e339cbd6f24e4b453464",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/stripe/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/stripe/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "电商转化与商业决策"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/stripe/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/stripe/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/stripe/preview-dark.html"
+      }
+    },
+    {
+      "name": "supabase",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/supabase/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/supabase/DESIGN.md",
+      "sha256": "fd8121fb705944ba5b7c25fff224462e13427ebf62a5777a126f30e1c69ed055",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/supabase/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/supabase/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/supabase/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/supabase/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/supabase/preview-dark.html"
+      }
+    },
+    {
+      "name": "superhuman",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/superhuman/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/superhuman/DESIGN.md",
+      "sha256": "f9c5ced75632967f5333a233caad546c78994726b2566b525d1dcc3f705056d1",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/superhuman/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/superhuman/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/superhuman/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/superhuman/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/superhuman/preview-dark.html"
+      }
+    },
+    {
+      "name": "together.ai",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/together.ai/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/together.ai/DESIGN.md",
+      "sha256": "46b4208f8ed49a90516c78c1ddabc600dc171aa3f49d2fd12c2852e59631cd2e",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/together.ai/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/together.ai/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/together.ai/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/together.ai/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/together.ai/preview-dark.html"
+      }
+    },
+    {
+      "name": "uber",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/uber/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/uber/DESIGN.md",
+      "sha256": "2082cea9e98d9160c5b81c11041e32bfd6b7af43c6f71983e1e2cac0ce3f0f5c",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/uber/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/uber/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "政企正式服务"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/uber/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/uber/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/uber/preview-dark.html"
+      }
+    },
+    {
+      "name": "vercel",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/vercel/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/vercel/DESIGN.md",
+      "sha256": "156faab8b43b118804501e0b13f726cc3ee1eaebc75b0260e64a0668977eec6b",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/vercel/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/vercel/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/vercel/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/vercel/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/vercel/preview-dark.html"
+      }
+    },
+    {
+      "name": "voltagent",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/voltagent/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/voltagent/DESIGN.md",
+      "sha256": "631423db0aefdd4f452b70430e3375409494ef1687db222ee1e22b10083b5560",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/voltagent/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/voltagent/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/voltagent/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/voltagent/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/voltagent/preview-dark.html"
+      }
+    },
+    {
+      "name": "warp",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/warp/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/warp/DESIGN.md",
+      "sha256": "5f14198027c8fa5402e4f9bbd9c9b4e1af8c074e96351753e7f99e3215913cda",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/warp/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/warp/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/warp/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/warp/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/warp/preview-dark.html"
+      }
+    },
+    {
+      "name": "webflow",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/webflow/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/webflow/DESIGN.md",
+      "sha256": "64e97bff85a1b779446f8f88752825592528dab4e2b691ff75638f24e7d1e4f5",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/webflow/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/webflow/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "产品配置器与设计工作台"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/webflow/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/webflow/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/webflow/preview-dark.html"
+      }
+    },
+    {
+      "name": "wise",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/wise/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/wise/DESIGN.md",
+      "sha256": "b75a197571dbf7898d6bbb593391dc4a05d178da3d5764280f6e092dfb5adf3a",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/wise/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/wise/preview-dark.html"
+      },
+      "candidate_archetypes": [
+        "高端零售与门店导购",
+        "政企正式服务",
+        "自然与可持续品牌",
+        "电商转化与商业决策"
+      ],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/wise/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/wise/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/wise/preview-dark.html"
+      }
+    },
+    {
+      "name": "x.ai",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/x.ai/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/x.ai/DESIGN.md",
+      "sha256": "6e6bf0b2a2b448b3da1cc0578ecc082912e29004a1b13b117ec62faa503574b2",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/x.ai/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/x.ai/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/x.ai/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/x.ai/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/x.ai/preview-dark.html"
+      }
+    },
+    {
+      "name": "zapier",
+      "original": "/Users/cr_weng/Documents/工作/04专项/定制专项/awesome-design-md/design-md/zapier/DESIGN.md",
+      "stable_copy": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/zapier/DESIGN.md",
+      "sha256": "12835be11f8b9ce2c1e1c8704b939f376486cb4c4d4c35a271f1a65f2789c23a",
+      "copy_matches": true,
+      "previews": {
+        "light": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/zapier/preview.html",
+        "dark": "/Users/cr_weng/.codex/reference-libraries/awesome-design-md/design-md/zapier/preview-dark.html"
+      },
+      "candidate_archetypes": [],
+      "repository_design": "docs/reuse/vendor/awesome-design-md/design-md/zapier/DESIGN.md",
+      "repository_previews": {
+        "light": "docs/reuse/vendor/awesome-design-md/design-md/zapier/preview.html",
+        "dark": "docs/reuse/vendor/awesome-design-md/design-md/zapier/preview-dark.html"
+      }
+    }
+  ],
+  "versioned_root": "docs/reuse/vendor/awesome-design-md"
+}

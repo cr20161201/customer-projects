@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-07",
+  "method": "static source and requirement review; no user or browser testing",
+  "files": [
+    {
+      "path": "post-sales/chuangxin-production/docs/PRD.md",
+      "sha256": "ca85d347586d44524f467b70eb6a0b719c6af29a0ade136c67d719c0cee44357"
+    },
+    {
+      "path": "post-sales/chuangxin-production/src/DemoAdmin.jsx",
+      "sha256": "9c299f4d95a1507c85071894f2305b2bb49874d22255ac9accc0374331610a32"
+    },
+    {
+      "path": "post-sales/chuangxin-production/src/SharedOrderPage.jsx",
+      "sha256": "86b4aa3c2df9268e852e0b3f5b6d73f0323eec20e33adb197fe1bcb58c567d9b"
+    },
+    {
+      "path": "post-sales/chuangxin-production/src/DemoWorkspace.jsx",
+      "sha256": "e09637a3f988cd66a730402c7ce63745019f7ff289c7a8e42ad5f5090f691426"
+    },
+    {
+      "path": "post-sales/chuangxin-production/src/demoFlow.js",
+      "sha256": "71da6017594780d5b6907838c1198a1e43430d80393cfc68f15ce62175db80d8"
+    },
+    {
+      "path": "post-sales/chuangxin-production/src/workflow.js",
+      "sha256": "d36b953a7c27102ddcceedefe5840fe1493ebd8d08fd45f5ff2fc31adb7fd5f8"
+    },
+    {
+      "path": "post-sales/chuangxin-production/src/main.jsx",
+      "sha256": "26c66b760203986395d23062b0826a2a1fb41f6246183916bd2f0035f3f4bbd3"
+    },
+    {
+      "path": "post-sales/chuangxin-production/src/data.js",
+      "sha256": "bccf2c61afec2a69b0cc8adc74fc0f32493dbfc957c53362115b572511589976"
+    },
+    {
+      "path": "post-sales/chuangxin-production/src/App.jsx",
+      "sha256": "513548c3f76f5b5e0fd704dbc194de73fa46f92503bb1aeb77a29cb98b288517"
+    }
+  ]
+}

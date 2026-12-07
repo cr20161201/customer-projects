@@ -1,0 +1,29 @@
+/* Optional color recipes extracted 2026-12-07. Not a complete component theme.
+   Scope with data-reference-theme. Copy into target project; never import client assets.
+   Sources and limitations: styles.md and sources.json. */
+[data-reference-theme="catalog-mono"] {
+  /* jersey-demo/styles.css: later :root overrides early blue recipe. */
+  --ref-canvas: #fff; --ref-surface: #fff; --ref-ink: #111;
+  --ref-muted: #707072; --ref-border: #e5e5e5; --ref-action: #111;
+}
+[data-reference-theme="brand-navy-purple"] {
+  /* ramatex-demo/styles.css */
+  --ref-canvas: #fff; --ref-surface: #f6f5f4; --ref-ink: #1a1a1a;
+  --ref-muted: #787671; --ref-border: #e5e3df; --ref-action: #5645d4;
+  --ref-hero: #0a1530;
+}
+[data-reference-theme="editorial-gray"] {
+  /* ai-fashion-demo/styles.css */
+  --ref-canvas: #d9d9d6; --ref-surface: #f7f7f4; --ref-ink: #111;
+  --ref-muted: #777772; --ref-border: #c9c9c4; --ref-action: #111;
+}
+[data-reference-theme="configurator-green"] {
+  /* hat-demo/shared.css */
+  --ref-canvas: #f5f6f4; --ref-surface: #fff; --ref-ink: #15191d;
+  --ref-muted: #69717a; --ref-border: #dde2df; --ref-action: #1f5f4a;
+}
+[data-reference-theme="content-red"] {
+  /* UQCN-demo/styles.css */
+  --ref-canvas: #fff; --ref-surface: #f9fafb; --ref-ink: #111827;
+  --ref-muted: #6b7280; --ref-border: #eef0f2; --ref-action: #ed1d24;
+}
