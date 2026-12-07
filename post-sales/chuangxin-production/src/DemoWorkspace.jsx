@@ -1,4 +1,4 @@
-import { cloneElement, useEffect, useId, useState } from 'react';
+import { cloneElement, useEffect, useId, useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Check, Clock3, FlaskConical, ShieldCheck, ChevronDown, FileText, Factory, ClipboardCheck, PackageCheck, Search, Plus } from 'lucide-react';
 import { canOperate, canReset, canStart, completed, displayTime, fieldId, makeOrder, nodeKey, nodeStatus, timestamp } from './demoFlow';
@@ -43,13 +43,13 @@ function OrderForm({ order, data, actor, restricted, canEditLimited, onSave, onC
   }
   return <form className="cx-panel cx-editor" onSubmit={submit} aria-label="订单表单">
     <div className="cx-form-heading"><span>订单资料</span><h2>{order ? '编辑订单' : '新建订单'}</h2><p>填写客户信息，按面料分配生产工厂</p></div>
-    {!restricted && <><div className="cx-grid">
+    {!restricted && <><section className="cx-form-section"><h3>01 · 基础信息</h3><div className="cx-grid">
       <Field label="客户"><select name="customerId" required defaultValue={order?.customerId || ''}><option value="">选择客户</option>{data.customers.filter((row) => row.status !== '停用' || row.id === order?.customerId).map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}</select></Field>
       <Field label="负责业务员"><select name="salesperson" defaultValue={order?.salesperson || actor.name} required>{data.employees.filter((row) => row.status === '在职').map((row) => <option key={row.id}>{row.name}</option>)}</select></Field>
       <Field label="下单日期"><input name="orderDate" type="date" defaultValue={order?.orderDate || today()} max={today()} required /></Field>
       <Field label="交货日期"><input name="deliveryDate" type="date" defaultValue={order?.deliveryDate} required /></Field>
-    </div>
-    <h3 className="cx-section-heading"><PackageCheck size={18} />面料明细</h3>
+    </div></section>
+    <section className="cx-form-section"><div className="cx-section-title"><h3>02 · 面料明细</h3><span>{items.length} 条明细</span></div>
     {items.map((line, index) => <fieldset className="cx-grid cx-line" key={line.id}><legend>明细 {index + 1}</legend>
       <Field label="生产工厂"><select value={line.factoryId} required onChange={(e) => patch(line.id, 'factoryId', e.target.value)}><option value="">选择工厂</option>{data.factories.filter((row) => row.status !== '停用' || row.id === line.factoryId).map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}</select></Field>
       <Field label="面料"><select value={line.materialId} required onChange={(e) => patch(line.id, 'materialId', e.target.value)}><option value="">选择面料</option>{data.materials.filter((row) => row.status !== '停用' || row.id === line.materialId).map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}</select></Field>
@@ -58,12 +58,12 @@ function OrderForm({ order, data, actor, restricted, canEditLimited, onSave, onC
       <Field label="单价（选填）"><input type="number" min="0" step="0.0001" value={line.price} onChange={(e) => patch(line.id, 'price', e.target.value)} /></Field>
       {items.length > 1 && <button type="button" onClick={() => setItems((lines) => lines.filter((item) => item.id !== line.id))}>删除明细</button>}
     </fieldset>)}
-    <button type="button" onClick={() => setItems((lines) => [...lines, blankLine()])}>添加面料明细</button></>}
-    <div className="cx-contact-grid"><Field label="联系人"><input name="contact" defaultValue={order?.contact} /></Field>
+    <button type="button" onClick={() => setItems((lines) => [...lines, blankLine()])}>＋ 添加面料明细</button></section></>}
+    <section className="cx-form-section"><h3>{restricted ? '补充说明' : '03 · 补充说明'}</h3><div className="cx-contact-grid"><Field label="联系人"><input name="contact" defaultValue={order?.contact} /></Field>
     <Field label="联系电话"><input name="phone" defaultValue={order?.phone} /></Field>
     <Field label="内部备注"><textarea name="internalNote" defaultValue={order?.internalNote} /></Field>
     <Field label="生产要求"><textarea name="remark" defaultValue={order?.remark} /></Field>
-    </div>{error && <p role="alert">{error}</p>}
+    </div></section>{error && <p role="alert">{error}</p>}
     <div className="cx-actions cx-form-footer"><Action>保存订单</Action><button type="button" onClick={onCancel}>取消</button></div>
   </form>;
 }
@@ -120,14 +120,16 @@ function Inspection({ order, line, actor, mobile, editable, onSave, onClose }) {
     onSave({ ...order, inspections: { ...order.inspections, [line.id]: { ...fields, images, operator: actor.name, at: timestamp() } } }, '保存质检报告');
     onClose();
   }}>
-    <div className="cx-form-heading"><span>质量管理 / 面料报告</span><h2>面料质检报告</h2></div><p>{line.factory} · {line.material} · {line.color}</p>
+    <div className="cx-form-heading"><span>质量管理 / 面料报告</span><h2>面料质检报告</h2></div><div className="cx-report-context"><div><span>生产工厂</span><strong>{line.factory}</strong></div><div><span>面料 / 颜色</span><strong>{line.material} · {line.color}</strong></div></div>
     {record && <p className="cx-muted">最近操作：{record.operator} · {displayTime(record.at)}</p>}
-    <Field label="检验结论"><select name="result" defaultValue={record?.result || ''} disabled={locked} required><option value="">请选择</option><option>通过</option><option>不通过</option></select></Field>
+    <h3 className="cx-section-heading">检验结果</h3><Field label="检验结论"><select name="result" defaultValue={record?.result || ''} disabled={locked} required><option value="">请选择</option><option>通过</option><option>不通过</option></select></Field>
     <Field label="文字说明"><textarea name="note" maxLength="2000" defaultValue={record?.note} readOnly={locked} /></Field>
-    {!locked && <div className="cx-grid">
+    <div className="cx-section-title"><h3>报告图片</h3><span>{images.length} / 9 张</span></div>
+    {!locked && <div className="cx-grid cx-upload-area">
       <Field label="选择图片"><input type="file" multiple accept="image/jpeg,image/png" onChange={addImages} disabled={loading} /></Field>
       {mobile && <Field label="拍照上传"><input type="file" accept="image/*" capture="environment" onChange={addImages} disabled={loading} /></Field>}
     </div>}
+    {!images.length && <p className="cx-empty-inline">{locked ? '未上传报告图片' : '尚未选择图片，可上传 JPG、PNG；单张不超过20MB。'}</p>}
     <div className="cx-photos">{images.map((src, index) => <div key={index}><button type="button" onClick={() => setZoom(src)} aria-label={`放大图片 ${index + 1}`}><img src={src} alt={`质检图片 ${index + 1}`} /></button>
       {!locked && <button type="button" onClick={() => setImages(images.filter((_, i) => i !== index))}>移除</button>}</div>)}</div>
     {zoom && <div className="cx-overlay" role="dialog" aria-label="图片预览"><button type="button" onClick={() => setZoom('')}>关闭预览</button><img src={zoom} alt="质检报告大图" /></div>}
@@ -157,8 +159,8 @@ function Shipping({ order, onSave, onClose }) {
     onClose();
   }}>
     <div className="cx-form-heading"><span>订单交付 / 整单发货</span><h2>整单发货</h2><p>{order.id}</p></div>
-    {previous?.scope === 'factory' && <><h3>{previous.name}状态</h3><ul className="cx-status-list">{order.factoryOrders.map((factory) => <li key={factory.id}>{factory.name}<strong>{nodeStatus(order, previous, factory.id)}</strong></li>)}</ul></>}
-    <div className="cx-grid">
+    {previous?.scope === 'factory' && <section className="cx-shipping-readiness"><h3>{previous.name}状态</h3><ul className="cx-status-list">{order.factoryOrders.map((factory) => <li key={factory.id}>{factory.name}<span className="cx-status" data-status={nodeStatus(order, previous, factory.id)}>{nodeStatus(order, previous, factory.id)}</span></li>)}</ul></section>}
+    <h3 className="cx-section-heading">运输信息</h3><div className="cx-grid">
       <Field label="运单号"><input name="tracking" defaultValue={order.shipment?.tracking} required maxLength="100" /></Field>
       <Field label="承运商"><input name="carrier" defaultValue={order.shipment?.carrier} maxLength="100" /></Field>
       <Field label="实际发货日期"><input name="shipDate" type="date" min={order.orderDate} max={today()} defaultValue={order.shipment?.shipDate || today()} required /></Field>
@@ -176,11 +178,11 @@ function PrintOrder({ order, factory, onPrint, onClose }) {
     <div className="cx-print-head"><div><p>广东创新精细化工实业有限公司</p><h2>生产通知单</h2><p>{order.id} · {factory.name}</p></div><QRCodeSVG value={'ORDER:' + order.id + '/' + (factory.noticeId ?? factory.id)} size={90} /></div>
     <p className="cx-print-meta">客户：{order.customer}　交货日期：{order.deliveryDate}　负责业务员：{order.salesperson}</p>
     <table><thead><tr><th>面料编码</th><th>品名</th><th>颜色</th><th>数量</th><th>单位</th></tr></thead><tbody>{items.map((line) => <tr key={line.id}><td>{line.code}</td><td>{line.material}</td><td>{line.color}</td><td>{line.qty}</td><td>{line.unit}</td></tr>)}</tbody></table>
-    <p className="cx-print-requirement">生产要求：{order.remark || '无补充要求'}</p><p>制单：____________　生产确认：____________　审核：____________</p>
+    <p className="cx-print-requirement">生产要求：{order.remark || '无补充要求'}</p><div className="cx-print-signatures"><span>制单：____________</span><span>生产确认：____________</span><span>审核：____________</span></div>
   </article>;
 }
 
-export function OrderWork({ order, data, actor, mobile = false, mobileMode, save, onBack, log, scannedFactory }) {
+export function OrderWork({ order, data, actor, mobile = false, mobileMode, save, onBack, log, scannedFactory, onEdit }) {
   const [view, setView] = useState('');
   const [factoryId, setFactoryId] = useState(scannedFactory || order.factoryOrders[0]?.id);
   const [lineId, setLineId] = useState('');
@@ -189,6 +191,7 @@ export function OrderWork({ order, data, actor, mobile = false, mobileMode, save
   const [startKey, setStartKey] = useState('');
   const [qualityError, setQualityError] = useState(null);
   const [printFactoryId, setPrintFactoryId] = useState('');
+  useEffect(() => { window.scrollTo(0, 0); }, [view]);
   const factory = order.factoryOrders.find((row) => row.id === factoryId) || order.factoryOrders[0];
   const item = order.items.find((row) => row.id === lineId);
   const last = order.flow.at(-1);
@@ -243,11 +246,11 @@ export function OrderWork({ order, data, actor, mobile = false, mobileMode, save
       <div className="cx-actions">
         {active && status === '未开始' && <button onClick={() => setStartKey(key)}>开始{node.name}</button>}
         {active && status !== '已完成' && <Action onClick={() => changeNode(node, target, '已完成')}>{node.id === 'review' ? '审核成功' : '确认' + node.name + '完成'}</Action>}
-        {active && status !== '已完成' && !progress && status !== '失败' && <button onClick={() => changeNode(node, target, '失败')}>标记{node.name}失败</button>}
+        {active && status !== '已完成' && !progress && status !== '失败' && <button className="cx-danger" onClick={() => changeNode(node, target, '失败')}>标记{node.name}失败</button>}
         {active && progress && status === '进行中' && (noteKey === key
           ? <button disabled={!note.trim()} onClick={() => changeNode(node, target, '进行中')}>保存进展</button>
           : <button onClick={() => { setNoteKey(key); setNote(order.states[key]?.note || ''); }}>登记进展</button>)}
-        {canAct && status !== '未开始' && canReset(order, node, target) && <button onClick={() => changeNode(node, target, '未开始')}>改回未开始</button>}
+        {canAct && status !== '未开始' && canReset(order, node, target) && <button className="cx-quiet" onClick={() => changeNode(node, target, '未开始')}>改回未开始</button>}
         {canAct && progress && status === '已完成' && canReset(order, node, target) && <button onClick={() => setStartKey(key)}>改为进行中</button>}
       </div>
     </article>;
@@ -261,15 +264,19 @@ export function OrderWork({ order, data, actor, mobile = false, mobileMode, save
     return <section className="cx-panel cx-share-panel"><div className="cx-form-heading"><span>客户协作</span><h2>客户查询链接</h2><p>分享单张订单的公开进度，客户无需登录</p></div><QRCodeSVG value={link} size={160} /><p><input readOnly value={link} aria-label="客户查询链接" /></p><div className="cx-actions"><a href={link} target="_blank" rel="noreferrer">预览客户页</a><button onClick={() => setView('')}>返回订单</button></div></section>;
   }
   return <section className="cx-panel cx-order-work">
-    <div className="cx-heading cx-detail-heading"><div><button onClick={onBack}>返回列表</button><h2>{order.id}</h2><p>{order.customer} · 交期 {order.deliveryDate}</p></div><span className="cx-status">{order.closed ? '已关闭' : order.finished ? '已完成' : order.started ? '进行中' : '未开始'}</span></div>
-    <div className="cx-actions">
+    <header className="cx-detail-header">
+      <div className="cx-detail-title"><button className="cx-quiet" onClick={onBack}>← {mobile ? '返回查单' : '返回列表'}</button><div><div className="cx-detail-title-line"><h2>{order.id}</h2><span className="cx-status" data-status={order.closed ? '已关闭' : order.finished ? '已完成' : order.started ? '进行中' : '未开始'}>{order.closed ? '已关闭' : order.finished ? '已完成' : order.started ? '进行中' : '未开始'}</span></div><p>{order.customer}</p></div></div>
+      <div className="cx-actions cx-detail-header-actions">
+        {!mobile && onEdit && <button onClick={onEdit}>编辑订单</button>}
       {!mobile && startPermission && !order.started && !order.closed && !last && <Action onClick={() => save({ ...order, started: true }, '开始订单')}>开始订单</Action>}
       {!mobile && startPermission && order.started && !order.closed && !order.finished && !last && <Action onClick={() => save({ ...order, finished: true }, '完成订单')}>完成订单</Action>}
-      {!mobile && actor.role === '系统管理员' && !order.closed && !order.finished && <button onClick={() => { if (window.confirm('关闭订单后将停止所有节点操作，确认关闭？')) save({ ...order, closed: true }, '关闭订单'); }}>关闭订单</button>}
+      {!mobile && actor.role === '系统管理员' && !order.closed && !order.finished && <button className="cx-danger" onClick={() => { if (window.confirm('关闭订单后将停止所有节点操作，确认关闭？')) save({ ...order, closed: true }, '关闭订单'); }}>关闭订单</button>}
       {!mobile && canUseOrderMenu && <button onClick={() => { log('生成客户分享链接', order.id); setView('share'); }}>客户分享</button>}
     </div>
+    </header>
+    <div className="cx-detail-columns">
+    <aside className="cx-detail-overview" aria-label="订单信息">
     <div className="cx-detail-summary"><div><span>客户</span><strong>{order.customer}</strong></div><div><span>负责业务员</span><strong>{order.salesperson || '—'}</strong></div><div><span>交货日期</span><strong>{order.deliveryDate}</strong></div><div><span>执行范围</span><strong>{order.factoryOrders.length} 家工厂 · {order.items.length} 条明细</strong></div></div>
-    {!mobile && order.flow.filter((node) => node.scope === 'order' && node.id !== 'shipping').map((node) => nodeCard(node, null))}
     <h3 className="cx-section-heading"><ClipboardCheck size={18} />面料进度</h3>
     <ul className="cx-status-list" aria-label="面料进度">{order.items.map((line, index) => {
       const target = order.factoryOrders.find((row) => row.factoryId === line.factoryId);
@@ -277,6 +284,11 @@ export function OrderWork({ order, data, actor, mobile = false, mobileMode, save
       return <li key={line.id}><span>明细 {index + 1} · {line.material} · {line.color} · {line.qty} {line.unit}</span>
         <strong>{order.closed ? '已关闭' : current ? current.name + ' · ' + nodeStatus(order, current, target?.id) : order.finished ? '已完成' : '待完成'}</strong></li>;
     })}</ul>
+    </aside>
+    <div className="cx-detail-execution" aria-label="流程与工厂作业">
+    {!mobile && order.flow.some((node) => node.scope === 'order' && node.id !== 'shipping') && <section className="cx-order-process"><h3 className="cx-section-heading"><ClipboardCheck size={18} />整单流程</h3>
+    {!mobile && order.flow.filter((node) => node.scope === 'order' && node.id !== 'shipping').map((node) => nodeCard(node, null))}
+    </section>}
     <h3 className="cx-section-heading"><Factory size={18} />工厂作业</h3>
     <div className="cx-tabs">{order.factoryOrders.map((row) => <button key={row.id} aria-pressed={row.id === factory?.id} onClick={() => setFactoryId(row.id)}>{row.name}</button>)}</div>
     {factory && <>
@@ -288,11 +300,12 @@ export function OrderWork({ order, data, actor, mobile = false, mobileMode, save
           <button onClick={() => { setLineId(line.id); setView('inspection'); }}>{order.inspections[line.id] ? '查看质检报告' : '填写质检报告'}</button>}
       </li>)}</ul>
     </>}
-    {!mobile && shipping && <article className="cx-node"><div className="cx-node-head"><strong>整单发货</strong><span className="cx-status">{nodeStatus(order, shipping)}</span></div>
+    {!mobile && shipping && <article className="cx-node"><div className="cx-node-head"><strong>整单发货</strong><span className="cx-status" data-status={nodeStatus(order, shipping)}>{nodeStatus(order, shipping)}</span></div>
       {order.shipment && nodeStatus(order, shipping) === '已完成' && <p>运单号：{order.shipment.tracking} · {order.shipment.shipDate}</p>}
       {canOperate(data, actor, shipping) && !order.closed && !order.finished && nodeStatus(order, shipping) !== '已完成' && (earlyShipping || canStart(order, shipping, null)) && <Action onClick={() => setView('shipping')}>发货</Action>}
       {canOperate(data, actor, shipping) && nodeStatus(order, shipping) === '已完成' && canReset(order, shipping, null) && <button onClick={() => changeNode(shipping, null, '未开始')}>改回未开始</button>}
     </article>}
+    </div></div>
   </section>;
 }
 
@@ -310,13 +323,12 @@ export function Orders({ data, actor, save, log, mode, Scanner, initialOrder }) 
     && !(order.flow[0]?.id === 'review' && order.states.review?.status === '失败');
   const canCreate = ['系统管理员', '录单员'].includes(actor.role);
   if (editing) return <OrderForm key={selected} order={order} data={data} actor={actor} restricted={restricted || Boolean(order && order.creatorId !== actor.id)} canEditLimited={canEditLimited} onCancel={() => setEditing(false)} onSave={(next) => { save(next, order ? '修改订单' : '创建订单'); setSelected(next.id); setEditing(false); }} />;
-  if (order) return <>
-    {mode === 'orders' && !order.closed && !order.finished && (order.creatorId === actor.id || canEditLimited) && <div className="cx-actions cx-page-tools"><button onClick={() => {
+  if (order) return <OrderWork key={order.id} order={order} data={data} actor={actor} save={save} log={log} scannedFactory={factoryTarget}
+    onEdit={mode === 'orders' && !order.closed && !order.finished && (order.creatorId === actor.id || canEditLimited) ? () => {
       if (restricted && !canEditLimited) return window.alert('当前状态下核心字段已锁定。');
       setEditing(true);
-    }}>编辑订单</button></div>}
-    <OrderWork key={order.id} order={order} data={data} actor={actor} save={save} log={log} scannedFactory={factoryTarget} onBack={() => { setSelected(''); setFactoryTarget(''); }} />
-  </>;
+    } : undefined}
+    onBack={() => { setSelected(''); setFactoryTarget(''); }} />;
   const stats = [
     ['订单总数', data.orders.length, FileText],
     ['进行中', data.orders.filter((row) => row.started && !row.finished && !row.closed).length, Factory],
@@ -351,33 +363,58 @@ function publicStages(order) {
       ['生产', production],
       ['质检', qualityDone ? '已完成' : allEntered ? '进行中' : '未开始'],
       ['发货', shipping ? nodeStatus(order, shipping) : '未开始'],
-      ['完成', order.finished ? '已完成' : '未开始'],
+      ['订单完成', order.finished ? '已完成' : '未开始'],
     ],
   };
 }
 
 export function CustomerProgress({ order }) {
-  const [showReports, setShowReports] = useState(false);
+  const [reportId, setReportId] = useState('');
+  const returnPosition = useRef(0);
   const [expanded, setExpanded] = useState(false);
   const [image, setImage] = useState('');
   const progress = order && publicStages(order);
   const stages = progress?.stages || [];
-  const done = stages.filter(([, status]) => status === '已完成').length;
-  const percent = Math.round(done / 4 * 100);
+  const reportLine = progress?.qualityDone && order.items.find((line) => line.id === reportId);
+  const report = reportLine && order.inspections[reportLine.id];
+  function openReport(line) {
+    returnPosition.current = window.scrollY;
+    setReportId(line.id);
+    window.scrollTo(0, 0);
+  }
+  function closeReport() {
+    setImage('');
+    setReportId('');
+    requestAnimationFrame(() => {
+      window.scrollTo(0, returnPosition.current);
+      document.querySelector('[data-report-id="' + reportId + '"]')?.focus({ preventScroll: true });
+    });
+  }
+
   const status = order?.closed ? '已关闭' : order?.finished ? '已完成' : order?.started ? '进行中' : '未开始';
+  if (reportLine) return <div className="h5-page" lang="zh-CN">
+    <header className="h5-header"><div className="h5-brand"><span><FlaskConical size={20} /></span><div><strong>创新精细化工</strong><small>质检报告</small></div></div></header>
+    <main className="h5-main h5-report-detail"><button className="h5-report-back" onClick={closeReport}>← 返回订单</button>
+      <section className="h5-section"><h2>{reportLine.material}</h2><p className="h5-report-color">{reportLine.color}</p><p className="h5-report-order">{order.id}</p>
+        <h3>报告说明</h3><p className="h5-report-note">{report.note || '—'}</p><h3>报告图片</h3>
+        {!report.images?.length ? <p>—</p> : <div className="cx-photos">{report.images.map((src, index) => <button key={index} aria-label={'放大报告图片 ' + (index + 1)} onClick={() => setImage(src)}><img src={src} alt={'报告图片 ' + (index + 1)} /></button>)}</div>}
+      </section>
+      {image && <div className="cx-overlay" role="dialog" aria-label="质检图片预览"><button onClick={() => setImage('')}>关闭预览</button><img src={image} alt="质检报告大图" /></div>}
+    </main><footer className="h5-footer"><ShieldCheck size={14} />数据由广东创新精细化工提供</footer>
+  </div>;
   return <div className="h5-page" lang="zh-CN">
     <header className="h5-header"><div className="h5-brand"><span><FlaskConical size={20} /></span><div><strong>创新精细化工</strong><small>订单进度查询</small></div></div></header>
     {!order ? <main className="h5-main"><h2>未找到订单</h2><p>请联系业务员确认分享链接。</p></main> : <main className="h5-main">
       <section className="h5-order-card"><div className="h5-status"><span>订单状态</span><span className={'status status-' + (order.closed ? 'danger' : order.finished ? 'success' : 'warning')}>{status}</span></div><h1>{order.id}</h1>
-        <div className="h5-progress-label"><span>生产进度</span><strong>{percent}%</strong></div><div className="h5-progress-bar"><i style={{ width: percent + '%' }} /></div><small>已完成 {done} / 4 个阶段</small>
+        {order.closed && <p className="h5-closed-notice" role="status">订单已关闭，流程不再推进</p>}
+        <div className="h5-material-summary" aria-label="本单面料"><div className="h5-material-summary-title"><strong>本单面料</strong><span>共 {order.items.length} 条明细</span></div>
+          <ul id="customer-materials">{(expanded ? order.items : order.items.slice(0, 2)).map((line) => <li key={line.id}><div><strong>{line.material}</strong><span>{line.color}</span></div><b>{Number(line.qty).toLocaleString('zh-CN', { maximumFractionDigits: 3 })} {line.unit}</b></li>)}</ul>
+          {order.items.length > 2 && <button aria-expanded={expanded} aria-controls="customer-materials" onClick={() => setExpanded(!expanded)}>{expanded ? '收起明细' : '展开全部明细'}<ChevronDown size={16} className={expanded ? 'rotated' : ''} /></button>}
+        </div>
       </section>
-      <section className="h5-section h5-reports"><h2>质检报告</h2>{!progress.qualityDone ? <div className="report-empty"><strong>暂无可查看的质检报告</strong><p>质检完成且所有面料通过后，报告将在这里展示。</p></div> : <>
-        <button className="report-toggle" aria-expanded={showReports} onClick={() => setShowReports(!showReports)}>{showReports ? '收起报告' : '查看报告'}<ChevronDown size={16} /></button>
-        {showReports && order.items.map((line) => { const report = order.inspections[line.id]; return <article className="report-card" key={line.id}><header><strong>{line.material} · {line.color}</strong></header><p>{report.note || '—'}</p><div className="cx-photos">{(report.images || []).map((src, index) => <button key={index} aria-label={line.material + ' 图片 ' + (index + 1)} onClick={() => setImage(src)}><img src={src} alt={'报告图片 ' + (index + 1)} /></button>)}</div></article>; })}
-      </>}</section>
-      <section className="h5-section"><h2>生产进度</h2><div className="h5-timeline">{stages.map(([name, value]) => <div className={'h5-step ' + (value === '已完成' ? 'done' : value === '进行中' ? 'active' : 'pending')} key={name}><div className="h5-step-rail"><span>{value === '已完成' ? <Check size={14} /> : <Clock3 size={14} />}</span>{name !== '完成' && <i />}</div><div><header><strong>{name}</strong><span>{value}</span></header></div></div>)}</div></section>
-      <section className="h5-section h5-products"><button aria-expanded={expanded} onClick={() => setExpanded(!expanded)}><strong>订单明细</strong><ChevronDown size={19} /></button>{expanded && <div>{order.items.map((line) => <article key={line.id}><span><strong>{line.material}</strong><small>{line.code} · {line.color}</small></span><b>{line.qty} {line.unit}</b></article>)}</div>}</section>
-      {image && <div className="cx-overlay" role="dialog" aria-label="质检图片预览"><button onClick={() => setImage('')}>关闭预览</button><img src={image} alt="质检报告大图" /></div>}
+      <section className="h5-section"><h2>订单进度</h2><div className="h5-timeline">{stages.map(([name, value]) => <div className={'h5-step ' + (value === '已完成' ? 'done' : value === '进行中' ? 'active' : 'pending')} key={name}><div className="h5-step-rail"><span>{value === '已完成' ? <Check size={14} /> : <Clock3 size={14} />}</span>{name !== '订单完成' && <i />}</div><div><header><strong>{name}</strong><span>{value}</span></header></div></div>)}</div></section>
+      <section className="h5-section h5-reports"><h2>质检报告</h2>{!progress.qualityDone ? <div className="report-empty"><strong>{order.closed ? '订单已关闭，暂无可查看的质检报告' : '暂无可查看的质检报告'}</strong>{!order.closed && <p>质检完成且所有面料通过后，报告将在这里展示。</p>}</div> : <ul className="h5-report-list">{order.items.map((line) => <li key={line.id}><div><strong>{line.material}</strong><span>{line.color}</span></div><button data-report-id={line.id} onClick={() => openReport(line)}>查看报告</button></li>)}</ul>}</section>
+
     </main>}
     <footer className="h5-footer"><ShieldCheck size={14} />数据由广东创新精细化工提供</footer>
   </div>;
