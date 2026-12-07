@@ -25,7 +25,7 @@
 
 ## 换电脑与备份
 
-完整外部设计库和本轮两个技能快照均随仓库保存，见[备份与恢复](backup-and-restore.md)。原Documents目录保留，后续优先读取仓库副本。
+完整外部设计库随本仓库保存；工具源码及恢复统一由独立cr-ai-assistants仓库管理，见[备份与恢复](backup-and-restore.md)。原Documents目录保留，后续优先读取仓库内设计资料。
 
 ## 既有资料
 
