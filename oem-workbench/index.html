@@ -1,72 +1,10 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>奥拼服饰</title>
-<link rel="stylesheet" href="styles.css?v=oem-ui-system-2026-12-03">
-<script src="combobox.js" defer></script>
-<script src="customer-initials.js" defer></script>
-<script src="development-docs.js?v=3" defer></script>
-<script type="module" src="/src/main.js"></script>
-<script src="app.js?v=oem-ui-system-2026-12-03" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>奥拼服饰</title>
+  <script type="module" src="/src/main.js"></script>
 </head>
-<body>
-<div class="workspace-shell">
-<aside class="workspace-sidebar" id="workspace-sidebar" aria-label="工作台导航">
-  <a class="brand" href="#samples">
-    <img src="images/aopin-logo.png" alt="" width="34" height="34">
-    <span>奥拼服饰</span>
-  </a>
-  <nav class="workspace-nav" aria-label="主导航">
-    <div class="workspace-nav-group">
-      <a href="#business" data-nav="business"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#orders"/></svg>业务模块</a>
-      <div class="workspace-subnav" aria-label="业务模块页面">
-        <a href="#quotation-management/singles" data-page="quotation-management">报价单</a>
-        <a href="#samples" data-page="samples">打样项目</a>
-        <a href="#sample-library" data-page="sample-library">样衣管理</a>
-        <a href="#orders" data-page="orders">大货订单</a>
-        <a href="#assets" data-page="fabric-purchases" data-asset="面料">采购记录</a>
-      </div>
-    </div>
-    <div class="workspace-nav-group">
-      <a href="#materials" data-nav="assets"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#assets"/></svg>资料</a>
-      <div class="workspace-subnav" aria-label="资料页面">
-        <a href="#assets/customers" data-page="customers" data-asset="客户">客户资料</a>
-        <a href="#assets/suppliers" data-page="suppliers" data-asset="供应商">供应商资料</a>
-      </div>
-    </div>
-    <div class="workspace-nav-group">
-      <a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#settings"/></svg>系统设置</a>
-      <div class="workspace-subnav" aria-label="系统设置页面">
-        <a href="#settings/roles" data-page="roles" data-asset="员工角色">角色管理</a>
-        <a href="#assets/employees" data-page="employees">员工档案</a>
-        <a href="#settings/logs" data-page="logs">操作记录</a>
-      </div>
-    </div>
-  </nav>
-  <section class="workspace-settings" aria-labelledby="workspace-settings-title">
-    <h2 id="workspace-settings-title" class="sr-only">当前角色</h2>
-    <button type="button" class="account-summary" id="account-summary" aria-expanded="false" aria-controls="account-details">
-      <span class="account-avatar" aria-hidden="true">岗</span><span class="account-summary-copy"><strong id="account-name">当前角色</strong><small id="account-role">老板</small></span><span class="account-chevron" aria-hidden="true">⌄</span>
-    </button>
-    <div id="account-details" hidden>
-    <div class="account-menu-section" id="simulated-controls"><span class="account-menu-label">当前工作角色</span><label class="role-label"><select id="active-role" aria-label="当前工作角色"></select></label></div>
-    <div class="account-actions"><button type="button" data-account-action="password">修改密码</button><button type="button" data-account-action="sign-out">退出登录</button></div>
-    </div>
-  </section>
-</aside>
-<button type="button" class="workspace-scrim" aria-label="关闭导航" hidden></button>
-<div class="workspace-content">
-  <header class="workspace-topbar">
-    <button type="button" id="workspace-toggle" aria-label="收起侧栏" aria-expanded="true" aria-controls="workspace-sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#sidebar"/></svg></button>
-    <nav class="workspace-location" id="workspace-location" aria-label="页面路径"></nav>
-    <div class="workspace-actions" id="workspace-actions"></div>
-  </header>
-  <main id="app"></main>
-</div>
-</div>
-<dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
-<div id="app-notice"></div>
-<div id="print-root"></div>
-</body>
+<body><div id="app"></div><div id="print-root"></div></body>
 </html>
