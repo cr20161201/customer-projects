@@ -41,7 +41,7 @@
 
 | 目录 | 分类 | 边界 |
 | --- | --- | --- |
-| [pre-sales-demo](../../) | 内层 Demo 与验证工作区 | 使用独立内层索引，不重复统计所有子项目；奥拼仍进行中且排除内容分析 |
+| [customer-projects](../../) | 客户项目与验证工作区 | 使用独立内层索引，不重复统计所有子项目；奥拼仍进行中且排除内容分析 |
 | [fit-vision-workspace-backups](../../../fit-vision-workspace-backups/) | 备份容器（按目录命名暂定） | 不重复计为 Fit Vision 独立项目；未恢复或分析备份内容 |
 | [pre-sales-demo-backups](../../../pre-sales-demo-backups/) | 备份容器 | 可见逸动子目录；不重复计独立项目 |
 | [untitled folder](../../../untitled%20folder/) | 测试素材容器 | 可见“测试素材”目录；不据此认定可运行项目 |
